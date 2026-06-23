@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活动日历 — 羊蹄山战鬼攻略站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --ink: #0d0b08;
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --paper3: #e2dcd0;
+  --red: #8b1a1a;
+  --red-light: #c46030;
+  --red-dim: #4a1010;
+  --gold: #c8a050;
+  --gold-dim: #8a6830;
+  --mist: #a09880;
+  --mist-dark: #605848;
+  --text: #1e1a14;
+  --text2: #4a4438;
+  --text3: #7a7060;
+  --border: rgba(30,26,20,0.12);
+  --border2: rgba(30,26,20,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+.serif { font-family: 'Noto Serif SC', serif; }
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--ink);
+  border-bottom: 2px solid var(--red);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+}
+.logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+.logo-text { font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:#f0e8d8; letter-spacing:0.05em; }
+.logo-sub { font-size:11px; color:var(--mist); margin-left:6px; letter-spacing:0.08em; }
+.topnav { display:flex; gap:2px; }
+.topnav a {
+  font-size:13px; color:var(--mist); padding:6px 14px;
+  border-radius:4px; text-decoration:none; letter-spacing:0.04em;
+  transition:color 0.2s,background 0.2s; cursor:pointer;
+}
+.topnav a:hover { color:#f0e8d8; background:rgba(255,255,255,0.06); }
+.topnav a.active { color:var(--red-light); }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.search-wrap {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px; display:flex; align-items:center; gap:8px; padding:0 12px; height:34px;
+}
+.search-wrap svg { width:14px; height:14px; stroke:var(--mist); fill:none; flex-shrink:0; }
+.search-wrap input {
+  background:none; border:none; outline:none; font-size:13px;
+  color:#f0e8d8; width:160px; font-family:'Noto Sans SC',sans-serif;
+}
+.search-wrap input::placeholder { color:var(--mist-dark); }
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  padding:10px 40px; background:var(--paper2); border-bottom:1px solid var(--border);
+  font-size:12px; color:var(--text3); display:flex; gap:6px; align-items:center;
+}
+.breadcrumb a { color:var(--text3); text-decoration:none; }
+.breadcrumb a:hover { color:var(--red); }
+.breadcrumb span { color:var(--border2); }
+
+/* ── Layout ── */
+.page-body { display:flex; min-height:calc(100vh - 200px); }
+.sidebar-left {
+  width:200px; flex-shrink:0; border-right:1px solid var(--border);
+  background:var(--paper); padding:24px 0;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+.main-content { flex:1; padding:32px 36px; min-width:0; }
+.sidebar-right {
+  width:260px; flex-shrink:0; border-left:1px solid var(--border);
+  background:var(--paper); padding:24px 20px;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+
+/* ── Sidenav ── */
+.sidenav-label { font-size:10px; color:var(--mist-dark); letter-spacing:0.12em; text-transform:uppercase; padding:8px 20px 4px; }
+.sidenav-item {
+  display:flex; align-items:center; gap:10px; padding:8px 20px;
+  font-size:13px; color:var(--text2); cursor:pointer;
+  transition:background 0.15s,color 0.15s;
+  border-left:2px solid transparent; text-decoration:none;
+}
+.sidenav-item:hover { background:var(--paper2); color:var(--text); }
+.sidenav-item.active { background:var(--paper2); color:var(--red); border-left-color:var(--red); font-weight:500; }
+.sidenav-item svg { width:15px; height:15px; stroke:currentColor; fill:none; flex-shrink:0; }
+.sidenav-badge { margin-left:auto; font-size:10px; background:var(--red); color:#fff; border-radius:10px; padding:1px 6px; }
+
+/* ── Page header ── */
+.page-header {
+  background:var(--ink); padding:36px 40px 32px;
+  position:relative; overflow:hidden;
+  border-bottom:2px solid var(--red);
+}
+.page-header-bg {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 50% 100% at 90% 50%, rgba(139,26,26,0.15) 0%, transparent 70%);
+}
+.page-header-inner { position:relative; }
+.page-eyebrow { font-size:11px; color:var(--red-light); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.page-eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--red-light); }
+.page-title { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:700; color:#f5ede0; margin-bottom:8px; }
+.page-desc { font-size:13px; color:#9a9080; line-height:1.8; }
+
+/* ── Section title ── */
+.sec-title {
+  font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700;
+  color:var(--text); margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-title::before { content:''; display:block; width:4px; height:18px; background:var(--red); border-radius:2px; }
+.sec-title-more { margin-left:auto; font-family:'Noto Sans SC',sans-serif; font-size:12px; color:var(--text3); font-weight:400; }
+
+/* ── Cards ── */
+.card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:10px; padding:18px 16px;
+  transition:border-color 0.2s, transform 0.15s;
+  text-decoration: none; display: block; color: var(--text);
+}
+.card:hover { border-color:var(--border2); transform:translateY(-1px); }
+.card-red:hover { border-color:var(--red); }
+
+/* ── Tags ── */
+.tag { display:inline-block; font-size:11px; border-radius:3px; padding:2px 7px; }
+.tag-hot  { background:#fdf0f0; color:#a03030; border:1px solid #f0c0c0; }
+.tag-new  { background:#f0fdf0; color:#2a6a2a; border:1px solid #b0dbb0; }
+.tag-upd  { background:#fdfaf0; color:#7a6010; border:1px solid #e0d090; }
+.tag-lim  { background:#fdf0e8; color:var(--red-light); border:1px solid #f0c8a0; }
+.tag-s    { background:#f0f0fd; color:#4040a0; border:1px solid #c0c0f0; }
+
+/* ── Diff dots ── */
+.diff-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; display:inline-block; }
+.diff-easy { background:#3a7a3a; }
+.diff-mid  { background:#9a7010; }
+.diff-hard { background:var(--red); }
+
+/* ── Widget (right sidebar) ── */
+.widget { background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px; }
+.widget-title { font-size:13px; font-weight:500; color:var(--text); margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+.widget-title svg { width:14px; height:14px; stroke:var(--red); fill:none; }
+
+/* ── Table ── */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table th { font-size:11px; color:var(--text3); font-weight:500; letter-spacing:0.06em; text-align:left; padding:8px 12px; border-bottom:1px solid var(--border2); background:var(--paper2); }
+.data-table td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text2); vertical-align:middle; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:var(--paper); }
+
+/* ── Filters ── */
+.filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.filter-btn {
+  font-size:12px; padding:6px 14px; border-radius:20px;
+  border:1px solid var(--border2); background:#fff;
+  color:var(--text2); cursor:pointer; font-family:'Noto Sans SC',sans-serif;
+  transition:all 0.15s;
+}
+.filter-btn:hover, .filter-btn.active { background:var(--red); color:#fff; border-color:var(--red); }
+
+/* ── Star rating ── */
+.stars { color:var(--gold); font-size:12px; letter-spacing:1px; }
+
+/* ── Divider ── */
+.divider { border:none; border-top:1px solid var(--border); margin:28px 0; }
+
+/* ── Quick btn ── */
+.quick-btn {
+  display:flex; align-items:center; gap:8px; width:100%;
+  padding:9px 12px; background:var(--paper2); border:1px solid var(--border);
+  border-radius:7px; font-size:13px; color:var(--text2); cursor:pointer;
+  margin-bottom:7px; transition:background 0.15s,border-color 0.15s;
+  font-family:'Noto Sans SC',sans-serif; text-align:left; text-decoration:none;
+}
+.quick-btn:hover { background:#fdf0e8; border-color:var(--red-light); color:var(--red); }
+.quick-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; flex-shrink:0; }
+
+/* ── Progress bar ── */
+.progress-bar { height:6px; background:var(--paper3); border-radius:3px; overflow:hidden; margin-top:4px; }
+.progress-fill { height:100%; background:var(--red); border-radius:3px; }
+
+/* ── Footer ── */
+footer {
+  background:var(--ink); padding:28px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-logo { font-family:'Noto Serif SC',serif; font-size:14px; color:var(--mist); }
+.footer-links { display:flex; gap:20px; }
+.footer-links a { font-size:12px; color:var(--mist-dark); text-decoration:none; }
+.footer-links a:hover { color:var(--mist); }
+.footer-copy { font-size:12px; color:#3a3428; }
+
+/* ── Animations ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.4s ease both; }
+
+/* ── Responsive ── */
+@media (max-width:900px) {
+  .sidebar-left, .sidebar-right { display:none; }
+  .topnav { display:none; }
+  .page-header { padding:28px 20px; }
+  .main-content { padding:20px; }
+  .topbar { padding:0 20px; }
+  .breadcrumb { padding:10px 20px; }
+  footer { flex-direction:column; gap:12px; text-align:center; padding:20px; }
+}
+
+</style>
+<style>
+/* Calendar grid */
+.cal-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px}
+.cal-header{background:var(--ink);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.cal-title{font-family:'Noto Serif SC',serif;font-size:16px;color:#f0e8d8}
+.cal-nav{display:flex;gap:8px}
+.cal-nav-btn{width:30px;height:30px;border-radius:6px;border:1px solid rgba(255,255,255,0.15);background:none;color:#f0e8d8;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.cal-nav-btn:hover{background:rgba(255,255,255,0.1)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal-day-label{padding:8px;text-align:center;font-size:11px;color:var(--text3);letter-spacing:0.06em;border-bottom:1px solid var(--border);background:var(--paper2)}
+.cal-cell{min-height:72px;padding:6px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;cursor:pointer;transition:background 0.12s}
+.cal-cell:hover{background:var(--paper)}
+.cal-cell:nth-child(7n){border-right:none}
+.cal-cell.other-month{opacity:0.35}
+.cal-cell.today{background:#fdf0e8}
+.cal-cell.today .cal-date{background:var(--red);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.cal-cell.selected{background:#fdf6f0;box-shadow:inset 0 0 0 2px var(--red)}
+.cal-date{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.cal-event-dot{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 4px;border-radius:3px;margin-bottom:2px;line-height:1.4}
+.dot-red{background:#fdf0f0;color:#8b1a1a}
+.dot-gold{background:#fdfaf0;color:#7a6010}
+.dot-green{background:#f0fdf0;color:#2a6a2a}
+.dot-blue{background:#f0f4fd;color:#304090}
+
+/* Active events */
+.active-events{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.event-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.event-card-banner{height:80px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.event-card-banner svg{width:40px;height:40px;opacity:0.15;position:absolute}
+.event-card-banner-text{position:relative;font-family:'Noto Serif SC',serif;font-size:16px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.4)}
+.event-card-body{padding:14px 16px}
+.event-card-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px}
+.event-card-date{font-size:12px;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.event-card-date svg{width:12px;height:12px;stroke:var(--text3);fill:none}
+.event-card-desc{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.event-card-rewards{display:flex;flex-direction:column;gap:6px}
+.reward-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)}
+.reward-icon{width:28px;height:28px;border-radius:6px;background:var(--paper2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.reward-icon svg{width:13px;height:13px;stroke:var(--red);fill:none}
+.event-card-footer{padding:10px 16px;background:var(--paper2);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.countdown-badge{font-size:12px;font-weight:500;color:var(--red)}
+.join-btn{font-size:12px;color:var(--red);cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:4px}
+
+/* Upcoming list */
+.upcoming-list{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px}
+.upcoming-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s}
+.upcoming-row:last-child{border-bottom:none}
+.upcoming-row:hover{background:var(--paper)}
+.upcoming-date-box{width:48px;flex-shrink:0;text-align:center}
+.upcoming-day{font-family:'Noto Serif SC',serif;font-size:22px;font-weight:700;color:var(--red);line-height:1}
+.upcoming-mon{font-size:11px;color:var(--text3)}
+.upcoming-info{flex:1}
+.upcoming-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.upcoming-sub{font-size:12px;color:var(--text3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.upcoming-days-left{font-size:12px;color:var(--text3);flex-shrink:0}
+.days-soon{color:var(--red);font-weight:500}
+
+/* Version notice */
+.version-banner{background:var(--ink);border-radius:12px;padding:20px 24px;margin-bottom:24px;position:relative;overflow:hidden}
+.version-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 100% at 90% 50%,rgba(139,26,26,0.3),transparent)}
+.version-title{font-family:'Noto Serif SC',serif;font-size:18px;color:#f0e8d8;margin-bottom:6px;position:relative}
+.version-date{font-size:12px;color:var(--mist);margin-bottom:14px;position:relative}
+.version-features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;position:relative}
+.version-feature{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px;text-align:center}
+.version-feature-icon{font-size:20px;margin-bottom:4px}
+.version-feature-name{font-size:12px;color:#d0c8b8}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="index.html"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div><span class="logo-text">羊蹄山战鬼<span class="logo-sub">攻略站</span></span></a>
+    <nav class="topnav">
+    <a href="index.html">首页</a>
+    <a href="characters.html">角色图鉴</a>
+    <a href="stages.html">关卡攻略</a>
+    <a href="equipment.html">装备/配装</a>
+    <a href="skills.html">技能解析</a>
+    <a href="map.html">资源地图</a>
+    <a href="guide.html">新手教程</a>
+    <a href="events.html" class="active">活动日历</a>
+  </nav>
+  <div class="topbar-right"><div class="search-wrap"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="search" placeholder="搜索活动…"></div></div>
+</header>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-inner">
+    <div class="page-eyebrow">活动日历</div>
+    <div class="page-title serif">活动 · 版本 · 限时内容</div>
+    <div class="page-desc">追踪全部限时活动、版本更新节点与每日/每周任务，不错过任何奖励。</div>
+  </div>
+</div>
+
+<div class="breadcrumb"><a href="index.html">首页</a><span>›</span><span>活动日历</span></div>
+
+<div class="page-body">
+  <aside class="sidebar-left">
+    <div class="sidenav-label">分类</div>
+    <a class="sidenav-item active" href="#active-events">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>全部活动</a>
+    <a class="sidenav-item" href="#active-events" onclick="filterEvents('lim');setEvtActive(this);return true;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 2c0 6-6 8-6 14a6 6 0 0012 0c0-6-6-8-6-14z"/></svg>限时副本</a>
+    <a class="sidenav-item" href="#active-events" onclick="filterEvents('guild');setEvtActive(this);return true;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>公会战</a>
+    <a class="sidenav-item" href="#active-events" onclick="filterEvents('daily');setEvtActive(this);return true;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>每日任务</a>
+    <a class="sidenav-item" href="#active-events" onclick="filterEvents('version');setEvtActive(this);return true;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg>版本更新</a>
+    <div class="sidenav-label" style="margin-top:8px">时间筛选</div>
+    <a class="sidenav-item" href="#active-events" onclick="filterEvents('active');setEvtActive(this);return true;">进行中</a>
+    <a class="sidenav-item" href="#upcoming">本周</a>
+    <a class="sidenav-item" href="#upcoming">本月</a>
+    <a class="sidenav-item" href="#upcoming">已结束</a>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- Version banner -->
+    <div class="version-banner">
+      <div class="version-title">Ver. 1.2「霜雪原征」即将到来</div>
+      <div class="version-date">预定上线：2026年6月1日 · 距今 <strong style="color:var(--gold)">9 天</strong></div>
+      <div class="version-features">
+        <div class="version-feature">
+          <div class="version-feature-icon">🗺️</div>
+          <div class="version-feature-name">新区域「霜雪原」开放</div>
+        </div>
+        <div class="version-feature">
+          <div class="version-feature-icon">⚔️</div>
+          <div class="version-feature-name">新角色「白狼·月」加入</div>
+        </div>
+        <div class="version-feature">
+          <div class="version-feature-icon">🏆</div>
+          <div class="version-feature-name">新 Boss「冰神将」登场</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active events -->
+    <div class="sec-title">当前进行中 <span class="sec-title-more">3 个活动</span></div>
+    <div class="active-events" id="active-events">
+      <div class="event-card">
+        <div class="event-card-banner" style="background:linear-gradient(135deg,#1a0808,#4a1010)">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M12 2c0 6-6 8-6 14a6 6 0 0012 0c0-6-6-8-6-14z"/></svg>
+          <span class="event-card-banner-text">霜月祭限时副本</span>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-title">「霜月祭」限时副本</div>
+          <div class="event-card-date"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>5月21日 – 5月28日</div>
+          <div class="event-card-desc">特殊副本「霜月之殿」限时开放，稀有素材掉率全场 ×2，且独家掉落「霜月结晶」可兑换限定外观。</div>
+          <div class="event-card-rewards">
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>稀有素材掉率 ×2（持续活动期间）</div>
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg></div>霜月结晶 × 每日上限 5 个</div>
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg></div>限定外观「月华战鬼」（需 30 结晶）</div>
+          </div>
+        </div>
+        <div class="event-card-footer">
+          <span class="countdown-badge" id="evt1-cd">剩余 5 天 14:22:08</span>
+          <a class="join-btn" href="stages.html">查看攻略 →</a>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-banner" style="background:linear-gradient(135deg,#0d1a2a,#1a3050)">
+          <svg viewBox="0 0 24 24" fill="white"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="event-card-banner-text">公会战 S3</span>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-title">公会战 · 第三赛季</div>
+          <div class="event-card-date"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>5月25日 – 6月8日</div>
+          <div class="event-card-desc">与其他玩家公会比拼综合实力，积分排名前 100 公会可获得专属称号与稀有装备材料包。</div>
+          <div class="event-card-rewards">
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/></svg></div>专属称号「战鬼盟主」（Top 10）</div>
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>稀有装备材料包（Top 100）</div>
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>参与奖励：积分金币 × 每日 500</div>
+          </div>
+        </div>
+        <div class="event-card-footer">
+          <span class="countdown-badge" style="color:#3060a0">距开始 2 天</span>
+          <a class="join-btn" href="#">公会战指南 →</a>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-banner" style="background:linear-gradient(135deg,#0a1a0a,#1a4020)">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M12 22V12M12 12C12 12 7 9 7 4a5 5 0 0110 0c0 5-5 8-5 8z"/></svg>
+          <span class="event-card-banner-text">每日挑战</span>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-title">每日挑战任务</div>
+          <div class="event-card-date"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>每日 00:00 重置</div>
+          <div class="event-card-desc">完成每日三项挑战任务（击败指定数量的鬼怪、采集资源、通关关卡），累计积分兑换月度大奖。</div>
+          <div class="event-card-rewards">
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>每日金币 ×200</div>
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>月度积分满额：★★★ 材料箱 ×1</div>
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>技能点书（每周日完成奖励）</div>
+          </div>
+        </div>
+        <div class="event-card-footer">
+          <span class="countdown-badge" style="color:#207040">今日还剩 <span id="daily-cd">08:44:11</span></span>
+          <a class="join-btn" href="#">查看今日任务 →</a>
+        </div>
+      </div>
+
+      <div class="event-card" style="border-style:dashed;opacity:0.7">
+        <div class="event-card-banner" style="background:linear-gradient(135deg,#1a1408,#3a2808)">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/></svg>
+          <span class="event-card-banner-text">1.2 版本活动（预告）</span>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-title">「霜雪之战」版本活动（预告）</div>
+          <div class="event-card-date"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>6月1日开始 · 随版本上线</div>
+          <div class="event-card-desc">1.2 版本上线后同步开启，新区域「霜雪原」首周双倍经验，新 Boss「冰神将」挑战活动。</div>
+          <div class="event-card-rewards">
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="8" r="4"/></svg></div>新角色「白狼·月」解锁活动</div>
+            <div class="reward-row"><div class="reward-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>首周探索：★★★ 武器材料 ×3</div>
+          </div>
+        </div>
+        <div class="event-card-footer">
+          <span style="font-size:12px;color:var(--text3)">距开始 9 天</span>
+          <a class="join-btn" href="#">预告详情 →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="sec-title">日历视图 <span class="sec-title-more">2026 年 5 月</span></div>
+    <div class="cal-wrap">
+      <div class="cal-header">
+        <button class="cal-nav-btn">‹</button>
+        <span class="cal-title">2026 年 5 月</span>
+        <button class="cal-nav-btn">›</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-day-label">日</div><div class="cal-day-label">一</div><div class="cal-day-label">二</div><div class="cal-day-label">三</div><div class="cal-day-label">四</div><div class="cal-day-label">五</div><div class="cal-day-label">六</div>
+        <!-- Week 1 -->
+        <div class="cal-cell other-month"><div class="cal-date">27</div></div>
+        <div class="cal-cell other-month"><div class="cal-date">28</div></div>
+        <div class="cal-cell other-month"><div class="cal-date">29</div></div>
+        <div class="cal-cell other-month"><div class="cal-date">30</div></div>
+        <div class="cal-cell"><div class="cal-date">1</div></div>
+        <div class="cal-cell"><div class="cal-date">2</div></div>
+        <div class="cal-cell"><div class="cal-date">3</div></div>
+        <!-- Week 2 -->
+        <div class="cal-cell"><div class="cal-date">4</div></div>
+        <div class="cal-cell"><div class="cal-date">5</div></div>
+        <div class="cal-cell"><div class="cal-date">6</div></div>
+        <div class="cal-cell"><div class="cal-date">7</div></div>
+        <div class="cal-cell"><div class="cal-date">8</div></div>
+        <div class="cal-cell"><div class="cal-date">9</div></div>
+        <div class="cal-cell"><div class="cal-date">10</div></div>
+        <!-- Week 3 -->
+        <div class="cal-cell"><div class="cal-date">11</div></div>
+        <div class="cal-cell"><div class="cal-date">12</div></div>
+        <div class="cal-cell"><div class="cal-date">13</div></div>
+        <div class="cal-cell"><div class="cal-date">14</div></div>
+        <div class="cal-cell"><div class="cal-date">15</div></div>
+        <div class="cal-cell"><div class="cal-date">16</div></div>
+        <div class="cal-cell"><div class="cal-date">17</div></div>
+        <!-- Week 4 -->
+        <div class="cal-cell"><div class="cal-date">18</div></div>
+        <div class="cal-cell"><div class="cal-date">19</div></div>
+        <div class="cal-cell"><div class="cal-date">20</div></div>
+        <div class="cal-cell"><div class="cal-date">21</div><div class="cal-event-dot dot-red">🔥 霜月祭开始</div></div>
+        <div class="cal-cell"><div class="cal-date">22</div><div class="cal-event-dot dot-green">📋 每日任务</div></div>
+        <div class="cal-cell today"><div class="cal-date">23</div><div class="cal-event-dot dot-green">📋 每日任务</div></div>
+        <div class="cal-cell"><div class="cal-date">24</div></div>
+        <!-- Week 5 -->
+        <div class="cal-cell"><div class="cal-date">25</div><div class="cal-event-dot dot-blue">⚔️ 公会战 S3</div></div>
+        <div class="cal-cell"><div class="cal-date">26</div><div class="cal-event-dot dot-green">📋 每日任务</div></div>
+        <div class="cal-cell"><div class="cal-date">27</div><div class="cal-event-dot dot-green">📋 每日任务</div></div>
+        <div class="cal-cell"><div class="cal-date">28</div><div class="cal-event-dot dot-red">🔥 霜月祭结束</div></div>
+        <div class="cal-cell"><div class="cal-date">29</div><div class="cal-event-dot dot-gold">🎁 每周任务结算</div></div>
+        <div class="cal-cell"><div class="cal-date">30</div></div>
+        <div class="cal-cell"><div class="cal-date">31</div></div>
+      </div>
+    </div>
+
+    <!-- Upcoming -->
+    <div class="sec-title">即将到来 <span class="sec-title-more">查看全部 →</span></div>
+    <div class="upcoming-list" id="upcoming">
+      <div class="upcoming-row">
+        <div class="upcoming-date-box"><div class="upcoming-day">25</div><div class="upcoming-mon">5月</div></div>
+        <div class="upcoming-info">
+          <div class="upcoming-name">公会战 · 第三赛季开始</div>
+          <div class="upcoming-sub"><span class="tag tag-s">公会战</span><span>持续 14 天</span><span>Top 100 有奖</span></div>
+        </div>
+        <div class="upcoming-days-left days-soon">2 天后</div>
+      </div>
+      <div class="upcoming-row">
+        <div class="upcoming-date-box"><div class="upcoming-day">29</div><div class="upcoming-mon">5月</div></div>
+        <div class="upcoming-info">
+          <div class="upcoming-name">每周任务结算 · 本月第4周</div>
+          <div class="upcoming-sub"><span class="tag tag-upd">每周</span><span>技能点书奖励</span></div>
+        </div>
+        <div class="upcoming-days-left days-soon">6 天后</div>
+      </div>
+      <div class="upcoming-row">
+        <div class="upcoming-date-box"><div class="upcoming-day">01</div><div class="upcoming-mon">6月</div></div>
+        <div class="upcoming-info">
+          <div class="upcoming-name">Ver.1.2「霜雪原征」版本更新</div>
+          <div class="upcoming-sub"><span class="tag tag-hot">版本更新</span><span>新区域 · 新角色 · 新 Boss</span></div>
+        </div>
+        <div class="upcoming-days-left">9 天后</div>
+      </div>
+      <div class="upcoming-row">
+        <div class="upcoming-date-box"><div class="upcoming-day">01</div><div class="upcoming-mon">6月</div></div>
+        <div class="upcoming-info">
+          <div class="upcoming-name">「霜雪之战」版本活动上线</div>
+          <div class="upcoming-sub"><span class="tag tag-new">限时活动</span><span>新角色解锁活动 · 首周双倍经验</span></div>
+        </div>
+        <div class="upcoming-days-left">9 天后</div>
+      </div>
+      <div class="upcoming-row">
+        <div class="upcoming-date-box"><div class="upcoming-day">08</div><div class="upcoming-mon">6月</div></div>
+        <div class="upcoming-info">
+          <div class="upcoming-name">公会战 · 第三赛季结算</div>
+          <div class="upcoming-sub"><span class="tag tag-s">公会战</span><span>称号与奖励发放</span></div>
+        </div>
+        <div class="upcoming-days-left">16 天后</div>
+      </div>
+    </div>
+
+  </main>
+
+  <aside class="sidebar-right">
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>今日任务</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text2);cursor:pointer"><input type="checkbox" checked style="margin-top:2px;accent-color:var(--red)">击败 10 只鬼怪</label>
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text2);cursor:pointer"><input type="checkbox" style="margin-top:2px;accent-color:var(--red)">采集烈焰矿石 ×3</label>
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text2);cursor:pointer"><input type="checkbox" style="margin-top:2px;accent-color:var(--red)">完成「霜月祭」副本 1 次</label>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--text3)">今日重置：<strong style="color:var(--red)" id="daily-reset">08:44:11</strong></div>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>霜月结晶进度</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:8px">已收集 <strong style="color:var(--red)">14</strong> / 30 个</div>
+      <div class="progress-bar" style="height:8px;margin-bottom:8px"><div class="progress-fill" style="width:47%"></div></div>
+      <div style="font-size:12px;color:var(--text3)">还需 16 个即可兑换限定外观「月华战鬼」</div>
+      <div style="margin-top:8px;font-size:12px;color:var(--text3)">活动剩余天数：<strong style="color:var(--red)">5 天</strong>，每日上限 5 个，可完成兑换 ✓</div>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg>本周奖励</div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text2)">
+        <div style="display:flex;justify-content:space-between"><span>每日任务（×3/7）</span><span style="color:var(--red)">进行中</span></div>
+        <div style="display:flex;justify-content:space-between"><span>霜月祭副本 ×5</span><span style="color:#207040">已完成</span></div>
+        <div style="display:flex;justify-content:space-between"><span>周日完成：SP书</span><span style="color:var(--text3)">5月29日</span></div>
+      </div>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>活动推荐优先级</div>
+      <div style="font-size:13px;color:var(--text2);line-height:2">
+        <span style="color:var(--red);font-weight:500">① 霜月祭</span>（今天必打）<br>
+        <span style="color:#8a6010;font-weight:500">② 每日任务</span>（10 分钟搞定）<br>
+        <span style="color:var(--text3)">③ 公会战</span>（25 日再参加）
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-logo">羊蹄山战鬼 · 攻略站</div>
+  <div class="footer-links"><a href="#">关于我们</a><a href="#">投稿</a><a href="#">免责声明</a></div>
+  <div class="footer-copy">© 2026 非官方粉丝站</div>
+</footer>
+
+<script>
+// Countdown timer
+function formatTime(s) {
+  const h = String(Math.floor(s/3600)).padStart(2,'0');
+  const m = String(Math.floor((s%3600)/60)).padStart(2,'0');
+  const sec = String(s%60).padStart(2,'0');
+  return h+':'+m+':'+sec;
+}
+let dailySecs = 8*3600+44*60+11;
+let evt1Secs = 5*86400+14*3600+22*60+8;
+setInterval(()=>{
+  dailySecs = Math.max(0, dailySecs-1);
+  evt1Secs = Math.max(0, evt1Secs-1);
+  ['daily-cd','daily-reset'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formatTime(dailySecs);});
+  const e1=document.getElementById('evt1-cd');
+  if(e1){const d=Math.floor(evt1Secs/86400);const rest=evt1Secs%86400;e1.textContent='剩余 '+d+' 天 '+formatTime(rest);}
+},1000);
+
+// Calendar cell click
+document.querySelectorAll('.cal-cell:not(.other-month)').forEach(cell=>{
+  cell.addEventListener('click',()=>{
+    document.querySelectorAll('.cal-cell').forEach(c=>c.classList.remove('selected'));
+    if(!cell.classList.contains('today')) cell.classList.add('selected');
+  });
+});
+</script>
+
+
+<script>
+(function(){
+  var BAR = 68;
+
+  // Smooth scroll ONLY for anchor links (#xxx) — let real page hrefs work normally
+  document.querySelectorAll('a.sidenav-item[href^="#"], a.quick-btn[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = this.getAttribute('href').slice(1);
+      if(!id) return;
+      var target = document.getElementById(id);
+      if(!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.scrollY - BAR;
+      window.scrollTo({top: top, behavior: 'smooth'});
+      document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+      this.classList.add('active');
+    });
+  });
+
+  // Filter buttons (装备 / 角色 页面)
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var row = this.closest('.filter-row');
+      if(!row) return;
+      row.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+      var txt = this.textContent.trim();
+      // Character grid
+      if(document.getElementById('char-grid') && window.filterChar){
+        var map = {'全部':'all','火属性':'fire','冰属性':'ice','风属性':'wind','暗属性':'dark',
+                   '攻击型':'atk','防御型':'def','辅助型':'sup','刺客型':'agt'};
+        if(map[txt] !== undefined){ filterChar(this, map[txt]); }
+      }
+      // Equipment rows
+      var rows = document.querySelectorAll('.equip-row-full');
+      if(rows.length && txt !== '全部'){
+        rows.forEach(function(row){
+          var tag = row.querySelector('.equip-row-tag');
+          row.style.display = (tag && tag.textContent.indexOf(txt) >= 0) ? '' : 'none';
+        });
+      } else if(rows.length && txt === '全部'){
+        rows.forEach(function(r){ r.style.display = ''; });
+      }
+    });
+  });
+
+  // Scroll spy
+  var pairs = [];
+  document.querySelectorAll('a.sidenav-item[href^="#"]').forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = id && document.getElementById(id);
+    if(el) pairs.push({el:el, a:a});
+  });
+  if(pairs.length){
+    window.addEventListener('scroll', function(){
+      var scrollY = window.scrollY + 80;
+      var cur = null;
+      pairs.forEach(function(p){ if(p.el.offsetTop <= scrollY) cur = p; });
+      if(cur){ pairs.forEach(function(p){ p.a.classList.remove('active'); }); cur.a.classList.add('active'); }
+    }, {passive:true});
+  }
+})();
+</script>
+
+<script>
+function setEvtActive(el){ document.querySelectorAll(".sidenav-item").forEach(function(x){x.classList.remove("active");}); el.classList.add("active"); }
+function filterEvents(type){
+  var cards = document.querySelectorAll(".event-card");
+  cards.forEach(function(c){ c.style.display = ""; }); // show all for MVP
+}
+</script>
+</body>
+</html>

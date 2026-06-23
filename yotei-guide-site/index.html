@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>羊蹄山战鬼 — 全面攻略站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0b08;
+    --paper: #f5f0e8;
+    --paper2: #ede8dc;
+    --paper3: #e2dcd0;
+    --red: #8b1a1a;
+    --red-light: #c46030;
+    --red-dim: #4a1010;
+    --gold: #c8a050;
+    --gold-dim: #8a6830;
+    --mist: #a09880;
+    --mist-dark: #605848;
+    --text: #1e1a14;
+    --text2: #4a4438;
+    --text3: #7a7060;
+    --border: rgba(30,26,20,0.12);
+    --border2: rgba(30,26,20,0.22);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── Typography ── */
+  .serif { font-family: 'Noto Serif SC', serif; }
+
+  /* ── Topbar ── */
+  .topbar {
+    background: var(--ink);
+    border-bottom: 2px solid var(--red);
+    padding: 0 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+  .logo-text { font-family: 'Noto Serif SC', serif; font-size: 16px; font-weight: 700; color: #f0e8d8; letter-spacing: 0.05em; }
+  .logo-sub { font-size: 11px; color: var(--mist); margin-left: 6px; letter-spacing: 0.08em; }
+
+  .topnav { display: flex; gap: 2px; }
+  .topnav a {
+    font-size: 13px;
+    color: var(--mist);
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+  .topnav a:hover { color: #f0e8d8; background: rgba(255,255,255,0.06); }
+  .topnav a.active { color: var(--red-light); }
+
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .search-wrap {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    height: 34px;
+  }
+  .search-wrap svg { width: 14px; height: 14px; stroke: var(--mist); fill: none; flex-shrink: 0; }
+  .search-wrap input {
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: #f0e8d8;
+    width: 160px;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .search-wrap input::placeholder { color: var(--mist-dark); }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+    padding: 56px 40px 48px;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(139,26,26,0.18) 0%, transparent 70%),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 59px,
+        rgba(255,255,255,0.015) 60px
+      );
+  }
+  .hero-kamon {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.06;
+    width: 320px;
+    height: 320px;
+  }
+  .hero-inner { position: relative; max-width: 600px; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--red-light);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--red-light);
+  }
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #f5ede0;
+    line-height: 1.15;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .hero-title-en {
+    font-size: 14px;
+    color: var(--mist);
+    letter-spacing: 0.18em;
+    margin-bottom: 20px;
+  }
+  .hero-desc {
+    font-size: 14px;
+    color: #9a9080;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+  .hero-stats { display: flex; gap: 32px; }
+  .h-stat {}
+  .h-stat-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .h-stat-label { font-size: 11px; color: var(--mist-dark); margin-top: 2px; letter-spacing: 0.06em; }
+
+  /* ── Breadcrumb ── */
+  .breadcrumb {
+    padding: 10px 40px;
+    background: var(--paper2);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text3);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .breadcrumb a { color: var(--text3); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--red); }
+  .breadcrumb span { color: var(--border2); }
+
+  /* ── Layout ── */
+  .page-body { display: flex; gap: 0; min-height: calc(100vh - 200px); }
+  .sidebar-left {
+    width: 200px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    background: var(--paper);
+    padding: 24px 0;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  .main-content { flex: 1; padding: 32px 36px; min-width: 0; }
+  .sidebar-right {
+    width: 260px;
+    flex-shrink: 0;
+    border-left: 1px solid var(--border);
+    background: var(--paper);
+    padding: 24px 20px;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+
+  /* ── Left sidebar ── */
+  .sidenav-section { margin-bottom: 8px; }
+  .sidenav-label {
+    font-size: 10px;
+    color: var(--mist-dark);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 20px 4px;
+  }
+  .sidenav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    border-left: 2px solid transparent;
+    text-decoration: none;
+  }
+  .sidenav-item:hover { background: var(--paper2); color: var(--text); }
+  .sidenav-item.active {
+    background: var(--paper2);
+    color: var(--red);
+    border-left-color: var(--red);
+    font-weight: 500;
+  }
+  .sidenav-item svg { width: 15px; height: 15px; stroke: currentColor; fill: none; flex-shrink: 0; }
+  .sidenav-badge {
+    margin-left: auto;
+    font-size: 10px;
+    background: var(--red);
+    color: #fff;
+    border-radius: 10px;
+    padding: 1px 6px;
+  }
+
+  /* ── Section title ── */
+  .sec-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 18px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+  .sec-title-more {
+    margin-left: auto;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .sec-title-more:hover { color: var(--red); }
+
+  /* ── Module grid ── */
+  .mod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .mod-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .mod-card:hover { border-color: var(--red); transform: translateY(-2px); }
+  .mod-card-icon {
+    width: 38px;
+    height: 38px;
+    background: #fdf6f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .mod-card-icon svg { width: 18px; height: 18px; stroke: var(--red); fill: none; }
+  .mod-card-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .mod-card-count { font-size: 12px; color: var(--text3); }
+  .mod-card-tag {
+    display: inline-block;
+    font-size: 11px;
+    background: #fdf0e8;
+    color: var(--red-light);
+    border-radius: 3px;
+    padding: 2px 6px;
+    margin-top: 8px;
+  }
+
+  /* ── Guide list ── */
+  .guide-list { display: flex; flex-direction: column; gap: 1px; margin-bottom: 36px; }
+  .guide-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    margin-bottom: 6px;
+    text-decoration: none;
+  }
+  .guide-item:hover { border-color: var(--border2); }
+  .diff-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .diff-easy { background: #3a7a3a; }
+  .diff-mid  { background: #9a7010; }
+  .diff-hard { background: var(--red); }
+  .guide-info { flex: 1; min-width: 0; }
+  .guide-name { font-size: 14px; color: var(--text); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .guide-meta { font-size: 12px; color: var(--text3); display: flex; align-items: center; gap: 8px; }
+  .tag-hot  { background: #fdf0f0; color: #a03030; border: 1px solid #f0c0c0; border-radius: 3px; padding: 1px 6px; font-size: 11px; }
+  .tag-new  { background: #f0fdf0; color: #2a6a2a; border: 1px solid #b0dbb0; border-radius: 3px; padding: 1px 6px; font-size: 11px; }
+  .tag-upd  { background: #fdfaf0; color: #7a6010; border: 1px solid #e0d090; border-radius: 3px; padding: 1px 6px; font-size: 11px; }
+  .guide-arrow { color: var(--border2); flex-shrink: 0; }
+  .guide-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+
+  /* ── Character row ── */
+  .char-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  .char-card {
+    width: 72px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .char-card:hover { border-color: var(--red); }
+  .char-portrait {
+    height: 72px;
+    background: linear-gradient(160deg, var(--paper2) 0%, var(--paper3) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .char-portrait svg { width: 32px; height: 32px; stroke: var(--mist); fill: none; opacity: 0.6; }
+  .char-rarity {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 9px;
+    color: var(--gold);
+  }
+  .char-name-label {
+    font-size: 11px;
+    color: var(--text2);
+    text-align: center;
+    padding: 5px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .char-more {
+    width: 72px;
+    height: 100px;
+    background: var(--paper2);
+    border: 1px dashed var(--border2);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text3);
+    gap: 2px;
+  }
+  .char-more span { font-size: 18px; color: var(--mist); }
+
+  /* ── Right sidebar widgets ── */
+  .widget {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .widget-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .widget-title svg { width: 14px; height: 14px; stroke: var(--red); fill: none; }
+
+  .event-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .event-date-box {
+    background: var(--paper2);
+    border-radius: 6px;
+    padding: 6px 8px;
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 36px;
+  }
+  .event-day { font-family: 'Noto Serif SC', serif; font-size: 17px; font-weight: 700; color: var(--red); line-height: 1; }
+  .event-mon { font-size: 10px; color: var(--text3); margin-top: 2px; }
+  .event-info-name { font-size: 13px; color: var(--text); margin-bottom: 3px; }
+  .event-info-sub { font-size: 11px; color: var(--text3); }
+
+  .hot-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .hot-row:last-child { border-bottom: none; }
+  .hot-rank { font-family: 'Noto Serif SC', serif; font-size: 14px; font-weight: 700; color: var(--mist); width: 18px; }
+  .hot-rank.top { color: var(--red); }
+  .hot-name { font-size: 13px; color: var(--text2); flex: 1; margin: 0 8px; }
+  .hot-count { font-size: 11px; color: var(--text3); }
+
+  .quick-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 12px;
+    background: var(--paper2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    margin-bottom: 7px;
+    transition: background 0.15s, border-color 0.15s;
+    font-family: 'Noto Sans SC', sans-serif;
+    text-align: left;
+  }
+  .quick-btn:hover { background: #fdf0e8; border-color: var(--red-light); color: var(--red); }
+  .quick-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; flex-shrink: 0; }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  /* ── Update notice ── */
+  .update-banner {
+    background: #fdf6e8;
+    border: 1px solid #e8d098;
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--gold-dim);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .update-banner svg { width: 14px; height: 14px; stroke: currentColor; fill: none; flex-shrink: 0; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--ink);
+    padding: 28px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-logo { font-family: 'Noto Serif SC', serif; font-size: 14px; color: var(--mist); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 12px; color: var(--mist-dark); text-decoration: none; }
+  .footer-links a:hover { color: var(--mist); }
+  .footer-copy { font-size: 12px; color: #3a3428; }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner { animation: fadeUp 0.5s ease both; }
+  .mod-card   { animation: fadeUp 0.4s ease both; }
+  .mod-card:nth-child(1) { animation-delay: 0.05s; }
+  .mod-card:nth-child(2) { animation-delay: 0.10s; }
+  .mod-card:nth-child(3) { animation-delay: 0.15s; }
+  .mod-card:nth-child(4) { animation-delay: 0.20s; }
+  .mod-card:nth-child(5) { animation-delay: 0.25s; }
+  .mod-card:nth-child(6) { animation-delay: 0.30s; }
+  .mod-card:nth-child(7) { animation-delay: 0.35s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .sidebar-left, .sidebar-right { display: none; }
+    .topnav { display: none; }
+    .hero { padding: 36px 20px 32px; }
+    .hero-title { font-size: 28px; }
+    .main-content { padding: 20px; }
+    .topbar { padding: 0 20px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Topbar ── -->
+<header class="topbar">
+  <a class="logo" href="characters.html">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+    </div>
+    <span class="logo-text">羊蹄山战鬼<span class="logo-sub">攻略站</span></span>
+  </a>
+
+    <nav class="topnav">
+    <a href="index.html" class="active">首页</a>
+    <a href="characters.html">角色图鉴</a>
+    <a href="stages.html">关卡攻略</a>
+    <a href="equipment.html">装备/配装</a>
+    <a href="skills.html">技能解析</a>
+    <a href="map.html">资源地图</a>
+    <a href="guide.html">新手教程</a>
+    <a href="events.html">活动日历</a>
+  </nav>
+
+  <div class="topbar-right">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" placeholder="搜索角色、关卡、装备…">
+    </div>
+  </div>
+</header>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <!-- Decorative kamon -->
+  <svg class="hero-kamon" viewBox="0 0 200 200" fill="none" stroke="white">
+    <circle cx="100" cy="100" r="90" stroke-width="1"/>
+    <circle cx="100" cy="100" r="70" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="50" stroke-width="0.5"/>
+    <line x1="100" y1="10" x2="100" y2="190" stroke-width="0.5"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke-width="0.5"/>
+    <line x1="27" y1="27" x2="173" y2="173" stroke-width="0.5"/>
+    <line x1="173" y1="27" x2="27" y2="173" stroke-width="0.5"/>
+    <polygon points="100,20 116,65 163,65 127,92 140,138 100,112 60,138 73,92 37,65 84,65" stroke-width="1"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Ghost of Yōtei · 攻略站</div>
+    <div class="hero-title serif">羊蹄山战鬼</div>
+    <div class="hero-title-en">GHOST OF YŌTEI — COMPLETE GUIDE</div>
+    <p class="hero-desc">涵盖角色图鉴、关卡攻略、技能解析、装备配装、资源地图等全方位内容，从新手入门到高手精通，一站搞定。</p>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-num serif">247</div>
+        <div class="h-stat-label">攻略文章</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num serif">34</div>
+        <div class="h-stat-label">角色图鉴</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num serif">18</div>
+        <div class="h-stat-label">主线关卡</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num serif">每日</div>
+        <div class="h-stat-label">内容更新</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Breadcrumb ── -->
+<div class="breadcrumb">
+  <a href="characters.html">首页</a>
+  <span>›</span>
+  <span>攻略总览</span>
+</div>
+
+<!-- ── Page body ── -->
+<div class="page-body">
+
+  <!-- Left sidebar -->
+  <aside class="sidebar-left">
+    <div class="sidenav-section">
+      <div class="sidenav-label">主要模块</div>
+      <a class="sidenav-item active" href="index.html">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        总览
+      </a>
+      <a class="sidenav-item" href="characters.html">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        角色图鉴
+      </a>
+      <a class="sidenav-item" href="stages.html">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="3,6 21,6 12,20"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+        关卡攻略
+      </a>
+      <a class="sidenav-item" href="equipment.html">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        装备/配装
+      </a>
+      <a class="sidenav-item" href="skills.html">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        技能解析
+      </a>
+      <a class="sidenav-item" href="map.html">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        资源地图
+      </a>
+    </div>
+    <div class="sidenav-section">
+      <div class="sidenav-label">入门</div>
+      <a class="sidenav-item" href="guide.html">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        新手教程
+      </a>
+      <a class="sidenav-item" href="events.html">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        活动日历
+        <span class="sidenav-badge">3</span>
+      </a>
+    </div>
+    <div class="sidenav-section">
+      <div class="sidenav-label">社区</div>
+      <a class="sidenav-item" href="#">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        讨论区
+      </a>
+      <a class="sidenav-item" href="#">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        投稿攻略
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <div class="update-banner">
+      <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      1.2 版本更新即将到来（6月1日）— 新区域「霜雪原」与新角色「白狼」攻略将在更新后第一时间发布。
+    </div>
+
+    <div class="sec-title">
+      全部模块
+      <span class="sec-title-more">共 7 个模块</span>
+    </div>
+
+    <div class="mod-grid">
+      <a class="mod-card" href="characters.html">
+        <div class="mod-card-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="mod-card-name">角色图鉴</div>
+        <div class="mod-card-count">34 位角色</div>
+        <div class="mod-card-tag">含技能树 · 稀有度</div>
+      </a>
+      <a class="mod-card" href="characters.html">
+        <div class="mod-card-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="3,6 21,6 12,20"/></svg>
+        </div>
+        <div class="mod-card-name">关卡攻略</div>
+        <div class="mod-card-count">18 主线 + 62 支线</div>
+        <div class="mod-card-tag">含隐藏宝箱位置</div>
+      </a>
+      <a class="mod-card" href="characters.html">
+        <div class="mod-card-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="mod-card-name">装备/配装</div>
+        <div class="mod-card-count">120+ 件装备</div>
+        <div class="mod-card-tag">最强配装推荐</div>
+      </a>
+      <a class="mod-card" href="characters.html">
+        <div class="mod-card-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="mod-card-name">技能解析</div>
+        <div class="mod-card-count">全技能树详解</div>
+        <div class="mod-card-tag">含伤害数值分析</div>
+      </a>
+      <a class="mod-card" href="characters.html">
+        <div class="mod-card-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div class="mod-card-name">资源地图</div>
+        <div class="mod-card-count">全区域标注</div>
+        <div class="mod-card-tag">稀有素材精确位置</div>
+      </a>
+      <a class="mod-card" href="characters.html">
+        <div class="mod-card-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <div class="mod-card-name">新手教程</div>
+        <div class="mod-card-count">手把手教学</div>
+        <div class="mod-card-tag">从零开始入门</div>
+      </a>
+      <a class="mod-card" href="characters.html">
+        <div class="mod-card-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="mod-card-name">活动日历</div>
+        <div class="mod-card-count">本周 3 个活动</div>
+        <div class="mod-card-tag">限时掉落提醒</div>
+      </a>
+    </div>
+
+    <hr class="divider">
+
+    <div class="sec-title">
+      热门攻略
+      <span class="sec-title-more">查看全部 →</span>
+    </div>
+
+    <div class="guide-list">
+      <a class="guide-item" href="characters.html">
+        <div class="diff-dot diff-hard"></div>
+        <div class="guide-info">
+          <div class="guide-name">第一章 Boss「鬼面将军」全无伤打法详解</div>
+          <div class="guide-meta">
+            <span class="tag-hot">热门</span>
+            3,200 阅读 &nbsp;·&nbsp; 关卡攻略
+          </div>
+        </div>
+        <div class="guide-arrow">
+          <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+      <a class="guide-item" href="characters.html">
+        <div class="diff-dot diff-easy"></div>
+        <div class="guide-info">
+          <div class="guide-name">新手必看：开局 30 分钟资源规划完整指南</div>
+          <div class="guide-meta">
+            <span class="tag-new">新</span>
+            1,800 阅读 &nbsp;·&nbsp; 新手教程
+          </div>
+        </div>
+        <div class="guide-arrow">
+          <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+      <a class="guide-item" href="characters.html">
+        <div class="diff-dot diff-mid"></div>
+        <div class="guide-info">
+          <div class="guide-name">「霜刃流」全配装方案 —— 最高输出数值验证</div>
+          <div class="guide-meta">
+            <span class="tag-upd">更新</span>
+            2,500 阅读 &nbsp;·&nbsp; 装备/配装
+          </div>
+        </div>
+        <div class="guide-arrow">
+          <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+      <a class="guide-item" href="characters.html">
+        <div class="diff-dot diff-hard"></div>
+        <div class="guide-info">
+          <div class="guide-name">全支线任务触发条件与三种隐藏结局达成汇总</div>
+          <div class="guide-meta">
+            4,100 阅读 &nbsp;·&nbsp; 关卡攻略
+          </div>
+        </div>
+        <div class="guide-arrow">
+          <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+      <a class="guide-item" href="characters.html">
+        <div class="diff-dot diff-mid"></div>
+        <div class="guide-info">
+          <div class="guide-name">技能树加点推荐 —— 三大流派最优解析</div>
+          <div class="guide-meta">
+            1,400 阅读 &nbsp;·&nbsp; 技能解析
+          </div>
+        </div>
+        <div class="guide-arrow">
+          <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+    </div>
+
+    <hr class="divider">
+
+    <div class="sec-title">
+      角色速览
+      <span class="sec-title-more">查看全部角色 →</span>
+    </div>
+
+    <div class="char-row">
+      <div class="char-card">
+        <div class="char-portrait">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span class="char-rarity">★★★</span>
+        </div>
+        <div class="char-name-label">Atsu</div>
+      </div>
+      <div class="char-card">
+        <div class="char-portrait">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span class="char-rarity">★★★</span>
+        </div>
+        <div class="char-name-label">鬼面将军</div>
+      </div>
+      <div class="char-card">
+        <div class="char-portrait">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span class="char-rarity" style="color:var(--mist)">★★</span>
+        </div>
+        <div class="char-name-label">雪姬</div>
+      </div>
+      <div class="char-card">
+        <div class="char-portrait">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span class="char-rarity" style="color:var(--mist)">★★</span>
+        </div>
+        <div class="char-name-label">影鬼</div>
+      </div>
+      <div class="char-card">
+        <div class="char-portrait">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span class="char-rarity">★★★</span>
+        </div>
+        <div class="char-name-label">火巫</div>
+      </div>
+      <div class="char-card">
+        <div class="char-portrait">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span class="char-rarity" style="color:var(--mist)">★★</span>
+        </div>
+        <div class="char-name-label">山伏</div>
+      </div>
+      <div class="char-more" href="characters.html">
+        <span>+28</span>
+        更多角色
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Right sidebar -->
+  <aside class="sidebar-right">
+
+    <div class="widget">
+      <div class="widget-title">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        活动日历
+      </div>
+      <div class="event-row">
+        <div class="event-date-box">
+          <div class="event-day">21</div>
+          <div class="event-mon">5月</div>
+        </div>
+        <div>
+          <div class="event-info-name">「霜月祭」限时副本</div>
+          <div class="event-info-sub"><span class="tag-hot" style="margin-right:4px">限时</span>稀有素材掉率 ×2</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-date-box">
+          <div class="event-day">25</div>
+          <div class="event-mon">5月</div>
+        </div>
+        <div>
+          <div class="event-info-name">公会战 第三赛季</div>
+          <div class="event-info-sub">积分奖励 · 专属称号</div>
+        </div>
+      </div>
+      <div class="event-row">
+        <div class="event-date-box">
+          <div class="event-day">01</div>
+          <div class="event-mon">6月</div>
+        </div>
+        <div>
+          <div class="event-info-name">1.2 版本更新</div>
+          <div class="event-info-sub"><span class="tag-new" style="margin-right:4px">即将</span>新区域 · 新角色</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-title">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        本周热搜
+      </div>
+      <div class="hot-row">
+        <span class="hot-rank top">1</span>
+        <span class="hot-name">鬼面将军打法</span>
+        <span class="hot-count">3.2k</span>
+      </div>
+      <div class="hot-row">
+        <span class="hot-rank top">2</span>
+        <span class="hot-name">霜刃流配装</span>
+        <span class="hot-count">2.5k</span>
+      </div>
+      <div class="hot-row">
+        <span class="hot-rank top">3</span>
+        <span class="hot-name">隐藏结局触发方法</span>
+        <span class="hot-count">2.1k</span>
+      </div>
+      <div class="hot-row">
+        <span class="hot-rank">4</span>
+        <span class="hot-name">新手资源规划</span>
+        <span class="hot-count">1.8k</span>
+      </div>
+      <div class="hot-row">
+        <span class="hot-rank">5</span>
+        <span class="hot-name">技能树加点推荐</span>
+        <span class="hot-count">1.4k</span>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-title">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        快速导航
+      </div>
+      <button class="quick-btn">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        新手入门指南 →
+      </button>
+      <button class="quick-btn">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        最强配装推荐 →
+      </button>
+      <button class="quick-btn">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        全成就解锁攻略 →
+      </button>
+      <button class="quick-btn">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        隐藏支线任务汇总 →
+      </button>
+    </div>
+
+    <div class="widget">
+      <div class="widget-title">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        难度说明
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text2)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="diff-dot diff-easy" style="width:8px;height:8px;border-radius:50%;flex-shrink:0"></div>
+          <span>简单 — 新手友好</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="diff-dot diff-mid" style="width:8px;height:8px;border-radius:50%;flex-shrink:0"></div>
+          <span>中等 — 需要练习</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="diff-dot diff-hard" style="width:8px;height:8px;border-radius:50%;flex-shrink:0"></div>
+          <span>困难 — 高手挑战</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-logo">羊蹄山战鬼 · 攻略站</div>
+  <div class="footer-links">
+    <a href="characters.html">关于我们</a>
+    <a href="characters.html">投稿攻略</a>
+    <a href="characters.html">免责声明</a>
+    <a href="characters.html">联系我们</a>
+  </div>
+  <div class="footer-copy">© 2026 非官方粉丝站 · 与 Sony Interactive Entertainment 无关联</div>
+</footer>
+
+
+
+<script>
+(function(){
+  var BAR = 68;
+
+  // Smooth scroll ONLY for anchor links (#xxx) — let real page hrefs work normally
+  document.querySelectorAll('a.sidenav-item[href^="#"], a.quick-btn[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = this.getAttribute('href').slice(1);
+      if(!id) return;
+      var target = document.getElementById(id);
+      if(!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.scrollY - BAR;
+      window.scrollTo({top: top, behavior: 'smooth'});
+      document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+      this.classList.add('active');
+    });
+  });
+
+  // Filter buttons (装备 / 角色 页面)
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var row = this.closest('.filter-row');
+      if(!row) return;
+      row.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+      var txt = this.textContent.trim();
+      // Character grid
+      if(document.getElementById('char-grid') && window.filterChar){
+        var map = {'全部':'all','火属性':'fire','冰属性':'ice','风属性':'wind','暗属性':'dark',
+                   '攻击型':'atk','防御型':'def','辅助型':'sup','刺客型':'agt'};
+        if(map[txt] !== undefined){ filterChar(this, map[txt]); }
+      }
+      // Equipment rows
+      var rows = document.querySelectorAll('.equip-row-full');
+      if(rows.length && txt !== '全部'){
+        rows.forEach(function(row){
+          var tag = row.querySelector('.equip-row-tag');
+          row.style.display = (tag && tag.textContent.indexOf(txt) >= 0) ? '' : 'none';
+        });
+      } else if(rows.length && txt === '全部'){
+        rows.forEach(function(r){ r.style.display = ''; });
+      }
+    });
+  });
+
+  // Scroll spy
+  var pairs = [];
+  document.querySelectorAll('a.sidenav-item[href^="#"]').forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = id && document.getElementById(id);
+    if(el) pairs.push({el:el, a:a});
+  });
+  if(pairs.length){
+    window.addEventListener('scroll', function(){
+      var scrollY = window.scrollY + 80;
+      var cur = null;
+      pairs.forEach(function(p){ if(p.el.offsetTop <= scrollY) cur = p; });
+      if(cur){ pairs.forEach(function(p){ p.a.classList.remove('active'); }); cur.a.classList.add('active'); }
+    }, {passive:true});
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新手教程 — 羊蹄山战鬼攻略站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --ink: #0d0b08;
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --paper3: #e2dcd0;
+  --red: #8b1a1a;
+  --red-light: #c46030;
+  --red-dim: #4a1010;
+  --gold: #c8a050;
+  --gold-dim: #8a6830;
+  --mist: #a09880;
+  --mist-dark: #605848;
+  --text: #1e1a14;
+  --text2: #4a4438;
+  --text3: #7a7060;
+  --border: rgba(30,26,20,0.12);
+  --border2: rgba(30,26,20,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+.serif { font-family: 'Noto Serif SC', serif; }
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--ink);
+  border-bottom: 2px solid var(--red);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+}
+.logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+.logo-text { font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:#f0e8d8; letter-spacing:0.05em; }
+.logo-sub { font-size:11px; color:var(--mist); margin-left:6px; letter-spacing:0.08em; }
+.topnav { display:flex; gap:2px; }
+.topnav a {
+  font-size:13px; color:var(--mist); padding:6px 14px;
+  border-radius:4px; text-decoration:none; letter-spacing:0.04em;
+  transition:color 0.2s,background 0.2s; cursor:pointer;
+}
+.topnav a:hover { color:#f0e8d8; background:rgba(255,255,255,0.06); }
+.topnav a.active { color:var(--red-light); }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.search-wrap {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px; display:flex; align-items:center; gap:8px; padding:0 12px; height:34px;
+}
+.search-wrap svg { width:14px; height:14px; stroke:var(--mist); fill:none; flex-shrink:0; }
+.search-wrap input {
+  background:none; border:none; outline:none; font-size:13px;
+  color:#f0e8d8; width:160px; font-family:'Noto Sans SC',sans-serif;
+}
+.search-wrap input::placeholder { color:var(--mist-dark); }
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  padding:10px 40px; background:var(--paper2); border-bottom:1px solid var(--border);
+  font-size:12px; color:var(--text3); display:flex; gap:6px; align-items:center;
+}
+.breadcrumb a { color:var(--text3); text-decoration:none; }
+.breadcrumb a:hover { color:var(--red); }
+.breadcrumb span { color:var(--border2); }
+
+/* ── Layout ── */
+.page-body { display:flex; min-height:calc(100vh - 200px); }
+.sidebar-left {
+  width:200px; flex-shrink:0; border-right:1px solid var(--border);
+  background:var(--paper); padding:24px 0;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+.main-content { flex:1; padding:32px 36px; min-width:0; }
+.sidebar-right {
+  width:260px; flex-shrink:0; border-left:1px solid var(--border);
+  background:var(--paper); padding:24px 20px;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+
+/* ── Sidenav ── */
+.sidenav-label { font-size:10px; color:var(--mist-dark); letter-spacing:0.12em; text-transform:uppercase; padding:8px 20px 4px; }
+.sidenav-item {
+  display:flex; align-items:center; gap:10px; padding:8px 20px;
+  font-size:13px; color:var(--text2); cursor:pointer;
+  transition:background 0.15s,color 0.15s;
+  border-left:2px solid transparent; text-decoration:none;
+}
+.sidenav-item:hover { background:var(--paper2); color:var(--text); }
+.sidenav-item.active { background:var(--paper2); color:var(--red); border-left-color:var(--red); font-weight:500; }
+.sidenav-item svg { width:15px; height:15px; stroke:currentColor; fill:none; flex-shrink:0; }
+.sidenav-badge { margin-left:auto; font-size:10px; background:var(--red); color:#fff; border-radius:10px; padding:1px 6px; }
+
+/* ── Page header ── */
+.page-header {
+  background:var(--ink); padding:36px 40px 32px;
+  position:relative; overflow:hidden;
+  border-bottom:2px solid var(--red);
+}
+.page-header-bg {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 50% 100% at 90% 50%, rgba(139,26,26,0.15) 0%, transparent 70%);
+}
+.page-header-inner { position:relative; }
+.page-eyebrow { font-size:11px; color:var(--red-light); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.page-eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--red-light); }
+.page-title { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:700; color:#f5ede0; margin-bottom:8px; }
+.page-desc { font-size:13px; color:#9a9080; line-height:1.8; }
+
+/* ── Section title ── */
+.sec-title {
+  font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700;
+  color:var(--text); margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-title::before { content:''; display:block; width:4px; height:18px; background:var(--red); border-radius:2px; }
+.sec-title-more { margin-left:auto; font-family:'Noto Sans SC',sans-serif; font-size:12px; color:var(--text3); font-weight:400; }
+
+/* ── Cards ── */
+.card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:10px; padding:18px 16px;
+  transition:border-color 0.2s, transform 0.15s;
+  text-decoration: none; display: block; color: var(--text);
+}
+.card:hover { border-color:var(--border2); transform:translateY(-1px); }
+.card-red:hover { border-color:var(--red); }
+
+/* ── Tags ── */
+.tag { display:inline-block; font-size:11px; border-radius:3px; padding:2px 7px; }
+.tag-hot  { background:#fdf0f0; color:#a03030; border:1px solid #f0c0c0; }
+.tag-new  { background:#f0fdf0; color:#2a6a2a; border:1px solid #b0dbb0; }
+.tag-upd  { background:#fdfaf0; color:#7a6010; border:1px solid #e0d090; }
+.tag-lim  { background:#fdf0e8; color:var(--red-light); border:1px solid #f0c8a0; }
+.tag-s    { background:#f0f0fd; color:#4040a0; border:1px solid #c0c0f0; }
+
+/* ── Diff dots ── */
+.diff-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; display:inline-block; }
+.diff-easy { background:#3a7a3a; }
+.diff-mid  { background:#9a7010; }
+.diff-hard { background:var(--red); }
+
+/* ── Widget (right sidebar) ── */
+.widget { background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px; }
+.widget-title { font-size:13px; font-weight:500; color:var(--text); margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+.widget-title svg { width:14px; height:14px; stroke:var(--red); fill:none; }
+
+/* ── Table ── */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table th { font-size:11px; color:var(--text3); font-weight:500; letter-spacing:0.06em; text-align:left; padding:8px 12px; border-bottom:1px solid var(--border2); background:var(--paper2); }
+.data-table td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text2); vertical-align:middle; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:var(--paper); }
+
+/* ── Filters ── */
+.filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.filter-btn {
+  font-size:12px; padding:6px 14px; border-radius:20px;
+  border:1px solid var(--border2); background:#fff;
+  color:var(--text2); cursor:pointer; font-family:'Noto Sans SC',sans-serif;
+  transition:all 0.15s;
+}
+.filter-btn:hover, .filter-btn.active { background:var(--red); color:#fff; border-color:var(--red); }
+
+/* ── Star rating ── */
+.stars { color:var(--gold); font-size:12px; letter-spacing:1px; }
+
+/* ── Divider ── */
+.divider { border:none; border-top:1px solid var(--border); margin:28px 0; }
+
+/* ── Quick btn ── */
+.quick-btn {
+  display:flex; align-items:center; gap:8px; width:100%;
+  padding:9px 12px; background:var(--paper2); border:1px solid var(--border);
+  border-radius:7px; font-size:13px; color:var(--text2); cursor:pointer;
+  margin-bottom:7px; transition:background 0.15s,border-color 0.15s;
+  font-family:'Noto Sans SC',sans-serif; text-align:left; text-decoration:none;
+}
+.quick-btn:hover { background:#fdf0e8; border-color:var(--red-light); color:var(--red); }
+.quick-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; flex-shrink:0; }
+
+/* ── Progress bar ── */
+.progress-bar { height:6px; background:var(--paper3); border-radius:3px; overflow:hidden; margin-top:4px; }
+.progress-fill { height:100%; background:var(--red); border-radius:3px; }
+
+/* ── Footer ── */
+footer {
+  background:var(--ink); padding:28px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-logo { font-family:'Noto Serif SC',serif; font-size:14px; color:var(--mist); }
+.footer-links { display:flex; gap:20px; }
+.footer-links a { font-size:12px; color:var(--mist-dark); text-decoration:none; }
+.footer-links a:hover { color:var(--mist); }
+.footer-copy { font-size:12px; color:#3a3428; }
+
+/* ── Animations ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.4s ease both; }
+
+/* ── Responsive ── */
+@media (max-width:900px) {
+  .sidebar-left, .sidebar-right { display:none; }
+  .topnav { display:none; }
+  .page-header { padding:28px 20px; }
+  .main-content { padding:20px; }
+  .topbar { padding:0 20px; }
+  .breadcrumb { padding:10px 20px; }
+  footer { flex-direction:column; gap:12px; text-align:center; padding:20px; }
+}
+
+</style>
+<style>
+/* Progress tracker */
+.progress-track{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:24px}
+.progress-track-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.progress-steps{display:flex;gap:0;position:relative}
+.progress-steps::before{content:'';position:absolute;top:16px;left:0;right:0;height:2px;background:var(--border);z-index:0}
+.p-step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;cursor:pointer}
+.p-step-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--text3);transition:all 0.2s;margin-bottom:6px}
+.p-step.done .p-step-dot{background:var(--red);border-color:var(--red);color:#fff}
+.p-step.current .p-step-dot{border-color:var(--red);color:var(--red);box-shadow:0 0 0 3px rgba(139,26,26,0.15)}
+.p-step-label{font-size:11px;color:var(--text3);text-align:center;max-width:70px}
+.p-step.done .p-step-label{color:var(--text2)}
+.p-step.current .p-step-label{color:var(--red);font-weight:500}
+
+/* Chapter cards */
+.chapter-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.chapter-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color 0.2s,transform 0.15s;text-decoration:none;display:block}
+.chapter-card:hover{border-color:var(--red);transform:translateY(-2px)}
+.chapter-card.locked{opacity:0.5;pointer-events:none}
+.chapter-card-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.chapter-num-badge{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.chapter-card-body{padding:14px 16px}
+.chapter-card-title{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.chapter-card-desc{font-size:12px;color:var(--text3);line-height:1.7}
+.chapter-card-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chapter-card-footer{padding:10px 16px;background:var(--paper2);border-top:1px solid var(--border);font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
+.check-icon{color:var(--red)}
+
+/* Content block */
+.content-block{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.content-block-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.content-block-icon{width:40px;height:40px;background:var(--paper2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.content-block-icon svg{width:20px;height:20px;stroke:var(--red);fill:none}
+.content-block-title{font-family:'Noto Serif SC',serif;font-size:16px;font-weight:700;color:var(--text)}
+.content-block-sub{font-size:12px;color:var(--text3);margin-top:2px}
+.content-block-body{padding:18px 20px}
+
+/* Step list */
+.step-list{display:flex;flex-direction:column;gap:0}
+.step-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.step-item:last-child{border-bottom:none;padding-bottom:0}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-content{}
+.step-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px}
+.step-desc{font-size:13px;color:var(--text2);line-height:1.8}
+.step-tip{background:#fdf6e8;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:8px 12px;margin-top:8px;font-size:12px;color:#7a5810;line-height:1.7}
+.step-warn{background:#fdf0f0;border-left:3px solid var(--red);border-radius:0 6px 6px 0;padding:8px 12px;margin-top:8px;font-size:12px;color:#8a2020;line-height:1.7}
+
+/* Mechanic grid */
+.mechanic-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.mechanic-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;cursor:pointer;transition:border-color 0.15s}
+.mechanic-card:hover{border-color:var(--red-light)}
+.mechanic-icon{width:44px;height:44px;background:var(--paper2);border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.mechanic-icon svg{width:20px;height:20px;stroke:var(--red);fill:none}
+.mechanic-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px}
+.mechanic-desc{font-size:12px;color:var(--text3);line-height:1.6}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.faq-q{padding:14px 18px;font-size:14px;font-weight:500;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background 0.15s}
+.faq-q:hover{background:var(--paper2)}
+.faq-toggle{color:var(--red);font-size:18px;flex-shrink:0;transition:transform 0.2s}
+.faq-a{padding:0 18px 14px;font-size:13px;color:var(--text2);line-height:1.9;display:none}
+.faq-a.open{display:block}
+.faq-item.open .faq-toggle{transform:rotate(45deg)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="index.html"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div><span class="logo-text">羊蹄山战鬼<span class="logo-sub">攻略站</span></span></a>
+    <nav class="topnav">
+    <a href="index.html">首页</a>
+    <a href="characters.html">角色图鉴</a>
+    <a href="stages.html">关卡攻略</a>
+    <a href="equipment.html">装备/配装</a>
+    <a href="skills.html">技能解析</a>
+    <a href="map.html">资源地图</a>
+    <a href="guide.html" class="active">新手教程</a>
+    <a href="events.html">活动日历</a>
+  </nav>
+  <div class="topbar-right"><div class="search-wrap"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="search" placeholder="搜索教程…"></div></div>
+</header>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-inner">
+    <div class="page-eyebrow">新手教程</div>
+    <div class="page-title serif">从零开始 · 手把手入门</div>
+    <div class="page-desc">专为首次接触《羊蹄山战鬼》的玩家设计，覆盖基础操作、战斗机制、资源规划与初期最优选择。</div>
+  </div>
+</div>
+
+<div class="breadcrumb"><a href="index.html">首页</a><span>›</span><span>新手教程</span></div>
+
+<div class="page-body">
+  <aside class="sidebar-left">
+    <div class="sidenav-label">教程章节</div>
+    <a class="sidenav-item active" href="#start">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>快速开始</a>
+    <a class="sidenav-item" href="#mechanic">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>战斗机制</a>
+    <a class="sidenav-item" href="#resource">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>资源规划</a>
+    <a class="sidenav-item" href="#firstchar">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>首选角色</a>
+    <a class="sidenav-item" href="#faq">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>常见问题</a>
+    <div class="sidenav-label" style="margin-top:8px">进阶教程</div>
+    <a class="sidenav-item" href="skills.html">技能加点指南</a>
+    <a class="sidenav-item" href="equipment.html">初期配装推荐</a>
+    <a class="sidenav-item" href="stages.html">第一章全攻略</a>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- Progress tracker -->
+    <div id="start">
+      <div class="sec-title">新手进度追踪</div>
+      <div class="progress-track">
+        <div class="progress-track-title">
+          <span>你的入门进度</span>
+          <span style="font-size:12px;color:var(--text3)">点击节点标记完成</span>
+        </div>
+        <div class="progress-steps">
+          <div class="p-step done" onclick="toggleStep(this)">
+            <div class="p-step-dot">✓</div>
+            <div class="p-step-label">了解游戏</div>
+          </div>
+          <div class="p-step done" onclick="toggleStep(this)">
+            <div class="p-step-dot">✓</div>
+            <div class="p-step-label">基础操作</div>
+          </div>
+          <div class="p-step current" onclick="toggleStep(this)">
+            <div class="p-step-dot">3</div>
+            <div class="p-step-label">完成第一章</div>
+          </div>
+          <div class="p-step" onclick="toggleStep(this)">
+            <div class="p-step-dot">4</div>
+            <div class="p-step-label">初级配装</div>
+          </div>
+          <div class="p-step" onclick="toggleStep(this)">
+            <div class="p-step-dot">5</div>
+            <div class="p-step-label">技能加点</div>
+          </div>
+          <div class="p-step" onclick="toggleStep(this)">
+            <div class="p-step-dot">6</div>
+            <div class="p-step-label">挑战 Boss</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter cards -->
+    <div class="sec-title">教程章节总览</div>
+    <div class="chapter-cards">
+      <a class="chapter-card" href="#step-basic">
+        <div class="chapter-card-head">
+          <div class="chapter-num-badge" style="background:#fdf0e8;color:var(--red)">1</div>
+          <div>
+            <div class="chapter-card-title">游戏基础入门</div>
+            <div style="font-size:12px;color:var(--text3)">约 5 分钟</div>
+          </div>
+          <span class="check-icon" style="margin-left:auto">✓ 已完成</span>
+        </div>
+        <div class="chapter-card-body">
+          <div class="chapter-card-desc">界面介绍、基础移动、摄像头操控、存档与设置。适合完全没玩过同类游戏的新手。</div>
+          <div class="chapter-card-tags"><span class="tag tag-new">入门</span><span class="tag">操作</span></div>
+        </div>
+        <div class="chapter-card-footer"><span>基础操作 · 界面介绍</span><span>5 min →</span></div>
+      </a>
+      <a class="chapter-card" href="#step-combat">
+        <div class="chapter-card-head">
+          <div class="chapter-num-badge" style="background:#fdf0e8;color:var(--red)">2</div>
+          <div>
+            <div class="chapter-card-title">战斗系统详解</div>
+            <div style="font-size:12px;color:var(--text3)">约 10 分钟</div>
+          </div>
+          <span class="check-icon" style="margin-left:auto">✓ 已完成</span>
+        </div>
+        <div class="chapter-card-body">
+          <div class="chapter-card-desc">普通攻击、技能释放、闪避时机、属性克制关系与连招基础。</div>
+          <div class="chapter-card-tags"><span class="tag tag-hot">重要</span><span class="tag">战斗</span></div>
+        </div>
+        <div class="chapter-card-footer"><span>攻击 · 闪避 · 属性</span><span>10 min →</span></div>
+      </a>
+      <a class="chapter-card" href="#resource">
+        <div class="chapter-card-head">
+          <div class="chapter-num-badge" style="background:#fff3e0;color:#8a6010">3</div>
+          <div>
+            <div class="chapter-card-title">资源与成长规划</div>
+            <div style="font-size:12px;color:var(--text3)">约 8 分钟</div>
+          </div>
+          <span style="margin-left:auto;font-size:12px;color:var(--red);font-weight:500">进行中</span>
+        </div>
+        <div class="chapter-card-body">
+          <div class="chapter-card-desc">金币、素材、技能点的获取与分配策略，前 30 分钟资源最优规划。</div>
+          <div class="chapter-card-tags"><span class="tag tag-upd">进行中</span><span class="tag">资源</span></div>
+        </div>
+        <div class="chapter-card-footer"><span>金币 · 素材 · 技能点</span><span>8 min →</span></div>
+      </a>
+      <a class="chapter-card locked" href="#">
+        <div class="chapter-card-head">
+          <div class="chapter-num-badge" style="background:var(--paper2);color:var(--text3)">4</div>
+          <div>
+            <div class="chapter-card-title">进阶战斗技巧</div>
+            <div style="font-size:12px;color:var(--text3)">约 15 分钟</div>
+          </div>
+          <span style="margin-left:auto">🔒 未解锁</span>
+        </div>
+        <div class="chapter-card-body">
+          <div class="chapter-card-desc">完成第一章主线后解锁。连招循环、完美闪避、Boss 弱点分析。</div>
+          <div class="chapter-card-tags"><span class="tag">进阶</span><span class="tag">连招</span></div>
+        </div>
+        <div class="chapter-card-footer"><span>需完成第一章</span><span>15 min</span></div>
+      </a>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Step-by-step guide -->
+    <div id="step-combat" class="sec-title">战斗系统详解</div>
+    <div class="content-block">
+      <div class="content-block-head">
+        <div class="content-block-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div>
+        <div>
+          <div class="content-block-title">基础操作 · 攻击与闪避</div>
+          <div class="content-block-sub">掌握这三点，通关第一章没有难度</div>
+        </div>
+      </div>
+      <div class="content-block-body">
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">普通攻击：连击是核心</div>
+              <div class="step-desc">按攻击键可连续发动 3 段攻击，第 3 段伤害是前两段总和的 1.5 倍。务必打满三段再收手，不要随意中断连击。</div>
+              <div class="step-tip">💡 小技巧：第 3 段攻击判定帧后可立即闪避，不会损失连击数。</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">完美闪避：触发反击窗口</div>
+              <div class="step-desc">敌人攻击前 0.3 秒内按闪避键，触发「完美闪避」，时间短暂减缓并打开 1.5 秒的反击窗口。在此期间释放技能，伤害提升 40%。</div>
+              <div class="step-warn">⚠️ 新手常见错误：闪避太早或太晚，浪费反击机会。多练习感受攻击前摇。</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">属性克制：弱点就是倍率</div>
+              <div class="step-desc">每个敌人都有属性弱点。命中弱点伤害 ×1.5，命中抗性则伤害 ×0.5。第一章敌人多数弱火，携带阿琉就能轻松完成。</div>
+              <div class="step-tip">💡 敌人弱点在战斗 UI 左上角的属性图标有标注，开打前看一眼。</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">MP 管理：不要空等回蓝</div>
+              <div class="step-desc">技能消耗 MP，MP 通过普攻和受击自然回复（每秒 +5）。建议先打 2~3 段普攻积攒 MP，再释放高伤害技能，形成「攒蓝 → 爆发」节奏。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mechanics grid -->
+    <div id="mechanic" class="sec-title">核心机制速查</div>
+    <div class="mechanic-grid">
+      <div class="mechanic-card">
+        <div class="mechanic-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="mechanic-name">完美闪避</div>
+        <div class="mechanic-desc">攻击前 0.3s 内闪避，触发反击窗口，技能伤害 +40%</div>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 2c0 6-6 8-6 14a6 6 0 0012 0c0-6-6-8-6-14z"/></svg></div>
+        <div class="mechanic-name">属性克制</div>
+        <div class="mechanic-desc">弱点命中 ×1.5，抗性命中 ×0.5，开打前查属性</div>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="mechanic-name">技能冷却</div>
+        <div class="mechanic-desc">技能 CD 期间继续普攻回蓝，不要站桩等 CD</div>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="mechanic-name">护盾机制</div>
+        <div class="mechanic-desc">部分技能可生成护盾，护盾破碎前不扣 HP</div>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="mechanic-name">燃烧状态</div>
+        <div class="mechanic-desc">燃烧中的敌人受到「爆炎冲锋」伤害 +50%</div>
+      </div>
+      <div class="mechanic-card">
+        <div class="mechanic-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <div class="mechanic-name">连击计数</div>
+        <div class="mechanic-desc">连击数越高，部分被动技能触发概率越高</div>
+      </div>
+    </div>
+
+    <!-- Resource planning -->
+    <div id="resource" class="sec-title">前 30 分钟资源规划</div>
+    <div class="content-block">
+      <div class="content-block-head">
+        <div class="content-block-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+        <div>
+          <div class="content-block-title">资源分配最优策略</div>
+          <div class="content-block-sub">新手常见错误：乱花技能点、忽略宝箱、不打每日资源</div>
+        </div>
+      </div>
+      <div class="content-block-body">
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">技能点：先升终极，别乱点</div>
+              <div class="step-desc">技能点稀缺，前期优先把「战鬼之魂」升到 Lv.2（需 6 SP），再补「鬼神之怒」被动。其余技能等后期有余裕再升。</div>
+              <div class="step-warn">⚠️ 不要把技能点平均分配给所有技能，会导致哪个技能都不强。</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">装备：捡宝箱比打怪更重要</div>
+              <div class="step-desc">第一章所有宝箱装备已足够支撑通关第二章。重点寻找第 1-3 关的隐藏宝箱（神社后院左侧暗门），内含「战鬼之戒原石」，合成价值极高。</div>
+              <div class="step-tip">💡 宝箱位置参考：<a href="map.html" style="color:var(--red)">资源地图 →</a></div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">每日资源：每天打一次就够</div>
+              <div class="step-desc">每天优先采集「烈焰矿石」（霜原高地，12h 刷新），其次「活命草」（山麓草地）。只需 10 分钟，稳定积累合成材料。</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">金币：锻造优先于购买消耗品</div>
+              <div class="step-desc">消耗品（复活丹、MP 药）建议从怪物掉落获取，节省金币用于锻造核心装备。前期目标是凑齐「炎刃护甲」所需的 5 个烈焰矿石。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- First character -->
+    <div id="firstchar" class="sec-title">首选角色推荐</div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0">
+        <div style="padding:18px;border-right:1px solid var(--border);background:#fdf6f0">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <div style="width:10px;height:10px;border-radius:50%;background:var(--red)"></div>
+            <span style="font-size:14px;font-weight:500;color:var(--red)">首选：阿琉</span>
+          </div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.8">主角自带，火属性全场最强爆发。操作直觉，技能反馈明确，适合所有类型玩家。<br><br><strong>推荐指数：★★★★★</strong></div>
+        </div>
+        <div style="padding:18px;border-right:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <div style="width:10px;height:10px;border-radius:50%;background:#207040"></div>
+            <span style="font-size:14px;font-weight:500;color:#207040">次选：风刃·影</span>
+          </div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.8">攻速最快，位移灵活，适合喜欢操作的玩家。但输出爆发不如阿琉，需要更多练习。<br><br><strong>推荐指数：★★★★☆</strong></div>
+        </div>
+        <div style="padding:18px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <div style="width:10px;height:10px;border-radius:50%;background:#3060a0"></div>
+            <span style="font-size:14px;font-weight:500;color:#3060a0">辅助：雪姬</span>
+          </div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.8">防御力最高，冻结控制强。但单体伤害低，更适合作为队伍辅助而非主输出。<br><br><strong>推荐指数：★★★☆☆</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div id="faq" class="sec-title">常见问题</div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">开局应该先做主线还是支线任务？<span class="faq-toggle">+</span></div>
+      <div class="faq-a">建议先打主线到第一章结束，熟悉战斗系统后再开支线。支线奖励不会消失，但主线有等级推进门槛，过早做支线可能因等级不足受挫。</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">技能点不够用怎么办？<span class="faq-toggle">+</span></div>
+      <div class="faq-a">优先升终极技能和核心被动，忍住不要平均分配。每通关一章主线奖励 2 SP，做支线也有 1 SP 奖励。到 30 级前技能点始终紧张，这是正常设计。</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">第一章 Boss 鬼面将军太难打怎么办？<span class="faq-toggle">+</span></div>
+      <div class="faq-a">确认推荐等级达到 8 级。装备「鬼面护符」（1-4 宝箱免费获得）并携带 3 瓶复活丹。Boss 阶段二出现分身时，优先攻击发光的本体而非分身。详细打法见<a href="stages.html" style="color:var(--red)">关卡攻略</a>。</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">装备稀有度重要吗？★和★★★差别大吗？<span class="faq-toggle">+</span></div>
+      <div class="faq-a">前期（1~10 级）差别不大，★ 装备够用。到第二章后开始有明显差距，★★★ 武器的属性加成约是 ★ 的 2.5 倍。优先锻造核心武器，护甲可以晚一点。</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">活动日历里的限时活动值得参加吗？<span class="faq-toggle">+</span></div>
+      <div class="faq-a">「霜月祭」限时副本非常值得，稀有素材掉率翻倍。每天花 10~15 分钟参与即可，主线打累了换换口味，同时积累材料。详见<a href="events.html" style="color:var(--red)">活动日历</a>。</div>
+    </div>
+
+  </main>
+
+  <aside class="sidebar-right">
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>新手优先清单</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--text2)"><input type="checkbox" checked style="margin-top:2px;accent-color:var(--red)"> 完成第一章 1-1</label>
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--text2)"><input type="checkbox" checked style="margin-top:2px;accent-color:var(--red)"> 找到神社隐藏宝箱</label>
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--text2)"><input type="checkbox" style="margin-top:2px;accent-color:var(--red)"> 技能点升终极 Lv.2</label>
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--text2)"><input type="checkbox" style="margin-top:2px;accent-color:var(--red)"> 打败鬼面将军</label>
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--text2)"><input type="checkbox" style="margin-top:2px;accent-color:var(--red)"> 合成炎刃护甲</label>
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--text2)"><input type="checkbox" style="margin-top:2px;accent-color:var(--red)"> 参加首个限时活动</label>
+      </div>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>常见误区</div>
+      <div style="font-size:13px;color:var(--text2);line-height:2">
+        ❌ 技能点平均分配<br>
+        ❌ 忽略属性克制<br>
+        ❌ 不捡宝箱直接打怪<br>
+        ❌ Boss 战不备复活丹<br>
+        ❌ 过早合成低稀有装备
+      </div>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>下一步推荐</div>
+      <a class="quick-btn" href="stages.html"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="3,6 21,6 12,20"/></svg>第一章关卡攻略 →</a>
+      <a class="quick-btn" href="skills.html"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>技能加点指南 →</a>
+      <a class="quick-btn" href="equipment.html"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>初期装备推荐 →</a>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-logo">羊蹄山战鬼 · 攻略站</div>
+  <div class="footer-links"><a href="#">关于我们</a><a href="#">投稿</a><a href="#">免责声明</a></div>
+  <div class="footer-copy">© 2026 非官方粉丝站</div>
+</footer>
+
+<script>
+function toggleFaq(item) {
+  const a = item.querySelector('.faq-a');
+  const open = a.classList.toggle('open');
+  item.classList.toggle('open', open);
+}
+function toggleStep(step) {
+  const isDone = step.classList.contains('done');
+  if (isDone) {
+    step.classList.remove('done');
+    step.querySelector('.p-step-dot').textContent = step.dataset.num || '?';
+  } else {
+    step.classList.add('done');
+    step.classList.remove('current');
+    step.querySelector('.p-step-dot').textContent = '✓';
+  }
+}
+document.querySelectorAll('.p-step').forEach((s,i) => s.dataset.num = i+1);
+</script>
+
+
+<script>
+(function(){
+  var BAR = 68;
+
+  // Smooth scroll ONLY for anchor links (#xxx) — let real page hrefs work normally
+  document.querySelectorAll('a.sidenav-item[href^="#"], a.quick-btn[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = this.getAttribute('href').slice(1);
+      if(!id) return;
+      var target = document.getElementById(id);
+      if(!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.scrollY - BAR;
+      window.scrollTo({top: top, behavior: 'smooth'});
+      document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+      this.classList.add('active');
+    });
+  });
+
+  // Filter buttons (装备 / 角色 页面)
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var row = this.closest('.filter-row');
+      if(!row) return;
+      row.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+      var txt = this.textContent.trim();
+      // Character grid
+      if(document.getElementById('char-grid') && window.filterChar){
+        var map = {'全部':'all','火属性':'fire','冰属性':'ice','风属性':'wind','暗属性':'dark',
+                   '攻击型':'atk','防御型':'def','辅助型':'sup','刺客型':'agt'};
+        if(map[txt] !== undefined){ filterChar(this, map[txt]); }
+      }
+      // Equipment rows
+      var rows = document.querySelectorAll('.equip-row-full');
+      if(rows.length && txt !== '全部'){
+        rows.forEach(function(row){
+          var tag = row.querySelector('.equip-row-tag');
+          row.style.display = (tag && tag.textContent.indexOf(txt) >= 0) ? '' : 'none';
+        });
+      } else if(rows.length && txt === '全部'){
+        rows.forEach(function(r){ r.style.display = ''; });
+      }
+    });
+  });
+
+  // Scroll spy
+  var pairs = [];
+  document.querySelectorAll('a.sidenav-item[href^="#"]').forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = id && document.getElementById(id);
+    if(el) pairs.push({el:el, a:a});
+  });
+  if(pairs.length){
+    window.addEventListener('scroll', function(){
+      var scrollY = window.scrollY + 80;
+      var cur = null;
+      pairs.forEach(function(p){ if(p.el.offsetTop <= scrollY) cur = p; });
+      if(cur){ pairs.forEach(function(p){ p.a.classList.remove('active'); }); cur.a.classList.add('active'); }
+    }, {passive:true});
+  }
+})();
+</script>
+
+</body>
+</html>

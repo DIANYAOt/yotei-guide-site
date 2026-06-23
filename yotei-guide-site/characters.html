@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>角色图鉴 — 羊蹄山战鬼攻略站</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --ink: #0d0b08;
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --paper3: #e2dcd0;
+  --red: #8b1a1a;
+  --red-light: #c46030;
+  --red-dim: #4a1010;
+  --gold: #c8a050;
+  --gold-dim: #8a6830;
+  --mist: #a09880;
+  --mist-dark: #605848;
+  --text: #1e1a14;
+  --text2: #4a4438;
+  --text3: #7a7060;
+  --border: rgba(30,26,20,0.12);
+  --border2: rgba(30,26,20,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+.serif { font-family: 'Noto Serif SC', serif; }
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--ink);
+  border-bottom: 2px solid var(--red);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+}
+.logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+.logo-text { font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:#f0e8d8; letter-spacing:0.05em; }
+.logo-sub { font-size:11px; color:var(--mist); margin-left:6px; letter-spacing:0.08em; }
+.topnav { display:flex; gap:2px; }
+.topnav a {
+  font-size:13px; color:var(--mist); padding:6px 14px;
+  border-radius:4px; text-decoration:none; letter-spacing:0.04em;
+  transition:color 0.2s,background 0.2s; cursor:pointer;
+}
+.topnav a:hover { color:#f0e8d8; background:rgba(255,255,255,0.06); }
+.topnav a.active { color:var(--red-light); }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.search-wrap {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px; display:flex; align-items:center; gap:8px; padding:0 12px; height:34px;
+}
+.search-wrap svg { width:14px; height:14px; stroke:var(--mist); fill:none; flex-shrink:0; }
+.search-wrap input {
+  background:none; border:none; outline:none; font-size:13px;
+  color:#f0e8d8; width:160px; font-family:'Noto Sans SC',sans-serif;
+}
+.search-wrap input::placeholder { color:var(--mist-dark); }
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  padding:10px 40px; background:var(--paper2); border-bottom:1px solid var(--border);
+  font-size:12px; color:var(--text3); display:flex; gap:6px; align-items:center;
+}
+.breadcrumb a { color:var(--text3); text-decoration:none; }
+.breadcrumb a:hover { color:var(--red); }
+.breadcrumb span { color:var(--border2); }
+
+/* ── Layout ── */
+.page-body { display:flex; min-height:calc(100vh - 200px); }
+.sidebar-left {
+  width:200px; flex-shrink:0; border-right:1px solid var(--border);
+  background:var(--paper); padding:24px 0;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+.main-content { flex:1; padding:32px 36px; min-width:0; }
+.sidebar-right {
+  width:260px; flex-shrink:0; border-left:1px solid var(--border);
+  background:var(--paper); padding:24px 20px;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+
+/* ── Sidenav ── */
+.sidenav-label { font-size:10px; color:var(--mist-dark); letter-spacing:0.12em; text-transform:uppercase; padding:8px 20px 4px; }
+.sidenav-item {
+  display:flex; align-items:center; gap:10px; padding:8px 20px;
+  font-size:13px; color:var(--text2); cursor:pointer;
+  transition:background 0.15s,color 0.15s;
+  border-left:2px solid transparent; text-decoration:none;
+}
+.sidenav-item:hover { background:var(--paper2); color:var(--text); }
+.sidenav-item.active { background:var(--paper2); color:var(--red); border-left-color:var(--red); font-weight:500; }
+.sidenav-item svg { width:15px; height:15px; stroke:currentColor; fill:none; flex-shrink:0; }
+.sidenav-badge { margin-left:auto; font-size:10px; background:var(--red); color:#fff; border-radius:10px; padding:1px 6px; }
+
+/* ── Page header ── */
+.page-header {
+  background:var(--ink); padding:36px 40px 32px;
+  position:relative; overflow:hidden;
+  border-bottom:2px solid var(--red);
+}
+.page-header-bg {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 50% 100% at 90% 50%, rgba(139,26,26,0.15) 0%, transparent 70%);
+}
+.page-header-inner { position:relative; }
+.page-eyebrow { font-size:11px; color:var(--red-light); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.page-eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--red-light); }
+.page-title { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:700; color:#f5ede0; margin-bottom:8px; }
+.page-desc { font-size:13px; color:#9a9080; line-height:1.8; }
+
+/* ── Section title ── */
+.sec-title {
+  font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700;
+  color:var(--text); margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-title::before { content:''; display:block; width:4px; height:18px; background:var(--red); border-radius:2px; }
+.sec-title-more { margin-left:auto; font-family:'Noto Sans SC',sans-serif; font-size:12px; color:var(--text3); font-weight:400; }
+
+/* ── Cards ── */
+.card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:10px; padding:18px 16px;
+  transition:border-color 0.2s, transform 0.15s;
+  text-decoration: none; display: block; color: var(--text);
+}
+.card:hover { border-color:var(--border2); transform:translateY(-1px); }
+.card-red:hover { border-color:var(--red); }
+
+/* ── Tags ── */
+.tag { display:inline-block; font-size:11px; border-radius:3px; padding:2px 7px; }
+.tag-hot  { background:#fdf0f0; color:#a03030; border:1px solid #f0c0c0; }
+.tag-new  { background:#f0fdf0; color:#2a6a2a; border:1px solid #b0dbb0; }
+.tag-upd  { background:#fdfaf0; color:#7a6010; border:1px solid #e0d090; }
+.tag-lim  { background:#fdf0e8; color:var(--red-light); border:1px solid #f0c8a0; }
+.tag-s    { background:#f0f0fd; color:#4040a0; border:1px solid #c0c0f0; }
+
+/* ── Diff dots ── */
+.diff-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; display:inline-block; }
+.diff-easy { background:#3a7a3a; }
+.diff-mid  { background:#9a7010; }
+.diff-hard { background:var(--red); }
+
+/* ── Widget (right sidebar) ── */
+.widget { background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px; }
+.widget-title { font-size:13px; font-weight:500; color:var(--text); margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+.widget-title svg { width:14px; height:14px; stroke:var(--red); fill:none; }
+
+/* ── Table ── */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table th { font-size:11px; color:var(--text3); font-weight:500; letter-spacing:0.06em; text-align:left; padding:8px 12px; border-bottom:1px solid var(--border2); background:var(--paper2); }
+.data-table td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text2); vertical-align:middle; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:var(--paper); }
+
+/* ── Filters ── */
+.filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.filter-btn {
+  font-size:12px; padding:6px 14px; border-radius:20px;
+  border:1px solid var(--border2); background:#fff;
+  color:var(--text2); cursor:pointer; font-family:'Noto Sans SC',sans-serif;
+  transition:all 0.15s;
+}
+.filter-btn:hover:not(.active){background:var(--paper2);border-color:var(--border2);}
+.filter-btn.active{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important;font-weight:600!important;box-shadow:0 3px 10px rgba(139,26,26,0.4)!important;outline:2px solid var(--red)!important;outline-offset:1px!important;}
+
+/* ── Star rating ── */
+.stars { color:var(--gold); font-size:12px; letter-spacing:1px; }
+
+/* ── Divider ── */
+.divider { border:none; border-top:1px solid var(--border); margin:28px 0; }
+
+/* ── Quick btn ── */
+.quick-btn {
+  display:flex; align-items:center; gap:8px; width:100%;
+  padding:9px 12px; background:var(--paper2); border:1px solid var(--border);
+  border-radius:7px; font-size:13px; color:var(--text2); cursor:pointer;
+  margin-bottom:7px; transition:background 0.15s,border-color 0.15s;
+  font-family:'Noto Sans SC',sans-serif; text-align:left; text-decoration:none;
+}
+.quick-btn:hover { background:#fdf0e8; border-color:var(--red-light); color:var(--red); }
+.quick-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; flex-shrink:0; }
+
+/* ── Progress bar ── */
+.progress-bar { height:6px; background:var(--paper3); border-radius:3px; overflow:hidden; margin-top:4px; }
+.progress-fill { height:100%; background:var(--red); border-radius:3px; }
+
+/* ── Footer ── */
+footer {
+  background:var(--ink); padding:28px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-logo { font-family:'Noto Serif SC',serif; font-size:14px; color:var(--mist); }
+.footer-links { display:flex; gap:20px; }
+.footer-links a { font-size:12px; color:var(--mist-dark); text-decoration:none; }
+.footer-links a:hover { color:var(--mist); }
+.footer-copy { font-size:12px; color:#3a3428; }
+
+/* ── Animations ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.4s ease both; }
+
+/* ── Responsive ── */
+@media (max-width:900px) {
+  .sidebar-left, .sidebar-right { display:none; }
+  .topnav { display:none; }
+  .page-header { padding:28px 20px; }
+  .main-content { padding:20px; }
+  .topbar { padding:0 20px; }
+  .breadcrumb { padding:10px 20px; }
+  footer { flex-direction:column; gap:12px; text-align:center; padding:20px; }
+}
+
+</style>
+<style>
+.char-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; margin-bottom:32px; }
+.char-card {
+  cursor:pointer; background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; cursor:pointer; transition:border-color 0.2s,transform 0.15s; text-decoration:none; display:block; }
+.char-card:hover { border-color:var(--red); transform:translateY(-2px); }
+.char-portrait { height:120px; background:linear-gradient(160deg,var(--paper2) 0%,var(--paper3) 100%); display:flex; align-items:center; justify-content:center; position:relative; }
+.char-portrait svg { width:52px; height:52px; stroke:var(--mist); fill:none; opacity:0.5; }
+.char-rarity { position:absolute; top:8px; right:8px; font-size:11px; }
+.char-element { position:absolute; bottom:8px; left:8px; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; }
+.el-fire { background:#fdf0e8; color:var(--red); }
+.el-ice  { background:#e8f0fd; color:#3060a0; }
+.el-wind { background:#e8fdf0; color:#207040; }
+.el-dark { background:#f0e8fd; color:#6030a0; }
+.char-body { padding:10px 12px; }
+.char-name { font-size:14px; font-weight:500; color:var(--text); margin-bottom:3px; }
+.char-role { font-size:12px; color:var(--text3); }
+.char-tags { margin-top:7px; display:flex; gap:4px; flex-wrap:wrap; }
+
+.detail-panel { background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:24px; }
+.detail-header-top{display:flex;gap:20px;align-items:flex-start;}
+.detail-header{padding:16px 20px 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:0;}
+.detail-portrait{width:200px;height:200px;background:linear-gradient(135deg,var(--paper2),var(--paper3));border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+.detail-portrait svg { width:40px; height:40px; stroke:var(--mist); fill:none; }
+.detail-meta h2 { font-family:'Noto Serif SC',serif; font-size:20px; font-weight:700; color:var(--text); margin-bottom:4px; }
+.detail-meta p { font-size:13px; color:var(--text3); line-height:1.7; }
+.stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.stat-cell { background:#fff; padding:14px 16px; }
+.stat-label { font-size:11px; color:var(--text3); margin-bottom:4px; letter-spacing:0.04em; }
+.stat-val { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--text); }
+.skill-row { padding:14px 16px; border-bottom:1px solid var(--border); display:flex; gap:12px; align-items:flex-start; }
+.skill-row:last-child { border-bottom:none; }
+.skill-icon { width:36px; height:36px; background:var(--paper2); border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.skill-icon svg { width:16px; height:16px; stroke:var(--red); fill:none; }
+.skill-name { font-size:14px; font-weight:500; color:var(--text); margin-bottom:3px; }
+.skill-desc { font-size:12px; color:var(--text3); line-height:1.7; }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<header class="topbar">
+  <a class="logo" href="index.html">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div>
+    <span class="logo-text">羊蹄山战鬼<span class="logo-sub">攻略站</span></span>
+  </a>
+    <nav class="topnav">
+    <a href="index.html">首页</a>
+    <a href="characters.html" class="active">角色图鉴</a>
+    <a href="stages.html">关卡攻略</a>
+    <a href="equipment.html">装备/配装</a>
+    <a href="skills.html">技能解析</a>
+    <a href="map.html">资源地图</a>
+    <a href="guide.html">新手教程</a>
+    <a href="events.html">活动日历</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" placeholder="搜索角色…">
+    </div>
+  </div>
+</header>
+
+<!-- Header -->
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-inner">
+    <div class="page-eyebrow">角色图鉴</div>
+    <div class="page-title serif">全角色图鉴</div>
+    <div class="page-desc">收录游戏内全部 34 位角色，含属性、技能、稀有度及推荐配置。</div>
+  </div>
+</div>
+
+<div class="breadcrumb">
+  <a href="index.html">首页</a><span>›</span><span>角色图鉴</span>
+</div>
+
+<div class="page-body">
+  <!-- Left nav -->
+  <aside class="sidebar-left">
+    <div class="sidenav-label">筛选属性</div>
+    <a class="sidenav-item active" href="#" onclick="sideFilter(this,'all');return false;"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>全部角色</a>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'fire');return false;"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 2c0 6-6 8-6 14a6 6 0 0012 0c0-6-6-8-6-14z"/></svg>火属性</a>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'ice');return false;"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>冰属性</a>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'wind');return false;"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2"/></svg>风属性</a>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'dark');return false;"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>暗属性</a>
+    <div class="sidenav-label" style="margin-top:8px">战斗定位</div>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'burst');return false;">⚡ 爆发型</a>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'dps');return false;">⚔️ 持续输出</a>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'control');return false;">❄ 控制型</a>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'heal');return false;">💚 治愈型</a>
+    <div class="sidenav-label" style="margin-top:8px">按稀有度</div>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'legendary');return false;">★★★ 传说</a>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'rare');return false;">★★ 稀有</a>
+    <a class="sidenav-item" href="#" onclick="sideFilter(this,'common');return false;">★ 普通</a>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterChar(this,'all')">全部</button>
+      <button class="filter-btn" onclick="filterChar(this,'fire')">🔥 火属性</button>
+      <button class="filter-btn" onclick="filterChar(this,'ice')">❄️ 冰属性</button>
+      <button class="filter-btn" onclick="filterChar(this,'wind')">💨 风属性</button>
+      <button class="filter-btn" onclick="filterChar(this,'dark')">🌑 暗属性</button>
+      <button class="filter-btn" onclick="filterChar(this,'burst')">⚡ 爆发型</button>
+      <button class="filter-btn" onclick="filterChar(this,'dps')">⚔️ 持续输出</button>
+      <button class="filter-btn" onclick="filterChar(this,'control')">❄ 控制型</button>
+      <button class="filter-btn" onclick="filterChar(this,'heal')">💚 治愈型</button>
+      <button class="filter-btn" onclick="filterChar(this,'legendary')">★★★</button>
+      <button class="filter-btn" onclick="filterChar(this,'rare')">★★</button>
+      <button class="filter-btn" onclick="filterChar(this,'common')">★</button>
+    </div>
+
+    <!-- ★★★ 传说 -->
+    <div class="sec-title">传说角色 <span class="sec-title-more">★★★ · 共 8 位</span></div>
+    <div class="char-grid" id="char-grid">
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="atk" onclick="showDetail('atsu')" data-battle="burst" data-rarity="legendary">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_atsu" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_atsu" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_atsu)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_atsu)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C34 22 30 26 30 31 C30 36 34 40 40 40 C46 40 50 36 50 31 C50 26 46 22 40 22Z" fill="#e8c090"/>
+          <path d="M32 22 C28 18 32 12 40 14 C48 12 52 18 48 22 C44 18 36 18 32 22Z" fill="#2a1008"/>
+          <path d="M28 40 L30 70 L40 65 L50 70 L52 40 C50 44 46 46 40 46 C34 46 30 44 28 40Z" fill="#8b1a1a"/>
+          <path d="M28 40 L20 44 L22 62 L30 58Z" fill="#8b1a1a"/>
+          <path d="M52 40 L60 44 L58 62 L50 58Z" fill="#8b1a1a"/>
+          <line x1="58" y1="30" x2="74" y2="8" stroke="#ff6030" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="60" y1="34" x2="76" y2="16" stroke="#c46030" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="40" cy="31" r="2" fill="#3a2010"/>
+          <path d="M36 31 L38 31 M42 31 L44 31" stroke="#3a2010" stroke-width="1.5"/>
+          <path d="M37 36 Q40 38 43 36" fill="none" stroke="#c46030" stroke-width="1.2"/>
+          <path d="M55 28 L70 20 L68 35 Z" fill="#ff6030" opacity="0.7"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#c8a050" font-family="serif">★★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">阿琉</text>
+    </svg></div>
+        <div class="char-body">
+          <div class="char-name">阿琉（Atsu）</div>
+          <div class="char-role">攻击型 · 主角</div>
+          <div class="char-tags"><span class="tag tag-hot">主角</span><span class="tag tag-lim">S级</span></div>
+        </div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="dark" data-role="atk" onclick="showDetail('onimask')" data-battle="burst" data-rarity="legendary">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_onimask" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_onimask" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#06040e"/>
+      <rect width="80" height="96" fill="url(#pg_onimask)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_onimask)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#8050c0" stroke-width="0.5" opacity="0.4"/>
+      <rect x="26" y="18" width="28" height="28" rx="8" fill="#3a0808" stroke="#301080" stroke-width="2"/>
+          <ellipse cx="35" cy="29" rx="5" ry="4" fill="#c080ff" opacity="0.9"/>
+          <ellipse cx="45" cy="29" rx="5" ry="4" fill="#c080ff" opacity="0.9"/>
+          <ellipse cx="35" cy="29" rx="2.5" ry="2" fill="#ff2020"/>
+          <ellipse cx="45" cy="29" rx="2.5" ry="2" fill="#ff2020"/>
+          <path d="M33 38 L37 41 L40 38 L43 41 L47 38" fill="none" stroke="#301080" stroke-width="2"/>
+          <path d="M33 22 L30 15 M47 22 L50 15" stroke="#c080ff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M24 46 L26 76 L40 71 L54 76 L56 46 C52 52 46 54 40 54 C34 54 28 52 24 46Z" fill="#1a0808"/>
+          <path d="M24 46 L14 50 L16 72 L26 67Z" fill="#1a0808"/>
+          <path d="M56 46 L66 50 L64 72 L54 67Z" fill="#1a0808"/>
+          <path d="M8 35 L22 50 L12 54Z" fill="#301080" opacity="0.7"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#06040e" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#c8a050" font-family="serif">★★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#06040e" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#8050c0" font-family="serif">鬼面将军</text>
+    </svg></div>
+        <div class="char-body">
+          <div class="char-name">鬼面将军</div>
+          <div class="char-role">攻击型 · 主要反派</div>
+          <div class="char-tags"><span class="tag tag-s">BOSS</span></div>
+        </div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="sup" onclick="showDetail('kichou')" data-battle="heal" data-rarity="legendary">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kichou" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kichou" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_kichou)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kichou)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 23 C34 23 30 27 30 32 C30 37 34 41 40 41 C46 41 50 37 50 32 C50 27 46 23 40 23Z" fill="#e8c090"/>
+          <path d="M28 20 Q40 10 52 20 L50 17 Q40 8 30 17Z" fill="#c08020"/>
+          <circle cx="40" cy="13" r="7" fill="#ff6030" opacity="0.5"/>
+          <circle cx="40" cy="13" r="4" fill="#ff6030" opacity="0.8"/>
+          <path d="M34 13 L40 5 L46 13" fill="none" stroke="#ff6030" stroke-width="2"/>
+          <path d="M28 41 L30 70 L40 65 L50 70 L52 41 C48 46 44 48 40 48 C36 48 32 46 28 41Z" fill="#8b1a1a"/>
+          <path d="M28 41 L20 44 L22 63 L30 59Z" fill="#8b1a1a"/>
+          <path d="M52 41 L60 44 L58 63 L50 59Z" fill="#8b1a1a"/>
+          <circle cx="36" cy="31" r="2" fill="#4a2808"/>
+          <circle cx="44" cy="31" r="2" fill="#4a2808"/>
+          <path d="M37 37 Q40 40 43 37" fill="none" stroke="#c46030" stroke-width="1.2"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#c8a050" font-family="serif">★★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">火巫·橙鸟</text>
+    </svg></div>
+        <div class="char-body">
+          <div class="char-name">火巫・橙鸟</div>
+          <div class="char-role">辅助型 · 神官</div>
+          <div class="char-tags"><span class="tag tag-new">推荐</span></div>
+        </div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="wind" data-role="atk" onclick="showDetail('kazekiri')" data-battle="dps" data-rarity="legendary">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kazekiri" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kazekiri" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04140a"/>
+      <rect width="80" height="96" fill="url(#pg_kazekiri)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kazekiri)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#30a060" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#d8e8d8"/>
+          <path d="M32 21 L30 14 L40 17 L50 14 L48 21Z" fill="#1a3020"/>
+          <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#105030"/>
+          <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#105030"/>
+          <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#105030"/>
+          <path d="M60 16 L76 38 L62 34Z" fill="#60e0a0" opacity="0.85"/>
+          <path d="M63 25 L78 46 L64 42Z" fill="#30a060" opacity="0.6"/>
+          <circle cx="36" cy="30" r="1.8" fill="#1a3020"/>
+          <circle cx="44" cy="30" r="1.8" fill="#1a3020"/>
+          <path d="M37 36 Q40 39 43 36" fill="none" stroke="#30a060" stroke-width="1.2"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04140a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#c8a050" font-family="serif">★★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04140a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#30a060" font-family="serif">风刃·影</text>
+    </svg></div>
+        <div class="char-body">
+          <div class="char-name">风刃・影</div>
+          <div class="char-role">攻击型 · 刺客</div>
+          <div class="char-tags"><span class="tag tag-upd">热门</span></div>
+        </div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="ice" data-role="def" onclick="showDetail('yukihime')" data-battle="control" data-rarity="legendary">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_yukihime" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_yukihime" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04101a"/>
+      <rect width="80" height="96" fill="url(#pg_yukihime)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_yukihime)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#4080c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C34 22 30 26 30 32 C30 38 34 42 40 42 C46 42 50 38 50 32 C50 26 46 22 40 22Z" fill="#dce8f0"/>
+          <path d="M28 18 Q40 10 52 18 L50 15 Q40 7 30 15Z" fill="#c0d8f8"/>
+          <path d="M26 42 L28 72 L40 67 L52 72 L54 42 C50 47 46 49 40 49 C34 49 30 47 26 42Z" fill="#1040a0"/>
+          <path d="M26 42 L16 46 L18 68 L28 63Z" fill="#1040a0"/>
+          <path d="M54 42 L64 46 L62 68 L52 63Z" fill="#1040a0"/>
+          <path d="M16 55 L10 65 L20 68 L22 56Z" fill="#80c0ff" opacity="0.6"/>
+          <circle cx="35" cy="31" r="2" fill="#4080c0"/>
+          <circle cx="45" cy="31" r="2" fill="#4080c0"/>
+          <path d="M37 37 Q40 40 43 37" fill="none" stroke="#4080c0" stroke-width="1.2"/>
+          <circle cx="14" cy="52" r="5" fill="#80c0ff" opacity="0.4"/>
+          <circle cx="10" cy="62" r="3" fill="#80c0ff" opacity="0.3"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04101a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#c8a050" font-family="serif">★★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04101a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#4080c0" font-family="serif">雪姬</text>
+    </svg></div>
+        <div class="char-body">
+          <div class="char-name">雪姬</div>
+          <div class="char-role">防御型 · 守护者</div>
+          <div class="char-tags"><span class="tag tag-new">推荐</span></div>
+        </div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="dark" data-role="atk" onclick="showDetail('kagekiri')" data-battle="burst" data-rarity="legendary">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kagekiri" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kagekiri" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#06040e"/>
+      <rect width="80" height="96" fill="url(#pg_kagekiri)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kagekiri)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#8050c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#c8b8d8"/>
+          <path d="M31 21 L29 13 L40 17 L51 13 L49 21Z" fill="#1a0840"/>
+          <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#301080"/>
+          <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#301080"/>
+          <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#301080"/>
+          <path d="M6 38 L20 55 L10 58Z" fill="#c080ff" opacity="0.8"/>
+          <path d="M8 46 L22 62 L12 65Z" fill="#8050c0" opacity="0.6"/>
+          <circle cx="36" cy="30" r="2" fill="#301080"/>
+          <circle cx="44" cy="30" r="2" fill="#301080"/>
+          <path d="M37 36 Q40 39 43 36" fill="none" stroke="#8050c0" stroke-width="1.2"/>
+          <path d="M4 54 L16 66 L8 68Z" fill="#8050c0" opacity="0.4"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#06040e" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#c8a050" font-family="serif">★★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#06040e" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#8050c0" font-family="serif">影切·凛</text>
+    </svg></div>
+        <div class="char-body">
+          <div class="char-name">影切・凛</div>
+          <div class="char-role">攻击型 · 暗杀者</div>
+          <div class="char-tags"><span class="tag tag-upd">高输出</span></div>
+        </div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="atk" onclick="showDetail('ryoujin')" data-battle="burst" data-rarity="legendary">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_ryoujin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_ryoujin" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_ryoujin)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_ryoujin)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C34 22 30 26 30 32 C30 38 34 42 40 42 C46 42 50 38 50 32 C50 26 46 22 40 22Z" fill="#e8c090"/>
+          <path d="M29 20 Q40 10 51 20 L49 17 Q40 8 31 17Z" fill="#6a2808"/>
+          <path d="M28 42 L30 71 L40 66 L50 71 L52 42 C48 47 44 49 40 49 C36 49 32 47 28 42Z" fill="#8b1a1a"/>
+          <path d="M28 42 L20 46 L22 65 L30 60Z" fill="#8b1a1a"/>
+          <path d="M52 42 L60 46 L58 65 L50 60Z" fill="#8b1a1a"/>
+          <path d="M58 14 L76 4 L74 26 L66 20Z" fill="#ff6030" opacity="0.9"/>
+          <path d="M60 22 L78 14 L75 34Z" fill="#c46030" opacity="0.7"/>
+          <circle cx="36" cy="31" r="2" fill="#3a1804"/>
+          <circle cx="44" cy="31" r="2" fill="#3a1804"/>
+          <path d="M37 38 Q40 41 43 38" fill="none" stroke="#c46030" stroke-width="1.2"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#c8a050" font-family="serif">★★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">龙刃·炎王</text>
+    </svg></div>
+        <div class="char-body">
+          <div class="char-name">龙刃・炎王</div>
+          <div class="char-role">攻击型 · 龙族战士</div>
+          <div class="char-tags"><span class="tag tag-hot">限定</span></div>
+        </div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="wind" data-role="sup" onclick="showDetail('karasu')" data-battle="control" data-rarity="legendary">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_karasu" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_karasu" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04140a"/>
+      <rect width="80" height="96" fill="url(#pg_karasu)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_karasu)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#30a060" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 32 C31 38 35 42 40 42 C45 42 49 38 49 32 C49 26 45 22 40 22Z" fill="#d8e8d8"/>
+          <path d="M29 18 Q40 8 51 18" fill="none" stroke="#30a060" stroke-width="2.5"/>
+          <path d="M28 42 L30 71 L40 66 L50 71 L52 42 C48 47 44 49 40 49 C36 49 32 47 28 42Z" fill="#105030"/>
+          <path d="M28 42 L20 46 L22 65 L30 60Z" fill="#105030"/>
+          <path d="M52 42 L60 46 L58 65 L50 60Z" fill="#105030"/>
+          <path d="M6 28 L22 42 L8 48Z" fill="#60e0a0" opacity="0.8"/>
+          <path d="M8 38 L24 52 L10 58Z" fill="#30a060" opacity="0.6"/>
+          <circle cx="36" cy="31" r="2" fill="#1a4020"/>
+          <circle cx="44" cy="31" r="2" fill="#1a4020"/>
+          <path d="M37 38 Q40 40 43 38" fill="none" stroke="#30a060" stroke-width="1.2"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04140a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#c8a050" font-family="serif">★★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04140a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#30a060" font-family="serif">鸦天狗</text>
+    </svg></div>
+        <div class="char-body">
+          <div class="char-name">鸦天狗・天羽</div>
+          <div class="char-role">辅助型 · 神使</div>
+          <div class="char-tags"><span class="tag tag-new">控制强</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ★★ 稀有 -->
+    <div class="sec-title" style="margin-top:8px">稀有角色 <span class="sec-title-more">★★ · 共 16 位</span></div>
+    <div class="char-grid">
+
+      <div class="char-card" style="cursor:pointer" data-el="ice" data-role="def" onclick="showDetail('yamabushi')" data-battle="dps" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_yamabushi" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_yamabushi" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04140a"/>
+      <rect width="80" height="96" fill="url(#pg_yamabushi)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_yamabushi)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#30a060" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#d8e8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#30a060" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#30a060" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#30a060" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#105030"/>
+      <circle cx="44" cy="30" r="2" fill="#105030"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#30a060" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#60e0a0" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04140a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04140a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#30a060" font-family="serif">山伏·剛</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">山伏・剛</div><div class="char-role">防御型 · 修行者</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="sup" onclick="showDetail('momiji')" data-battle="heal" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_momiji" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_momiji" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_momiji)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_momiji)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#e8c090"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#c46030" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#c46030" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#c46030" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#8b1a1a"/>
+      <circle cx="44" cy="30" r="2" fill="#8b1a1a"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#c46030" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#ff6030" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">红叶姬</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">红叶姬</div><div class="char-role">辅助型 · 巫女</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="dark" data-role="atk" onclick="showDetail('kagekage')" data-battle="dps" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kagekage" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kagekage" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#06040e"/>
+      <rect width="80" height="96" fill="url(#pg_kagekage)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kagekage)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#8050c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#c8b8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#8050c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#8050c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#8050c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#301080"/>
+      <circle cx="44" cy="30" r="2" fill="#301080"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#8050c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#c080ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#06040e" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#06040e" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#8050c0" font-family="serif">影鬼</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">影鬼・双面</div><div class="char-role">攻击型 · 影法师</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="ice" data-role="atk" onclick="showDetail('hyoujin')" data-battle="dps" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_hyoujin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_hyoujin" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04101a"/>
+      <rect width="80" height="96" fill="url(#pg_hyoujin)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_hyoujin)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#4080c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#dce8f0"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#4080c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#4080c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#4080c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#1040a0"/>
+      <circle cx="44" cy="30" r="2" fill="#1040a0"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#4080c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#80c0ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04101a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04101a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#4080c0" font-family="serif">冰刃浪人</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">冰刃浪人</div><div class="char-role">攻击型 · 流浪武士</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="dark" data-role="sup" onclick="showDetail('kuroha')" data-battle="control" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kuroha" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kuroha" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#06040e"/>
+      <rect width="80" height="96" fill="url(#pg_kuroha)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kuroha)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#8050c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#c8b8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#8050c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#8050c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#8050c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#301080"/>
+      <circle cx="44" cy="30" r="2" fill="#301080"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#8050c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#c080ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#06040e" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#06040e" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#8050c0" font-family="serif">黑羽·鸦</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">黑羽・鸦</div><div class="char-role">辅助型 · 鸦天狗</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="wind" data-role="atk" onclick="showDetail('arashi')" data-battle="dps" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_arashi" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_arashi" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04140a"/>
+      <rect width="80" height="96" fill="url(#pg_arashi)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_arashi)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#30a060" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#d8e8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#30a060" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#30a060" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#30a060" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#105030"/>
+      <circle cx="44" cy="30" r="2" fill="#105030"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#30a060" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#60e0a0" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04140a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04140a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#30a060" font-family="serif">嵐·疾风</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">嵐・疾风</div><div class="char-role">攻击型 · 弓使</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="atk" onclick="showDetail('enki')" data-battle="burst" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_enki" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_enki" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_enki)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_enki)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#e8c090"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#c46030" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#c46030" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#c46030" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#8b1a1a"/>
+      <circle cx="44" cy="30" r="2" fill="#8b1a1a"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#c46030" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#ff6030" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">炎鬼·赤王</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">炎鬼・赤王</div><div class="char-role">攻击型 · 鬼族</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="ice" data-role="sup" onclick="showDetail('shirayuki')" data-battle="heal" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_shirayuki" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_shirayuki" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04101a"/>
+      <rect width="80" height="96" fill="url(#pg_shirayuki)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_shirayuki)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#4080c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#dce8f0"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#4080c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#4080c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#4080c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#1040a0"/>
+      <circle cx="44" cy="30" r="2" fill="#1040a0"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#4080c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#80c0ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04101a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04101a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#4080c0" font-family="serif">白雪·冰华</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">白雪・冰华</div><div class="char-role">辅助型 · 冰巫女</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="wind" data-role="def" onclick="showDetail('tengu')" data-battle="control" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_tengu" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_tengu" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04140a"/>
+      <rect width="80" height="96" fill="url(#pg_tengu)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_tengu)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#30a060" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#d8e8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#30a060" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#30a060" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#30a060" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#105030"/>
+      <circle cx="44" cy="30" r="2" fill="#105030"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#30a060" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#60e0a0" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04140a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04140a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#30a060" font-family="serif">天狗·守风</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">天狗・守风</div><div class="char-role">防御型 · 神殿守卫</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="dark" data-role="atk" onclick="showDetail('yamiou')" data-battle="burst" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_yamiou" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_yamiou" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#06040e"/>
+      <rect width="80" height="96" fill="url(#pg_yamiou)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_yamiou)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#8050c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#c8b8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#8050c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#8050c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#8050c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#301080"/>
+      <circle cx="44" cy="30" r="2" fill="#301080"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#8050c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#c080ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#06040e" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#06040e" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#8050c0" font-family="serif">闇王·夜叉</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">闇王・夜叉</div><div class="char-role">攻击型 · 暗鬼族</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="def" onclick="showDetail('honooh')" data-battle="dps" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_honooh" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_honooh" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_honooh)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_honooh)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#e8c090"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#c46030" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#c46030" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#c46030" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#8b1a1a"/>
+      <circle cx="44" cy="30" r="2" fill="#8b1a1a"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#c46030" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#ff6030" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">炎甲·铁盾</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">炎甲・铁盾</div><div class="char-role">防御型 · 重甲战士</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="ice" data-role="atk" onclick="showDetail('koori')" data-battle="control" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_koori" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_koori" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04101a"/>
+      <rect width="80" height="96" fill="url(#pg_koori)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_koori)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#4080c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#dce8f0"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#4080c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#4080c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#4080c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#1040a0"/>
+      <circle cx="44" cy="30" r="2" fill="#1040a0"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#4080c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#80c0ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04101a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04101a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#4080c0" font-family="serif">氷獄·冻缚</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">氷獄・冻缚</div><div class="char-role">攻击型 · 冰咒师</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="wind" data-role="sup" onclick="showDetail('tsubame')" data-battle="heal" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_tsubame" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_tsubame" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04140a"/>
+      <rect width="80" height="96" fill="url(#pg_tsubame)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_tsubame)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#30a060" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#d8e8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#30a060" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#30a060" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#30a060" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#105030"/>
+      <circle cx="44" cy="30" r="2" fill="#105030"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#30a060" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#60e0a0" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04140a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04140a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#30a060" font-family="serif">燕·疾羽</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">燕・疾羽</div><div class="char-role">辅助型 · 飞燕使</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="dark" data-role="def" onclick="showDetail('kuroyasha')" data-battle="dps" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kuroyasha" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kuroyasha" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#06040e"/>
+      <rect width="80" height="96" fill="url(#pg_kuroyasha)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kuroyasha)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#8050c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#c8b8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#8050c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#8050c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#8050c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#301080"/>
+      <circle cx="44" cy="30" r="2" fill="#301080"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#8050c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#c080ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#06040e" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#06040e" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#8050c0" font-family="serif">黑夜叉</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">黑夜叉</div><div class="char-role">防御型 · 暗甲</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="sup" onclick="showDetail('honoo2')" data-battle="heal" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_honoo2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_honoo2" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_honoo2)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_honoo2)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#e8c090"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#c46030" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#c46030" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#c46030" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#8b1a1a"/>
+      <circle cx="44" cy="30" r="2" fill="#8b1a1a"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#c46030" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#ff6030" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">炎舞·朱雀</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">炎舞・朱雀</div><div class="char-role">辅助型 · 舞姬</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="ice" data-role="def" onclick="showDetail('hyouou')" data-battle="control" data-rarity="rare">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_hyouou" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_hyouou" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04101a"/>
+      <rect width="80" height="96" fill="url(#pg_hyouou)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_hyouou)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#4080c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#dce8f0"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#4080c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#4080c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#4080c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#1040a0"/>
+      <circle cx="44" cy="30" r="2" fill="#1040a0"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#4080c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#80c0ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04101a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#909080" font-family="serif">★★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04101a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#4080c0" font-family="serif">冰皇·霜盾</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">冰皇・霜盾</div><div class="char-role">防御型 · 冰甲骑士</div></div>
+      </div>
+
+    </div>
+
+    <!-- ★ 普通 -->
+    <div class="sec-title" style="margin-top:8px">普通角色 <span class="sec-title-more">★ · 共 10 位</span></div>
+    <div class="char-grid">
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="atk" onclick="showDetail('kazan')" data-battle="dps" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kazan" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kazan" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_kazan)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kazan)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#e8c090"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#c46030" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#c46030" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#c46030" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#8b1a1a"/>
+      <circle cx="44" cy="30" r="2" fill="#8b1a1a"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#c46030" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#ff6030" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">火山足轻</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">火山足轻</div><div class="char-role">攻击型 · 步兵</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="ice" data-role="atk" onclick="showDetail('yukimi')" data-battle="dps" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_yukimi" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_yukimi" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04101a"/>
+      <rect width="80" height="96" fill="url(#pg_yukimi)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_yukimi)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#4080c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#dce8f0"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#4080c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#4080c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#4080c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#1040a0"/>
+      <circle cx="44" cy="30" r="2" fill="#1040a0"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#4080c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#80c0ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04101a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04101a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#4080c0" font-family="serif">雪見</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">雪見・白兵</div><div class="char-role">攻击型 · 冰枪兵</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="wind" data-role="atk" onclick="showDetail('kaze1')" data-battle="dps" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kaze1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kaze1" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04140a"/>
+      <rect width="80" height="96" fill="url(#pg_kaze1)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kaze1)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#30a060" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#d8e8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#30a060" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#30a060" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#30a060" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#105030"/>
+      <circle cx="44" cy="30" r="2" fill="#105030"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#30a060" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#60e0a0" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04140a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04140a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#30a060" font-family="serif">疾风小兵</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">疾风・小兵</div><div class="char-role">攻击型 · 游击手</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="dark" data-role="atk" onclick="showDetail('kage1')" data-battle="dps" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kage1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kage1" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#06040e"/>
+      <rect width="80" height="96" fill="url(#pg_kage1)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kage1)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#8050c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#c8b8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#8050c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#8050c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#8050c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#301080"/>
+      <circle cx="44" cy="30" r="2" fill="#301080"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#8050c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#c080ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#06040e" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#06040e" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#8050c0" font-family="serif">暗影斥候</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">暗影・斥候</div><div class="char-role">攻击型 · 侦察兵</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="def" onclick="showDetail('hi1')" data-battle="dps" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_hi1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_hi1" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_hi1)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_hi1)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#e8c090"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#c46030" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#c46030" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#c46030" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#8b1a1a"/>
+      <circle cx="44" cy="30" r="2" fill="#8b1a1a"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#c46030" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#ff6030" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">炎盾守卫</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">炎盾・守卫</div><div class="char-role">防御型 · 盾兵</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="ice" data-role="def" onclick="showDetail('kori1')" data-battle="dps" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kori1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kori1" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#80c0ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04101a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04101a"/>
+      <rect width="80" height="96" fill="url(#pg_kori1)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kori1)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#4080c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#dce8f0"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#4080c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#4080c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#4080c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#1040a0"/>
+      <circle cx="44" cy="30" r="2" fill="#1040a0"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#4080c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#80c0ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04101a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04101a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#4080c0" font-family="serif">冰壁甲兵</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">冰壁・甲兵</div><div class="char-role">防御型 · 重甲</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="wind" data-role="sup" onclick="showDetail('kaze2')" data-battle="heal" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kaze2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kaze2" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04140a"/>
+      <rect width="80" height="96" fill="url(#pg_kaze2)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kaze2)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#30a060" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#d8e8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#30a060" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#30a060" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#30a060" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#105030"/>
+      <circle cx="44" cy="30" r="2" fill="#105030"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#30a060" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#60e0a0" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04140a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04140a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#30a060" font-family="serif">风医草师</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">风医・草师</div><div class="char-role">辅助型 · 治愈者</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="dark" data-role="sup" onclick="showDetail('kage2')" data-battle="control" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kage2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kage2" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#c080ff" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#06040e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#06040e"/>
+      <rect width="80" height="96" fill="url(#pg_kage2)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kage2)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#8050c0" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#c8b8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#8050c0" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#8050c0" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#8050c0" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#301080"/>
+      <circle cx="44" cy="30" r="2" fill="#301080"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#8050c0" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#c080ff" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#06040e" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#06040e" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#8050c0" font-family="serif">暗咒术士</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">暗咒・术士</div><div class="char-role">辅助型 · 咒师</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="fire" data-role="sup" onclick="showDetail('hi2')" data-battle="heal" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_hi2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_hi2" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ff6030" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1a0a04" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#1a0a04"/>
+      <rect width="80" height="96" fill="url(#pg_hi2)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_hi2)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#c46030" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#e8c090"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#c46030" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#c46030" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#c46030" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#8b1a1a"/>
+      <circle cx="44" cy="30" r="2" fill="#8b1a1a"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#c46030" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#ff6030" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#1a0a04" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#1a0a04" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#c46030" font-family="serif">火灵祈愿</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">火灵・祈愿</div><div class="char-role">辅助型 · 祈愿师</div></div>
+      </div>
+
+      <div class="char-card" style="cursor:pointer" data-el="wind" data-role="def" onclick="showDetail('kaze3')" data-battle="dps" data-rarity="common">
+        <div class="char-portrait" style="padding:0;overflow:hidden;height:120px"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg_kaze3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="rg_kaze3" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#60e0a0" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#04140a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="80" height="96" fill="#04140a"/>
+      <rect width="80" height="96" fill="url(#pg_kaze3)"/>
+      <ellipse cx="40" cy="30" rx="30" ry="28" fill="url(#rg_kaze3)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="80" x2="80" y2="80" stroke="#30a060" stroke-width="0.5" opacity="0.4"/>
+      <path d="M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z" fill="#d8e8d8"/>
+      <path d="M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z" fill="#30a060" opacity="0.8"/>
+      <path d="M30 40 L22 43 L24 60 L30 57Z" fill="#30a060" opacity="0.7"/>
+      <path d="M50 40 L58 43 L56 60 L50 57Z" fill="#30a060" opacity="0.7"/>
+      <circle cx="36" cy="30" r="2" fill="#105030"/>
+      <circle cx="44" cy="30" r="2" fill="#105030"/>
+      <path d="M37 36 Q40 39 43 36" fill="none" stroke="#30a060" stroke-width="1.2"/>
+      <circle cx="40" cy="14" r="5" fill="#60e0a0" opacity="0.25"/>
+      <!-- rarity badge -->
+      <rect x="2" y="2" width="22" height="10" rx="3" fill="#04140a" opacity="0.8"/>
+      <text x="4" y="10" font-size="7" fill="#706858" font-family="serif">★</text>
+      <!-- name -->
+      <rect x="0" y="80" width="80" height="16" fill="#04140a" opacity="0.75"/>
+      <text x="40" y="91" text-anchor="middle" font-size="8" fill="#30a060" font-family="serif">风盾巡逻</text>
+    </svg></div>
+        <div class="char-body"><div class="char-name">风盾・巡逻</div><div class="char-role">防御型 · 巡逻兵</div></div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <!-- Character Detail Panel -->
+    <div id="char-detail" class="sec-title">角色详情</div>
+    <div id="detail-panel" class="detail-panel" style="display:none">
+      <div class="detail-header">
+        <!-- Portrait: large, full width on top -->
+        <div id="detail-portrait" style="width:100%;height:220px;border-radius:10px;background:linear-gradient(160deg,var(--paper2),var(--paper3));display:flex;align-items:center;justify-content:center;margin-bottom:4px;overflow:hidden;"></div>
+        <!-- Name + tags + desc below -->
+        <div class="detail-meta" style="width:100%">
+          <h2 id="detail-name" style="font-size:20px">—</h2>
+          <div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap" id="detail-tags"></div>
+          <p id="detail-desc" style="font-size:13px;color:var(--text2);line-height:1.8"></p>
+        </div>
+      </div>
+      <div class="stat-grid" id="detail-stats"></div>
+      <div style="padding:14px 16px;border-top:1px solid var(--border)">
+        <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:12px">技能列表</div>
+        <div id="detail-skills"></div>
+      </div>
+    </div>
+
+    <!-- Placeholder when no char selected -->
+    <div id="detail-placeholder" style="background:var(--paper2);border:1px dashed var(--border2);border-radius:12px;padding:32px;text-align:center;color:var(--text3);font-size:14px">
+      点击上方任意角色卡片查看详情
+    </div>
+
+  </main>
+
+
+  <!-- Right sidebar -->
+  <aside class="sidebar-right">
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>角色强度排行</div>
+      <div class="data-table" style="font-size:12px">
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span style="color:var(--red);font-weight:500">1. Atsu（阿琉）</span><span class="tag tag-hot">S</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span>2. 风刃・影</span><span class="tag tag-new">A+</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span>3. 火巫・橙鸟</span><span class="tag tag-new">A+</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span>4. 雪姬</span><span class="tag tag-upd">A</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0"><span>5. 影鬼</span><span class="tag tag-upd">A</span></div>
+      </div>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>快速跳转</div>
+      <a class="quick-btn" href="equipment.html"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>查看配装推荐 →</a>
+      <a class="quick-btn" href="skills.html"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>查看技能解析 →</a>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-logo">羊蹄山战鬼 · 攻略站</div>
+  <div class="footer-links"><a href="#">关于我们</a><a href="#">投稿</a><a href="#">免责声明</a></div>
+  <div class="footer-copy">© 2026 非官方粉丝站</div>
+</footer>
+
+
+
+
+<script>
+var PORTRAITS = {"atsu": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_atsu\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_atsu\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_atsu)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_atsu)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C34 22 30 26 30 31 C30 36 34 40 40 40 C46 40 50 36 50 31 C50 26 46 22 40 22Z\" fill=\"#e8c090\"/>\n          <path d=\"M32 22 C28 18 32 12 40 14 C48 12 52 18 48 22 C44 18 36 18 32 22Z\" fill=\"#2a1008\"/>\n          <path d=\"M28 40 L30 70 L40 65 L50 70 L52 40 C50 44 46 46 40 46 C34 46 30 44 28 40Z\" fill=\"#8b1a1a\"/>\n          <path d=\"M28 40 L20 44 L22 62 L30 58Z\" fill=\"#8b1a1a\"/>\n          <path d=\"M52 40 L60 44 L58 62 L50 58Z\" fill=\"#8b1a1a\"/>\n          <line x1=\"58\" y1=\"30\" x2=\"74\" y2=\"8\" stroke=\"#ff6030\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n          <line x1=\"60\" y1=\"34\" x2=\"76\" y2=\"16\" stroke=\"#c46030\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n          <circle cx=\"40\" cy=\"31\" r=\"2\" fill=\"#3a2010\"/>\n          <path d=\"M36 31 L38 31 M42 31 L44 31\" stroke=\"#3a2010\" stroke-width=\"1.5\"/>\n          <path d=\"M37 36 Q40 38 43 36\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n          <path d=\"M55 28 L70 20 L68 35 Z\" fill=\"#ff6030\" opacity=\"0.7\"/>\n      <!-- name -->\n    </svg>", "onimask": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_onimask\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_onimask\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#06040e\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_onimask)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_onimask)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#8050c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <rect x=\"26\" y=\"18\" width=\"28\" height=\"28\" rx=\"8\" fill=\"#3a0808\" stroke=\"#301080\" stroke-width=\"2\"/>\n          <ellipse cx=\"35\" cy=\"29\" rx=\"5\" ry=\"4\" fill=\"#c080ff\" opacity=\"0.9\"/>\n          <ellipse cx=\"45\" cy=\"29\" rx=\"5\" ry=\"4\" fill=\"#c080ff\" opacity=\"0.9\"/>\n          <ellipse cx=\"35\" cy=\"29\" rx=\"2.5\" ry=\"2\" fill=\"#ff2020\"/>\n          <ellipse cx=\"45\" cy=\"29\" rx=\"2.5\" ry=\"2\" fill=\"#ff2020\"/>\n          <path d=\"M33 38 L37 41 L40 38 L43 41 L47 38\" fill=\"none\" stroke=\"#301080\" stroke-width=\"2\"/>\n          <path d=\"M33 22 L30 15 M47 22 L50 15\" stroke=\"#c080ff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n          <path d=\"M24 46 L26 76 L40 71 L54 76 L56 46 C52 52 46 54 40 54 C34 54 28 52 24 46Z\" fill=\"#1a0808\"/>\n          <path d=\"M24 46 L14 50 L16 72 L26 67Z\" fill=\"#1a0808\"/>\n          <path d=\"M56 46 L66 50 L64 72 L54 67Z\" fill=\"#1a0808\"/>\n          <path d=\"M8 35 L22 50 L12 54Z\" fill=\"#301080\" opacity=\"0.7\"/>\n      <!-- name -->\n    </svg>", "kichou": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kichou\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kichou\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kichou)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kichou)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 23 C34 23 30 27 30 32 C30 37 34 41 40 41 C46 41 50 37 50 32 C50 27 46 23 40 23Z\" fill=\"#e8c090\"/>\n          <path d=\"M28 20 Q40 10 52 20 L50 17 Q40 8 30 17Z\" fill=\"#c08020\"/>\n          <circle cx=\"40\" cy=\"13\" r=\"7\" fill=\"#ff6030\" opacity=\"0.5\"/>\n          <circle cx=\"40\" cy=\"13\" r=\"4\" fill=\"#ff6030\" opacity=\"0.8\"/>\n          <path d=\"M34 13 L40 5 L46 13\" fill=\"none\" stroke=\"#ff6030\" stroke-width=\"2\"/>\n          <path d=\"M28 41 L30 70 L40 65 L50 70 L52 41 C48 46 44 48 40 48 C36 48 32 46 28 41Z\" fill=\"#8b1a1a\"/>\n          <path d=\"M28 41 L20 44 L22 63 L30 59Z\" fill=\"#8b1a1a\"/>\n          <path d=\"M52 41 L60 44 L58 63 L50 59Z\" fill=\"#8b1a1a\"/>\n          <circle cx=\"36\" cy=\"31\" r=\"2\" fill=\"#4a2808\"/>\n          <circle cx=\"44\" cy=\"31\" r=\"2\" fill=\"#4a2808\"/>\n          <path d=\"M37 37 Q40 40 43 37\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n      <!-- name -->\n    </svg>", "kazekiri": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kazekiri\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kazekiri\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04140a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kazekiri)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kazekiri)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#30a060\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#d8e8d8\"/>\n          <path d=\"M32 21 L30 14 L40 17 L50 14 L48 21Z\" fill=\"#1a3020\"/>\n          <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#105030\"/>\n          <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#105030\"/>\n          <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#105030\"/>\n          <path d=\"M60 16 L76 38 L62 34Z\" fill=\"#60e0a0\" opacity=\"0.85\"/>\n          <path d=\"M63 25 L78 46 L64 42Z\" fill=\"#30a060\" opacity=\"0.6\"/>\n          <circle cx=\"36\" cy=\"30\" r=\"1.8\" fill=\"#1a3020\"/>\n          <circle cx=\"44\" cy=\"30\" r=\"1.8\" fill=\"#1a3020\"/>\n          <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"1.2\"/>\n      <!-- name -->\n    </svg>", "yukihime": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_yukihime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_yukihime\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04101a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_yukihime)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_yukihime)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#4080c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C34 22 30 26 30 32 C30 38 34 42 40 42 C46 42 50 38 50 32 C50 26 46 22 40 22Z\" fill=\"#dce8f0\"/>\n          <path d=\"M28 18 Q40 10 52 18 L50 15 Q40 7 30 15Z\" fill=\"#c0d8f8\"/>\n          <path d=\"M26 42 L28 72 L40 67 L52 72 L54 42 C50 47 46 49 40 49 C34 49 30 47 26 42Z\" fill=\"#1040a0\"/>\n          <path d=\"M26 42 L16 46 L18 68 L28 63Z\" fill=\"#1040a0\"/>\n          <path d=\"M54 42 L64 46 L62 68 L52 63Z\" fill=\"#1040a0\"/>\n          <path d=\"M16 55 L10 65 L20 68 L22 56Z\" fill=\"#80c0ff\" opacity=\"0.6\"/>\n          <circle cx=\"35\" cy=\"31\" r=\"2\" fill=\"#4080c0\"/>\n          <circle cx=\"45\" cy=\"31\" r=\"2\" fill=\"#4080c0\"/>\n          <path d=\"M37 37 Q40 40 43 37\" fill=\"none\" stroke=\"#4080c0\" stroke-width=\"1.2\"/>\n          <circle cx=\"14\" cy=\"52\" r=\"5\" fill=\"#80c0ff\" opacity=\"0.4\"/>\n          <circle cx=\"10\" cy=\"62\" r=\"3\" fill=\"#80c0ff\" opacity=\"0.3\"/>\n      <!-- name -->\n    </svg>", "kagekiri": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kagekiri\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kagekiri\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#06040e\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kagekiri)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kagekiri)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#8050c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#c8b8d8\"/>\n          <path d=\"M31 21 L29 13 L40 17 L51 13 L49 21Z\" fill=\"#1a0840\"/>\n          <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#301080\"/>\n          <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#301080\"/>\n          <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#301080\"/>\n          <path d=\"M6 38 L20 55 L10 58Z\" fill=\"#c080ff\" opacity=\"0.8\"/>\n          <path d=\"M8 46 L22 62 L12 65Z\" fill=\"#8050c0\" opacity=\"0.6\"/>\n          <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n          <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n          <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#8050c0\" stroke-width=\"1.2\"/>\n          <path d=\"M4 54 L16 66 L8 68Z\" fill=\"#8050c0\" opacity=\"0.4\"/>\n      <!-- name -->\n    </svg>", "ryoujin": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_ryoujin\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_ryoujin\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_ryoujin)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_ryoujin)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C34 22 30 26 30 32 C30 38 34 42 40 42 C46 42 50 38 50 32 C50 26 46 22 40 22Z\" fill=\"#e8c090\"/>\n          <path d=\"M29 20 Q40 10 51 20 L49 17 Q40 8 31 17Z\" fill=\"#6a2808\"/>\n          <path d=\"M28 42 L30 71 L40 66 L50 71 L52 42 C48 47 44 49 40 49 C36 49 32 47 28 42Z\" fill=\"#8b1a1a\"/>\n          <path d=\"M28 42 L20 46 L22 65 L30 60Z\" fill=\"#8b1a1a\"/>\n          <path d=\"M52 42 L60 46 L58 65 L50 60Z\" fill=\"#8b1a1a\"/>\n          <path d=\"M58 14 L76 4 L74 26 L66 20Z\" fill=\"#ff6030\" opacity=\"0.9\"/>\n          <path d=\"M60 22 L78 14 L75 34Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n          <circle cx=\"36\" cy=\"31\" r=\"2\" fill=\"#3a1804\"/>\n          <circle cx=\"44\" cy=\"31\" r=\"2\" fill=\"#3a1804\"/>\n          <path d=\"M37 38 Q40 41 43 38\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n      <!-- name -->\n    </svg>", "karasu": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_karasu\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_karasu\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04140a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_karasu)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_karasu)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#30a060\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 32 C31 38 35 42 40 42 C45 42 49 38 49 32 C49 26 45 22 40 22Z\" fill=\"#d8e8d8\"/>\n          <path d=\"M29 18 Q40 8 51 18\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"2.5\"/>\n          <path d=\"M28 42 L30 71 L40 66 L50 71 L52 42 C48 47 44 49 40 49 C36 49 32 47 28 42Z\" fill=\"#105030\"/>\n          <path d=\"M28 42 L20 46 L22 65 L30 60Z\" fill=\"#105030\"/>\n          <path d=\"M52 42 L60 46 L58 65 L50 60Z\" fill=\"#105030\"/>\n          <path d=\"M6 28 L22 42 L8 48Z\" fill=\"#60e0a0\" opacity=\"0.8\"/>\n          <path d=\"M8 38 L24 52 L10 58Z\" fill=\"#30a060\" opacity=\"0.6\"/>\n          <circle cx=\"36\" cy=\"31\" r=\"2\" fill=\"#1a4020\"/>\n          <circle cx=\"44\" cy=\"31\" r=\"2\" fill=\"#1a4020\"/>\n          <path d=\"M37 38 Q40 40 43 38\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"1.2\"/>\n      <!-- name -->\n    </svg>", "yamabushi": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_yamabushi\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_yamabushi\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04140a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_yamabushi)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_yamabushi)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#30a060\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#d8e8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#30a060\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#60e0a0\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "momiji": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_momiji\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_momiji\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_momiji)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_momiji)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#e8c090\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#c46030\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#ff6030\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kagekage": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kagekage\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kagekage\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#06040e\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kagekage)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kagekage)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#8050c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#c8b8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#8050c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#8050c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#c080ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "hyoujin": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_hyoujin\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_hyoujin\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04101a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_hyoujin)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_hyoujin)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#4080c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#dce8f0\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#4080c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#4080c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#80c0ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kuroha": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kuroha\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kuroha\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#06040e\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kuroha)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kuroha)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#8050c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#c8b8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#8050c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#8050c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#c080ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "arashi": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_arashi\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_arashi\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04140a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_arashi)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_arashi)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#30a060\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#d8e8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#30a060\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#60e0a0\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "enki": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_enki\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_enki\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_enki)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_enki)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#e8c090\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#c46030\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#ff6030\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "shirayuki": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_shirayuki\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_shirayuki\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04101a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_shirayuki)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_shirayuki)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#4080c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#dce8f0\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#4080c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#4080c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#80c0ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "tengu": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_tengu\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_tengu\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04140a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_tengu)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_tengu)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#30a060\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#d8e8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#30a060\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#60e0a0\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "yamiou": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_yamiou\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_yamiou\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#06040e\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_yamiou)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_yamiou)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#8050c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#c8b8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#8050c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#8050c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#c080ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "honooh": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_honooh\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_honooh\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_honooh)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_honooh)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#e8c090\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#c46030\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#ff6030\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "koori": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_koori\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_koori\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04101a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_koori)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_koori)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#4080c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#dce8f0\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#4080c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#4080c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#80c0ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "tsubame": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_tsubame\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_tsubame\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04140a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_tsubame)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_tsubame)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#30a060\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#d8e8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#30a060\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#60e0a0\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kuroyasha": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kuroyasha\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kuroyasha\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#06040e\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kuroyasha)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kuroyasha)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#8050c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#c8b8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#8050c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#8050c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#c080ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "honoo2": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_honoo2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_honoo2\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_honoo2)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_honoo2)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#e8c090\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#c46030\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#ff6030\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "hyouou": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_hyouou\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_hyouou\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04101a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_hyouou)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_hyouou)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#4080c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#dce8f0\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#4080c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#4080c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#80c0ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kazan": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kazan\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kazan\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kazan)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kazan)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#e8c090\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#c46030\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#ff6030\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "yukimi": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_yukimi\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_yukimi\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04101a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_yukimi)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_yukimi)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#4080c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#dce8f0\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#4080c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#4080c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#80c0ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kaze1": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kaze1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kaze1\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04140a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kaze1)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kaze1)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#30a060\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#d8e8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#30a060\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#60e0a0\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kage1": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kage1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kage1\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#06040e\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kage1)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kage1)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#8050c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#c8b8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#8050c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#8050c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#c080ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "hi1": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_hi1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_hi1\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_hi1)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_hi1)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#e8c090\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#c46030\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#ff6030\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kori1": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kori1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kori1\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#80c0ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04101a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04101a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kori1)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kori1)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#4080c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#dce8f0\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#4080c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#4080c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#1040a0\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#4080c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#80c0ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kaze2": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kaze2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kaze2\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04140a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kaze2)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kaze2)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#30a060\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#d8e8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#30a060\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#60e0a0\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kage2": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kage2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kage2\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#c080ff\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#06040e\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#06040e\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kage2)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kage2)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#8050c0\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#c8b8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#8050c0\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#8050c0\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#301080\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#8050c0\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#c080ff\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "hi2": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_hi2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_hi2\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#ff6030\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#1a0a04\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#1a0a04\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_hi2)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_hi2)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#c46030\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#e8c090\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#c46030\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#c46030\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#8b1a1a\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#c46030\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#ff6030\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>", "kaze3": "<svg viewBox=\"0 0 80 96\" xmlns=\"http://www.w3.org/2000/svg\">\n      <defs>\n        <linearGradient id=\"pg_kaze3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.25\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"1\"/>\n        </linearGradient>\n        <radialGradient id=\"rg_kaze3\" cx=\"50%\" cy=\"35%\" r=\"55%\">\n          <stop offset=\"0%\" stop-color=\"#60e0a0\" stop-opacity=\"0.2\"/>\n          <stop offset=\"100%\" stop-color=\"#04140a\" stop-opacity=\"0\"/>\n        </radialGradient>\n      </defs>\n      <rect width=\"80\" height=\"96\" fill=\"#04140a\"/>\n      <rect width=\"80\" height=\"96\" fill=\"url(#pg_kaze3)\"/>\n      <ellipse cx=\"40\" cy=\"30\" rx=\"30\" ry=\"28\" fill=\"url(#rg_kaze3)\"/>\n      <!-- decorative lines -->\n      <line x1=\"0\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#30a060\" stroke-width=\"0.5\" opacity=\"0.4\"/>\n      <path d=\"M40 22 C35 22 31 26 31 31 C31 36 35 40 40 40 C45 40 49 36 49 31 C49 26 45 22 40 22Z\" fill=\"#d8e8d8\"/>\n      <path d=\"M30 40 L28 68 L40 63 L52 68 L50 40 C48 44 44 46 40 46 C36 46 32 44 30 40Z\" fill=\"#30a060\" opacity=\"0.8\"/>\n      <path d=\"M30 40 L22 43 L24 60 L30 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <path d=\"M50 40 L58 43 L56 60 L50 57Z\" fill=\"#30a060\" opacity=\"0.7\"/>\n      <circle cx=\"36\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <circle cx=\"44\" cy=\"30\" r=\"2\" fill=\"#105030\"/>\n      <path d=\"M37 36 Q40 39 43 36\" fill=\"none\" stroke=\"#30a060\" stroke-width=\"1.2\"/>\n      <circle cx=\"40\" cy=\"14\" r=\"5\" fill=\"#60e0a0\" opacity=\"0.25\"/>\n      <!-- name -->\n    </svg>"};
+var CHARS = {"atsu": {"name": "阿琉（Atsu）", "el": "火", "role": "攻击型·主角", "stars": "★★★", "battle": "爆发型", "desc": "出身羊蹄山的年轻女战士，背负为族人复仇的使命，擅长近身连击与火焰爆发，全游戏最高单次爆发核心。", "hp": 8240, "atk": 1680, "def": 620, "crit": 28, "skills": [["炎刃斩", "普通·单体·无CD", "×280%火伤，附燃烧3秒，命中燃烧目标额外+15%"], ["爆炎冲锋", "主动·范围·CD12s", "×420%火伤，击退，目标燃烧时额外+50%"], ["炎壁护甲", "防御·自身·CD18s", "DEF+60%持续8秒，受击反弹80火伤，破碎爆炸×200%"], ["战鬼之魂", "终极·全局·CD60s", "×800%终结爆炎，形态20秒ATK+60%，所有CD减半"]]}, "yukihime": {"name": "雪姬", "el": "冰", "role": "防御型·守护者", "stars": "★★★", "battle": "控制型", "desc": "北山冰窟守护者，冻结控制全场最强，与阿琉搭档触发冰火共鸣联动+25%伤害。", "hp": 10200, "atk": 980, "def": 1840, "crit": 12, "skills": [["冰盾防御", "被动·自身·CD14s", "释放冰盾吸收500伤害，破碎时冻结周围敌人2秒"], ["极冻刺", "主动·范围·CD10s", "×320%冰伤，冻结命中目标3秒"], ["冰甲强化", "被动·永久", "每次受击积累冰甲，满层DEF再+30%持续5秒"], ["极光终焉", "终极·全局·CD55s", "×600%冰伤，全场冻结5秒，队友伤害+25%"]]}, "kazekiri": {"name": "风刃·影", "el": "风", "role": "攻击型·刺客", "stars": "★★★", "battle": "持续输出", "desc": "风属性刺客，超高攻速与位移能力，连击数越高被动触发概率越高。", "hp": 7200, "atk": 1540, "def": 580, "crit": 35, "skills": [["疾风斩", "普通·单体·无CD", "×260%风伤，命中后立即可再次攻击，最多3连"], ["瞬影步", "主动·位移·CD8s", "移至目标身后发动×380%背刺伤害"], ["风刃连击", "被动·触发", "连击超10时，下次攻击暴击率+40%"], ["风神降临", "终极·范围·CD50s", "×720%风伤，全场风刃旋涡持续10秒"]]}, "kichou": {"name": "火巫·橙鸟", "el": "火", "role": "辅助型·神官", "stars": "★★★", "battle": "治愈型", "desc": "神社神官，唯一拥有强制破除敌人隐身能力的角色，同时为队伍提供持续火属性加成。", "hp": 7800, "atk": 1120, "def": 800, "crit": 18, "skills": [["神火照耀", "主动·全场·CD12s", "强制破除场内所有隐身，对隐身目标×400%伤害"], ["火神祝福", "被动·辅助·CD20s", "全队火属性伤害+20%持续15秒"], ["圣火壁垒", "防御·范围·CD18s", "创造火焰壁垒阻挡敌人并持续灼烧"], ["神火大祭", "终极·全场·CD70s", "全场持续×150%火伤，持续20秒"]]}, "onimask": {"name": "鬼面将军", "el": "暗", "role": "攻击型·主要反派", "stars": "★★★", "battle": "爆发型", "desc": "羊蹄山最强鬼怪将领，以暗影分身技能著称。解锁后可操控，爆发力极强。", "hp": 12000, "atk": 1900, "def": 900, "crit": 22, "skills": [["暗影斩", "普通·单体·无CD", "×300%暗伤，命中后生成暗影残影"], ["分身幻影", "主动·分身·CD15s", "召唤1个暗影分身协同攻击10秒"], ["暗甲强化", "被动·永久", "每击败一个敌人ATK+2%，最多叠加20层"], ["鬼神降临", "终极·全局·CD65s", "×1000%暗伤，鬼神形态30秒全属性+50%"]]}, "kagekiri": {"name": "影切·凛", "el": "暗", "role": "攻击型·暗杀者", "stars": "★★★", "battle": "爆发型", "desc": "神秘暗属性暗杀者，背刺伤害全游戏最高，隐身流打法的核心角色。", "hp": 6800, "atk": 1750, "def": 520, "crit": 42, "skills": [["影切斩", "普通·单体·无CD", "×240%暗伤，从隐身发动时伤害×2"], ["暗影潜行", "主动·自身·CD12s", "进入隐身8秒，移速+30%"], ["背刺强化", "被动·触发", "从隐身攻击暴击率+50%，暴击伤害+80%"], ["影神之刃", "终极·全局·CD55s", "×900%暗伤背刺，必定暴击"]]}, "ryoujin": {"name": "龙刃·炎王", "el": "火", "role": "攻击型·龙族战士", "stars": "★★★", "battle": "爆发型", "desc": "传说龙族后裔，龙焰剑技著称。限定角色，爆发窗口内输出仅次于阿琉。", "hp": 8800, "atk": 1620, "def": 720, "crit": 30, "skills": [["龙焰斩", "普通·单体·无CD", "×300%火伤，命中后龙焰附魔持续3秒"], ["龙卷冲击", "主动·范围·CD14s", "×450%火伤，龙焰爆炸溅射"], ["龙鳞护甲", "被动·永久", "受暴击伤害时反弹20%给攻击者"], ["炎龙降世", "终极·全局·CD70s", "×1100%火伤，召唤炎龙持续攻击20秒"]]}, "karasu": {"name": "鸦天狗·天羽", "el": "风", "role": "辅助型·神使", "stars": "★★★", "battle": "控制型", "desc": "风神神使，控制技能最丰富，能为队伍提供持续减速和眩晕。", "hp": 7400, "atk": 1060, "def": 860, "crit": 16, "skills": [["疾风羽刃", "普通·范围·无CD", "×220%风伤，命中减速2秒"], ["天羽旋风", "主动·范围·CD10s", "×340%风伤，眩晕命中目标3秒"], ["神风庇护", "被动·辅助·CD25s", "全队所有技能CD减20%持续10秒"], ["风神大祭", "终极·全局·CD60s", "×700%风伤，全场减速60%持续8秒，队友速度+40%"]]}, "yamabushi": {"name": "山伏·剛", "el": "风", "role": "防御型·修行者", "stars": "★★", "battle": "持续输出", "desc": "山中修行者，以风属性防御和反击为主，被攻击时能积累反击伤害。", "hp": 9800, "atk": 1020, "def": 1620, "crit": 14, "skills": [["风盾格挡", "被动·自身·CD16s", "格挡成功时积累风力，满层释放×200%反击"], ["山岳踏击", "主动·单体·CD10s", "×280%风伤，击退并减速3秒"], ["修行护体", "被动·永久", "每受到1次攻击，DEF+3%，最多15层"], ["山岳崩击", "终极·范围·CD55s", "×580%风伤，全场减速5秒"]]}, "momiji": {"name": "红叶姬", "el": "火", "role": "辅助型·巫女", "stars": "★★", "battle": "治愈型", "desc": "神社巫女，专精火属性治愈，能为队伍回复HP并提升火属性抗性。", "hp": 8200, "atk": 880, "def": 960, "crit": 15, "skills": [["红叶祝福", "主动·辅助·CD14s", "为全队回复HP 800，并附加火属性抗性+20%持续10秒"], ["圣火散花", "普通·范围·无CD", "×180%火伤，同时为自身回复少量HP"], ["巫女护盾", "被动·触发", "队友HP低于30%时，自动为其施加护盾吸收500伤害"], ["红叶祭典", "终极·全局·CD65s", "全队HP全回复，并在20秒内持续每秒回复50HP"]]}, "kagekage": {"name": "影鬼·双面", "el": "暗", "role": "攻击型·影法师", "stars": "★★", "battle": "持续输出", "desc": "掌握影分身之术，可同时操控两个实体攻击敌人，持续输出能力强。", "hp": 7600, "atk": 1320, "def": 660, "crit": 28, "skills": [["影分身", "主动·分身·CD13s", "召唤影分身持续攻击8秒，分身造成50%本体伤害"], ["暗影乱斩", "普通·范围·无CD", "×220%暗伤，命中后影力+1"], ["影力爆发", "被动·触发", "影力满10层时，下次攻击伤害×2"], ["双影终焉", "终极·全局·CD55s", "本体+分身同时发动×600%暗伤"]]}, "hyoujin": {"name": "冰刃浪人", "el": "冰", "role": "攻击型·流浪武士", "stars": "★★", "battle": "持续输出", "desc": "来历不明的冰属性流浪剑客，以快速连击和冰冻追加伤害著称。", "hp": 7400, "atk": 1280, "def": 640, "crit": 32, "skills": [["冰刃连击", "普通·单体·无CD", "×240%冰伤，命中后附加冻结概率+15%"], ["极速斩", "主动·单体·CD9s", "×360%冰伤，无视25%防御"], ["冰裂追击", "被动·触发", "命中冻结目标时，额外造成200%冰伤"], ["零度斩", "终极·单体·CD50s", "×800%冰伤，必定冻结目标5秒"]]}, "kuroha": {"name": "黑羽·鸦", "el": "暗", "role": "辅助型·鸦天狗", "stars": "★★", "battle": "控制型", "desc": "鸦天狗族的暗属性成员，专精群体眩晕和视野干扰，是控制流的核心辅助。", "hp": 7000, "atk": 940, "def": 880, "crit": 18, "skills": [["黑羽投射", "普通·范围·无CD", "×180%暗伤，命中目标眩晕0.5秒"], ["暗羽幕帘", "主动·全场·CD15s", "全场施加黑雾持续5秒，敌人命中率-40%"], ["黑鸦群袭", "主动·范围·CD12s", "召唤黑鸦群攻击，×300%暗伤"], ["暗界降临", "终极·全局·CD60s", "全场眩晕3秒，并持续造成×100%暗伤10秒"]]}, "arashi": {"name": "嵐·疾风", "el": "风", "role": "攻击型·弓使", "stars": "★★", "battle": "持续输出", "desc": "精通风属性弓术的神射手，远程持续输出稳定，对飞行敌人有额外伤害加成。", "hp": 7200, "atk": 1240, "def": 600, "crit": 30, "skills": [["疾风箭", "普通·远程·无CD", "×220%风伤，射程增加20%，飞行目标额外+30%"], ["旋风连射", "主动·范围·CD10s", "连续射出5支风属性箭，每支×120%"], ["神风标记", "被动·触发", "命中3次同一目标后，该目标承受风伤+20%"], ["风神之矢", "终极·全场·CD55s", "射出巨型风箭贯穿全场，×700%风伤"]]}, "enki": {"name": "炎鬼·赤王", "el": "火", "role": "攻击型·鬼族", "stars": "★★", "battle": "爆发型", "desc": "鬼族赤王，以鬼族之力和火焰融合的战斗方式著称，爆发伤害强但CD较长。", "hp": 8400, "atk": 1380, "def": 780, "crit": 25, "skills": [["炎鬼拳", "普通·单体·无CD", "×260%火伤，命中后有30%概率触发二段爆炸"], ["鬼王踏击", "主动·范围·CD14s", "×400%火伤，造成地面燃烧持续3秒"], ["赤王之怒", "被动·触发", "HP低于50%时，ATK+30%，火伤+20%"], ["炎鬼王形态", "终极·全局·CD70s", "×900%火伤，形态15秒内免疫控制效果"]]}, "shirayuki": {"name": "白雪·冰华", "el": "冰", "role": "辅助型·冰巫女", "stars": "★★", "battle": "治愈型", "desc": "冰属性巫女，专精冰盾保护和队伍减伤，防御性辅助能力强。", "hp": 8600, "atk": 860, "def": 1040, "crit": 12, "skills": [["冰华护盾", "主动·辅助·CD14s", "为指定队友施加冰盾吸收800伤害持续8秒"], ["冰雪祝福", "被动·辅助·CD20s", "每30秒自动为HP最低队友回复400HP"], ["寒冰壁障", "主动·范围·CD18s", "在前方创造冰墙阻挡敌人移动5秒"], ["极冰大祭", "终极·全局·CD65s", "全队获得冰盾2000，持续10秒内免疫冻结"]]}, "tengu": {"name": "天狗·守风", "el": "风", "role": "防御型·神殿守卫", "stars": "★★", "battle": "控制型", "desc": "神殿守护天狗，以强力格挡和风属性反击著称，是风系防御主力。", "hp": 10400, "atk": 1000, "def": 1760, "crit": 13, "skills": [["天狗格挡", "被动·自身·CD18s", "格挡成功积累风力，满层释放风爆×250%"], ["守风踏击", "主动·单体·CD11s", "×280%风伤，减速目标4秒"], ["天狗护法", "被动·永久", "每次格挡成功，DEF+4%，最多12层"], ["风神护盾", "终极·全场·CD60s", "全队DEF+50%，持续15秒"]]}, "yamiou": {"name": "闇王·夜叉", "el": "暗", "role": "攻击型·暗鬼族", "stars": "★★", "battle": "爆发型", "desc": "暗鬼族中最强的战士，以黑暗能量爆发和恐惧状态著称。", "hp": 7800, "atk": 1420, "def": 700, "crit": 26, "skills": [["暗影冲拳", "普通·单体·无CD", "×250%暗伤，命中后目标移速-20%持续2秒"], ["夜叉爆发", "主动·范围·CD13s", "×380%暗伤，附加恐惧状态2秒（目标无法攻击）"], ["暗王之力", "被动·永久", "每场战斗开始时ATK+15%，每击败一名敌人再+5%"], ["夜叉降临", "终极·全局·CD65s", "×950%暗伤，全场施加恐惧3秒"]]}, "honooh": {"name": "炎甲·铁盾", "el": "火", "role": "防御型·重甲战士", "stars": "★★", "battle": "持续输出", "desc": "火属性重甲战士，以极高防御和火焰反伤为核心，适合吸引Boss仇恨。", "hp": 11200, "atk": 940, "def": 2000, "crit": 10, "skills": [["铁盾格挡", "被动·自身·CD15s", "格挡成功时对攻击者反弹100火伤"], ["炎甲踏击", "主动·单体·CD12s", "×240%火伤，嘲讽目标持续5秒"], ["火焰铠甲", "被动·永久", "每受到500伤害，DEF+5%，最多10层"], ["炎甲爆破", "终极·范围·CD60s", "爆炸自身火焰护甲，×500%范围火伤，自身获得强化DEF"]]}, "koori": {"name": "氷獄·冻缚", "el": "冰", "role": "攻击型·冰咒师", "stars": "★★", "battle": "控制型", "desc": "冰属性咒师，专精多目标冻结和冰牢控制，是副本控场的核心。", "hp": 7000, "atk": 1180, "def": 720, "crit": 22, "skills": [["冰咒投射", "普通·远程·无CD", "×200%冰伤，命中有25%概率冻结0.8秒"], ["冰牢禁锢", "主动·单体·CD10s", "将目标禁锢于冰牢中5秒，无法行动"], ["冰域扩散", "被动·触发", "冻结状态结束时对目标周围造成×150%溅射冰伤"], ["极寒封印", "终极·全场·CD55s", "全场冻结4秒，并在8秒内持续造成×80%冰伤"]]}, "tsubame": {"name": "燕·疾羽", "el": "风", "role": "辅助型·飞燕使", "stars": "★★", "battle": "治愈型", "desc": "以飞燕之术为队伍提供速度加成和持续回复，移动辅助能力全场最强。", "hp": 7600, "atk": 900, "def": 880, "crit": 16, "skills": [["疾羽助风", "主动·辅助·CD12s", "为全队移速+30%，CD减10%，持续8秒"], ["燕尾治愈", "被动·触发", "每次使用技能，为HP最低队友回复150HP"], ["燕翼庇护", "主动·辅助·CD18s", "为指定队友施加免伤护盾持续5秒"], ["风燕大祭", "终极·全局·CD60s", "全队速度+50%，所有CD立即重置一次"]]}, "kuroyasha": {"name": "黑夜叉", "el": "暗", "role": "防御型·暗甲", "stars": "★★", "battle": "持续输出", "desc": "暗属性重甲战士，以黑暗吸收和伤害转换为主，能将受到的伤害转化为自身攻击力。", "hp": 10800, "atk": 1100, "def": 1880, "crit": 12, "skills": [["暗影吸收", "被动·永久", "每受到1000伤害，ATK+3%，最多20层"], ["黑甲踏击", "主动·单体·CD12s", "×270%暗伤，嘲讽目标6秒"], ["暗力转化", "被动·触发", "HP低于40%时，受到的伤害30%转化为ATK提升"], ["暗界护甲", "终极·全场·CD65s", "全场施加暗甲，队友受到的伤害降低40%持续12秒"]]}, "honoo2": {"name": "炎舞·朱雀", "el": "火", "role": "辅助型·舞姬", "stars": "★★", "battle": "治愈型", "desc": "以火焰舞蹈为战斗方式的神秘舞姬，能在战斗中为队伍提供持续火焰buff。", "hp": 7800, "atk": 960, "def": 840, "crit": 20, "skills": [["炎舞旋转", "普通·范围·无CD", "×190%火伤，同时为队友提供火属性+10% 持续3秒"], ["朱雀之舞", "主动·辅助·CD15s", "为全队ATK+15%，火伤+15%，持续10秒"], ["炎舞治愈", "被动·触发", "每次使用舞蹈技能，为全队回复200HP"], ["朱雀降临", "终极·全局·CD65s", "召唤朱雀，全队ATK+40%火伤+30%，持续20秒"]]}, "hyouou": {"name": "冰皇·霜盾", "el": "冰", "role": "防御型·冰甲骑士", "stars": "★★", "battle": "控制型", "desc": "冰属性重甲骑士，格挡技能最强的防御角色，同时拥有冻结反击能力。", "hp": 11000, "atk": 960, "def": 1960, "crit": 11, "skills": [["霜盾格挡", "被动·自身·CD16s", "格挡成功释放冰爆，冻结攻击者2秒"], ["冰皇踏击", "主动·单体·CD12s", "×250%冰伤，减速目标5秒"], ["霜甲强化", "被动·永久", "每次格挡成功DEF+5%，最多10层"], ["冰皇号令", "终极·全场·CD62s", "全队DEF+60%，免疫冻结，并对攻击队友的敌人反弹×100%冰伤，持续12秒"]]}, "kazan": {"name": "火山足轻", "el": "火", "role": "攻击型·步兵", "stars": "★", "battle": "持续输出", "desc": "基础火属性步兵，技能简单易上手，适合新手练习火系战斗节奏。", "hp": 5800, "atk": 880, "def": 580, "crit": 15, "skills": [["火焰刺", "普通·单体·无CD", "×200%火伤"], ["冲锋踏击", "主动·单体·CD10s", "×280%火伤，击退"], ["战意高涨", "被动·触发", "HP高于70%时ATK+10%"], ["烈火突击", "终极·单体·CD45s", "×500%火伤"]]}, "yukimi": {"name": "雪見·白兵", "el": "冰", "role": "攻击型·冰枪兵", "stars": "★", "battle": "持续输出", "desc": "基础冰属性枪兵，攻速较高，适合连续刺击输出。", "hp": 5600, "atk": 840, "def": 560, "crit": 16, "skills": [["冰枪刺", "普通·单体·无CD", "×190%冰伤，附加冻结概率10%"], ["连续冰刺", "主动·单体·CD9s", "连续刺击3次，每次×140%"], ["寒冰护体", "被动·永久", "DEF+5%"], ["极冰穿刺", "终极·单体·CD45s", "×480%冰伤，必定冻结1秒"]]}, "kaze1": {"name": "疾风·小兵", "el": "风", "role": "攻击型·游击手", "stars": "★", "battle": "持续输出", "desc": "基础风属性游击战士，移动速度快，适合灵活走位输出。", "hp": 5400, "atk": 860, "def": 520, "crit": 18, "skills": [["风刃斩", "普通·单体·无CD", "×195%风伤"], ["疾风突袭", "主动·位移·CD8s", "快速位移并造成×260%风伤"], ["轻盈步法", "被动·永久", "移速+10%，闪避距离+15%"], ["旋风连击", "终极·范围·CD45s", "×480%风伤，击退周围所有敌人"]]}, "kage1": {"name": "暗影·斥候", "el": "暗", "role": "攻击型·侦察兵", "stars": "★", "battle": "持续输出", "desc": "基础暗属性侦察兵，携带短暂隐身能力，适合背刺打法入门。", "hp": 5200, "atk": 820, "def": 500, "crit": 20, "skills": [["暗影刺", "普通·单体·无CD", "×185%暗伤"], ["短暂潜行", "主动·自身·CD12s", "隐身3秒，下次攻击×1.5倍"], ["侦察本能", "被动·永久", "CRIT+5%"], ["影刺突袭", "终极·单体·CD45s", "×460%暗伤，必定暴击"]]}, "hi1": {"name": "炎盾·守卫", "el": "火", "role": "防御型·盾兵", "stars": "★", "battle": "持续输出", "desc": "基础火属性盾兵，防御能力可观，是新手了解防御机制的好选择。", "hp": 7200, "atk": 720, "def": 1200, "crit": 10, "skills": [["火盾格挡", "被动·自身·CD14s", "格挡成功反弹50火伤"], ["炎盾踏击", "主动·单体·CD11s", "×220%火伤，嘲讽3秒"], ["守卫本能", "被动·永久", "DEF+8%"], ["烈焰守护", "终极·范围·CD50s", "×400%范围火伤，全队DEF+20%持续8秒"]]}, "kori1": {"name": "冰壁·甲兵", "el": "冰", "role": "防御型·重甲", "stars": "★", "battle": "持续输出", "desc": "基础冰属性重甲兵，适合作为承伤主力，入门防御型角色。", "hp": 7600, "atk": 700, "def": 1280, "crit": 9, "skills": [["冰甲格挡", "被动·自身·CD15s", "格挡成功释放小型冰爆"], ["冰壁踏击", "主动·单体·CD12s", "×210%冰伤，减速3秒"], ["冰甲本能", "被动·永久", "DEF+8%，冻结抵抗+20%"], ["冰甲爆破", "终极·范围·CD50s", "×400%冰伤，全场减速5秒"]]}, "kaze2": {"name": "风医·草师", "el": "风", "role": "辅助型·治愈者", "stars": "★", "battle": "治愈型", "desc": "基础治愈辅助，技能简单，适合新手了解辅助角色玩法。", "hp": 6800, "atk": 680, "def": 880, "crit": 10, "skills": [["草药治愈", "主动·辅助·CD12s", "为HP最低队友回复500HP"], ["风息散花", "普通·范围·无CD", "×160%风伤，同时为自身小量回血"], ["草师本能", "被动·永久", "治愈量+15%"], ["大地祝福", "终极·全局·CD55s", "全队HP全回复，并在10秒内持续每秒回复30HP"]]}, "kage2": {"name": "暗咒·术士", "el": "暗", "role": "辅助型·咒师", "stars": "★", "battle": "控制型", "desc": "基础暗属性咒师，能施加减速和诅咒状态，入门控制型辅助。", "hp": 6600, "atk": 780, "def": 760, "crit": 14, "skills": [["暗咒投射", "普通·远程·无CD", "×170%暗伤，减速1.5秒"], ["诅咒施放", "主动·单体·CD11s", "对目标施加诅咒，使其ATK-20%持续8秒"], ["咒术本能", "被动·永久", "技能CD-5%"], ["暗咒风暴", "终极·范围·CD50s", "全场施加诅咒，ATK-30%持续6秒"]]}, "hi2": {"name": "火灵·祈愿", "el": "火", "role": "辅助型·祈愿师", "stars": "★", "battle": "治愈型", "desc": "基础火属性祈愿辅助，为队伍提供简单的火属性加成和少量回复。", "hp": 6400, "atk": 700, "def": 820, "crit": 11, "skills": [["火灵祝福", "主动·辅助·CD13s", "全队火属性伤害+10%持续8秒，回复HP 200"], ["火灵治愈", "普通·辅助·无CD", "为自身回复少量HP，同时造成×140%火伤"], ["祈愿本能", "被动·永久", "治愈量+10%，火伤+5%"], ["火灵大祭", "终极·全局·CD55s", "全队火伤+20%，持续15秒，并回复HP 600"]]}, "kaze3": {"name": "风盾·巡逻", "el": "风", "role": "防御型·巡逻兵", "stars": "★", "battle": "持续输出", "desc": "基础风属性防御兵，是了解风系防御反击机制的入门角色。", "hp": 7000, "atk": 710, "def": 1100, "crit": 10, "skills": [["风盾格挡", "被动·自身·CD14s", "格挡成功造成小型风爆"], ["巡逻踏击", "主动·单体·CD11s", "×200%风伤，击退"], ["巡逻本能", "被动·永久", "DEF+6%，移速+5%"], ["风盾冲锋", "终极·范围·CD50s", "×380%风伤，全队DEF+15%持续8秒"]]}};
+
+function showDetail(id){
+  var d = CHARS[id];
+  if(!d){ return; }
+  document.getElementById('detail-placeholder').style.display='none';
+  // Set portrait
+  var portraitEl = document.getElementById('detail-portrait');
+  if(portraitEl && PORTRAITS[id]){
+    portraitEl.innerHTML = PORTRAITS[id];
+    portraitEl.style.padding = '0';
+    portraitEl.style.overflow = 'hidden';
+    // Make SVG fill container
+    var svgEl = portraitEl.querySelector('svg');
+    if(svgEl){
+      svgEl.style.width = '183px';
+      svgEl.style.height = '220px';
+      svgEl.setAttribute('preserveAspectRatio','xMidYMid meet');
+    }
+    // Add rarity stars as overlay badge inside container (not inside SVG)
+    var oldBadge = portraitEl.querySelector('.portrait-rarity-badge');
+    if(oldBadge) oldBadge.remove();
+    var badge = document.createElement('div');
+    badge.className = 'portrait-rarity-badge';
+    badge.textContent = d.stars;
+    badge.style.cssText = 'position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.55);color:#c8a050;font-size:13px;padding:3px 8px;border-radius:5px;pointer-events:none;letter-spacing:2px;font-family:serif;';
+    portraitEl.style.position = 'relative';
+    portraitEl.appendChild(badge);
+    // portrait container size set in HTML
+    portraitEl.style.borderRadius = '10px';
+  }
+  document.getElementById('detail-panel').style.display='block';
+  document.getElementById('detail-name').textContent = d.name;
+  document.getElementById('detail-desc').textContent = d.desc;
+  var elColor = {火:'tag-lim',冰:'tag-s',风:'tag-new',暗:'tag-upd'};
+  document.getElementById('detail-tags').innerHTML =
+    '<span class="tag '+(elColor[d.el]||'tag-hot')+'">'+d.el+'属性</span> '+
+    '<span class="tag tag-new">'+d.role+'</span> '+
+    '<span class="tag tag-upd">'+d.stars+'</span> '+
+    '<span class="tag" style="background:#f0f0fd;color:#4040a0;border:1px solid #c0c0e8">'+d.battle+'</span>';
+  document.getElementById('detail-stats').innerHTML =
+    '<div class="stat-cell"><div class="stat-label2">生命值 (HP)</div><div class="stat-val2">'+d.hp.toLocaleString()+'</div><div class="progress-bar"><div class="progress-fill" style="width:'+Math.min(98,Math.round(d.hp/120))+'%"></div></div></div>'+
+    '<div class="stat-cell"><div class="stat-label2">攻击力 (ATK)</div><div class="stat-val2">'+d.atk.toLocaleString()+'</div><div class="progress-bar"><div class="progress-fill" style="width:'+Math.min(98,Math.round(d.atk/18))+'%"></div></div></div>'+
+    '<div class="stat-cell"><div class="stat-label2">防御力 (DEF)</div><div class="stat-val2">'+d.def.toLocaleString()+'</div><div class="progress-bar"><div class="progress-fill" style="width:'+Math.min(98,Math.round(d.def/20))+'%"></div></div></div>'+
+    '<div class="stat-cell"><div class="stat-label2">暴击率 (CRIT)</div><div class="stat-val2">'+d.crit+'%</div><div class="progress-bar"><div class="progress-fill" style="width:'+Math.min(98,d.crit*2)+'%"></div></div></div>';
+  var sk='';
+  d.skills.forEach(function(s){
+    sk+='<div class="skill-row"><div class="skill-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><div class="skill-name">'+s[0]+'</div><div style="font-size:11px;color:var(--text3);margin-bottom:3px">'+s[1]+'</div><div class="skill-desc">'+s[2]+'</div></div></div>';
+  });
+  document.getElementById('detail-skills').innerHTML = sk;
+  var el=document.getElementById('char-detail');
+  if(el) window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-68,behavior:'smooth'});
+}
+
+function filterChar(btn, type){
+  // Clear ALL filter buttons across the whole page
+  document.querySelectorAll('.filter-btn').forEach(function(b){
+    b.classList.remove('active');
+  });
+  // Add active to the clicked button (only if it's actually a filter-btn)
+  if(btn && btn.classList && btn.classList.contains('filter-btn')){
+    btn.classList.add('active');
+  }
+  // Apply filter to char cards
+  document.querySelectorAll('.char-card').forEach(function(c){
+    if(type==='all'){ c.style.display=''; return; }
+    if(['fire','ice','wind','dark'].indexOf(type)>=0){
+      c.style.display = c.dataset.el===type ? '' : 'none'; return;
+    }
+    if(['burst','dps','control','heal'].indexOf(type)>=0){
+      c.style.display = c.dataset.battle===type ? '' : 'none'; return;
+    }
+    if(type==='legendary'){ c.style.display = c.dataset.rarity==='legendary' ? '' : 'none'; return; }
+    if(type==='rare'){      c.style.display = c.dataset.rarity==='rare'      ? '' : 'none'; return; }
+    if(type==='common'){    c.style.display = c.dataset.rarity==='common'    ? '' : 'none'; return; }
+    c.style.display='';
+  });
+}
+
+
+function sideFilter(navEl, type){
+  // Set sidenav active
+  document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+  navEl.classList.add('active');
+  // Find and highlight the matching filter-btn
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  var typeMap = {
+    'all':'全部','fire':'🔥 火属性','ice':'❄️ 冰属性','wind':'💨 风属性','dark':'🌑 暗属性',
+    'burst':'⚡ 爆发型','dps':'⚔️ 持续输出','control':'❄ 控制型','heal':'💚 治愈型',
+    'legendary':'★★★','rare':'★★','common':'★'
+  };
+  document.querySelectorAll('.filter-btn').forEach(function(b){
+    if(b.textContent.trim() === typeMap[type]){ b.classList.add('active'); }
+  });
+  filterChar(null, type);
+}
+
+document.querySelectorAll('a.sidenav-item[href^="#"]').forEach(function(a){
+  if(a.getAttribute('onclick')) return;
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var id=this.getAttribute('href').slice(1);
+    var el=document.getElementById(id);
+    if(el) window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-68,behavior:'smooth'});
+    document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

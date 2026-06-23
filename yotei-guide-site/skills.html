@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技能解析 — 羊蹄山战鬼攻略站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --ink: #0d0b08;
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --paper3: #e2dcd0;
+  --red: #8b1a1a;
+  --red-light: #c46030;
+  --red-dim: #4a1010;
+  --gold: #c8a050;
+  --gold-dim: #8a6830;
+  --mist: #a09880;
+  --mist-dark: #605848;
+  --text: #1e1a14;
+  --text2: #4a4438;
+  --text3: #7a7060;
+  --border: rgba(30,26,20,0.12);
+  --border2: rgba(30,26,20,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+.serif { font-family: 'Noto Serif SC', serif; }
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--ink);
+  border-bottom: 2px solid var(--red);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+}
+.logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+.logo-text { font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:#f0e8d8; letter-spacing:0.05em; }
+.logo-sub { font-size:11px; color:var(--mist); margin-left:6px; letter-spacing:0.08em; }
+.topnav { display:flex; gap:2px; }
+.topnav a {
+  font-size:13px; color:var(--mist); padding:6px 14px;
+  border-radius:4px; text-decoration:none; letter-spacing:0.04em;
+  transition:color 0.2s,background 0.2s; cursor:pointer;
+}
+.topnav a:hover { color:#f0e8d8; background:rgba(255,255,255,0.06); }
+.topnav a.active { color:var(--red-light); }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.search-wrap {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px; display:flex; align-items:center; gap:8px; padding:0 12px; height:34px;
+}
+.search-wrap svg { width:14px; height:14px; stroke:var(--mist); fill:none; flex-shrink:0; }
+.search-wrap input {
+  background:none; border:none; outline:none; font-size:13px;
+  color:#f0e8d8; width:160px; font-family:'Noto Sans SC',sans-serif;
+}
+.search-wrap input::placeholder { color:var(--mist-dark); }
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  padding:10px 40px; background:var(--paper2); border-bottom:1px solid var(--border);
+  font-size:12px; color:var(--text3); display:flex; gap:6px; align-items:center;
+}
+.breadcrumb a { color:var(--text3); text-decoration:none; }
+.breadcrumb a:hover { color:var(--red); }
+.breadcrumb span { color:var(--border2); }
+
+/* ── Layout ── */
+.page-body { display:flex; min-height:calc(100vh - 200px); align-items:flex-start; }
+.sidebar-left {
+  width:200px; flex-shrink:0; border-right:1px solid var(--border);
+  background:var(--paper); padding:24px 0;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+align-self:flex-start;}
+.main-content { flex:1; padding:32px 36px; min-width:0; }
+.sidebar-right{width:260px;flex-shrink:0;padding:20px 16px;align-self:flex-start;border-left:1px solid var(--border);}
+
+/* ── Sidenav ── */
+.sidenav-label { font-size:10px; color:var(--mist-dark); letter-spacing:0.12em; text-transform:uppercase; padding:8px 20px 4px; }
+.sidenav-item {
+  display:flex; align-items:center; gap:10px; padding:8px 20px;
+  font-size:13px; color:var(--text2); cursor:pointer;
+  transition:background 0.15s,color 0.15s;
+  border-left:2px solid transparent; text-decoration:none;
+}
+.sidenav-item:hover { background:var(--paper2); color:var(--text); }
+.sidenav-item.active { background:var(--paper2); color:var(--red); border-left-color:var(--red); font-weight:500; }
+.sidenav-item svg { width:15px; height:15px; stroke:currentColor; fill:none; flex-shrink:0; }
+.sidenav-badge { margin-left:auto; font-size:10px; background:var(--red); color:#fff; border-radius:10px; padding:1px 6px; }
+
+/* ── Page header ── */
+.page-header {
+  background:var(--ink); padding:36px 40px 32px;
+  position:relative; overflow:hidden;
+  border-bottom:2px solid var(--red);
+}
+.page-header-bg {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 50% 100% at 90% 50%, rgba(139,26,26,0.15) 0%, transparent 70%);
+}
+.page-header-inner { position:relative; }
+.page-eyebrow { font-size:11px; color:var(--red-light); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.page-eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--red-light); }
+.page-title { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:700; color:#f5ede0; margin-bottom:8px; }
+.page-desc { font-size:13px; color:#9a9080; line-height:1.8; }
+
+/* ── Section title ── */
+.sec-title {
+  font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700;
+  color:var(--text); margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-title::before { content:''; display:block; width:4px; height:18px; background:var(--red); border-radius:2px; }
+.sec-title-more { margin-left:auto; font-family:'Noto Sans SC',sans-serif; font-size:12px; color:var(--text3); font-weight:400; }
+
+/* ── Cards ── */
+.card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:10px; padding:18px 16px;
+  transition:border-color 0.2s, transform 0.15s;
+  text-decoration: none; display: block; color: var(--text);
+}
+.card:hover { border-color:var(--border2); transform:translateY(-1px); }
+.card-red:hover { border-color:var(--red); }
+
+/* ── Tags ── */
+.tag { display:inline-block; font-size:11px; border-radius:3px; padding:2px 7px; }
+.tag-hot  { background:#fdf0f0; color:#a03030; border:1px solid #f0c0c0; }
+.tag-new  { background:#f0fdf0; color:#2a6a2a; border:1px solid #b0dbb0; }
+.tag-upd  { background:#fdfaf0; color:#7a6010; border:1px solid #e0d090; }
+.tag-lim  { background:#fdf0e8; color:var(--red-light); border:1px solid #f0c8a0; }
+.tag-s    { background:#f0f0fd; color:#4040a0; border:1px solid #c0c0f0; }
+
+/* ── Diff dots ── */
+.diff-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; display:inline-block; }
+.diff-easy { background:#3a7a3a; }
+.diff-mid  { background:#9a7010; }
+.diff-hard { background:var(--red); }
+
+/* ── Widget (right sidebar) ── */
+.widget { background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px; }
+.widget-title { font-size:13px; font-weight:500; color:var(--text); margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+.widget-title svg { width:14px; height:14px; stroke:var(--red); fill:none; }
+
+/* ── Table ── */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table th { font-size:11px; color:var(--text3); font-weight:500; letter-spacing:0.06em; text-align:left; padding:8px 12px; border-bottom:1px solid var(--border2); background:var(--paper2); }
+.data-table td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text2); vertical-align:middle; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:var(--paper); }
+
+/* ── Filters ── */
+.filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.filter-btn {
+  font-size:12px; padding:6px 14px; border-radius:20px;
+  border:1px solid var(--border2); background:#fff;
+  color:var(--text2); cursor:pointer; font-family:'Noto Sans SC',sans-serif;
+  transition:all 0.15s;
+}
+.filter-btn:hover, .filter-btn.active { background:var(--red); color:#fff; border-color:var(--red); }
+
+/* ── Star rating ── */
+.stars { color:var(--gold); font-size:12px; letter-spacing:1px; }
+
+/* ── Divider ── */
+.divider { border:none; border-top:1px solid var(--border); margin:28px 0; }
+
+/* ── Quick btn ── */
+.quick-btn {
+  display:flex; align-items:center; gap:8px; width:100%;
+  padding:9px 12px; background:var(--paper2); border:1px solid var(--border);
+  border-radius:7px; font-size:13px; color:var(--text2); cursor:pointer;
+  margin-bottom:7px; transition:background 0.15s,border-color 0.15s;
+  font-family:'Noto Sans SC',sans-serif; text-align:left; text-decoration:none;
+}
+.quick-btn:hover { background:#fdf0e8; border-color:var(--red-light); color:var(--red); }
+.quick-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; flex-shrink:0; }
+
+/* ── Progress bar ── */
+.progress-bar { height:6px; background:var(--paper3); border-radius:3px; overflow:hidden; margin-top:4px; }
+.progress-fill { height:100%; background:var(--red); border-radius:3px; }
+
+/* ── Footer ── */
+footer {
+  background:var(--ink); padding:28px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-logo { font-family:'Noto Serif SC',serif; font-size:14px; color:var(--mist); }
+.footer-links { display:flex; gap:20px; }
+.footer-links a { font-size:12px; color:var(--mist-dark); text-decoration:none; }
+.footer-links a:hover { color:var(--mist); }
+.footer-copy { font-size:12px; color:#3a3428; }
+
+/* ── Animations ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.4s ease both; }
+
+/* ── Responsive ── */
+@media (max-width:900px) {
+  .sidebar-left, .sidebar-right { display:none; }
+  .topnav { display:none; }
+  .page-header { padding:28px 20px; }
+  .main-content { padding:20px; }
+  .topbar { padding:0 20px; }
+  .breadcrumb { padding:10px 20px; }
+  footer { flex-direction:column; gap:12px; text-align:center; padding:20px; }
+}
+
+.skill-icon2{width:40px;height:40px;background:var(--paper2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.skill-icon2 svg{width:18px!important;height:18px!important;flex-shrink:0;}
+.skill-head{display:flex;align-items:center;gap:12px;padding:14px 16px;}
+.skill-info{flex:1;min-width:0;}
+.skill-cost{font-size:12px;color:var(--gold-dim);background:#fdfaf0;border:1px solid rgba(200,160,80,0.3);border-radius:4px;padding:3px 8px;flex-shrink:0;}
+.skill-body{padding:0 16px 14px;font-size:13px;color:var(--text2);line-height:1.8;border-top:1px solid var(--border);}
+.skill-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;cursor:pointer;}
+</style>
+<style>
+.tree-char-tabs{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.tree-char-btn{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:13px;color:var(--text2);font-family:'Noto Sans SC',sans-serif;transition:all 0.15s}
+.tree-char-btn.active{background:var(--ink);color:#f0e8d8;border-color:var(--ink)}
+.tree-char-btn:hover:not(.active){border-color:var(--border2);background:var(--paper2)}
+.char-dot{width:8px;height:8px;border-radius:50%}
+
+.skill-tree-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px}
+.skill-tree-head{background:var(--ink);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.skill-tree-head-title{font-family:'Noto Serif SC',serif;font-size:15px;color:#f0e8d8}
+.skill-tree-head-sub{font-size:12px;color:var(--mist)}
+
+.tree-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.tree-col{border-right:1px solid var(--border);padding:16px 14px}
+.tree-col:last-child{border-right:none}
+.tree-col-label{font-size:10px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+.skill-node{background:var(--paper2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;transition:border-color 0.15s,background 0.15s;position:relative}
+.skill-node:hover{border-color:var(--red-light)}
+.skill-node.unlocked{background:#fff;border-color:var(--red)}
+.skill-node.locked{opacity:0.5}
+.skill-node-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.skill-node-type{font-size:11px;color:var(--text3)}
+.skill-node-cost{position:absolute;top:8px;right:8px;font-size:10px;background:var(--paper3);color:var(--text3);border-radius:3px;padding:2px 5px}
+.skill-node-dmg{font-size:12px;color:var(--red);margin-top:5px;font-weight:500}
+.arrow-down{text-align:center;color:var(--border2);font-size:16px;margin:2px 0;line-height:1}
+
+.skill-detail-panel{background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:24px}
+.skill-detail-head{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-bottom:1px solid var(--border)}
+.skill-detail-icon{width:52px;height:52px;background:var(--paper2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.skill-detail-icon svg{width:24px;height:24px;stroke:var(--red);fill:none}
+.skill-detail-name{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px}
+.skill-detail-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.skill-detail-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.skill-detail-section{padding:16px 20px;border-right:1px solid var(--border)}
+.skill-detail-section:last-child{border-right:none}
+.skill-detail-section-label{font-size:11px;color:var(--text3);letter-spacing:0.08em;margin-bottom:10px;font-weight:500}
+.skill-data-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.skill-data-row:last-child{border-bottom:none}
+.skill-data-label{color:var(--text3)}
+.skill-data-val{color:var(--text);font-weight:500}
+.skill-data-val.red{color:var(--red)}
+
+.combo-chart{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:24px}
+.combo-flow{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.combo-step{background:var(--paper2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;text-align:center;min-width:100px}
+.combo-step.key{background:#fdf0e8;border-color:rgba(196,96,48,0.4)}
+.combo-step-name{font-size:13px;font-weight:500;color:var(--text)}
+.combo-step-dmg{font-size:11px;color:var(--red);margin-top:3px}
+.combo-step-time{font-size:11px;color:var(--text3)}
+.combo-arrow{padding:0 6px;color:var(--border2);font-size:18px;flex-shrink:0}
+.combo-result{background:var(--ink);color:#f0e8d8;border-radius:8px;padding:10px 14px;text-align:center;min-width:100px}
+.combo-result-label{font-size:11px;color:var(--mist)}
+.combo-result-val{font-size:16px;font-weight:700;font-family:'Noto Serif SC',serif;color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="index.html"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div><span class="logo-text">羊蹄山战鬼<span class="logo-sub">攻略站</span></span></a>
+    <nav class="topnav">
+    <a href="index.html">首页</a>
+    <a href="characters.html">角色图鉴</a>
+    <a href="stages.html">关卡攻略</a>
+    <a href="equipment.html">装备/配装</a>
+    <a href="skills.html" class="active">技能解析</a>
+    <a href="map.html">资源地图</a>
+    <a href="guide.html">新手教程</a>
+    <a href="events.html">活动日历</a>
+  </nav>
+  <div class="topbar-right"><div class="search-wrap"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="search" placeholder="搜索技能…"></div></div>
+</header>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-inner">
+    <div class="page-eyebrow">技能解析</div>
+    <div class="page-title serif">全技能树 · 深度解析</div>
+    <div class="page-desc">覆盖全部角色技能树，含精确伤害数值、连招时序、技能联动分析与加点推荐。</div>
+  </div>
+</div>
+
+<div class="breadcrumb"><a href="index.html">首页</a><span>›</span><span>技能解析</span></div>
+
+<div class="page-body">
+  <aside class="sidebar-left">
+    <div class="sidenav-label">★★★ 传说角色</div>
+    <a class="sidenav-item active" href="#" onclick="switchCharFull(this,0);return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path d="M12 2c0 6-6 8-6 14a6 6 0 0012 0c0-6-6-8-6-14z"/></svg>阿琉（火）</a>
+    <a class="sidenav-item" href="#" onclick="switchCharFull(this,1);return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>雪姬（冰）</a>
+    <a class="sidenav-item" href="#" onclick="switchCharFull(this,2);return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2"/></svg>风刃·影（风）</a>
+    <a class="sidenav-item" href="#" onclick="switchCharFull(this,3);return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path d="M12 2c0 6-6 8-6 14a6 6 0 0012 0c0-6-6-8-6-14z"/></svg>火巫·橙鸟（火）</a>
+    <a class="sidenav-item" href="#" onclick="switchCharFull(this,4);return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></svg>鬼面将军（暗）</a>
+    <a class="sidenav-item" href="#" onclick="switchCharFull(this,5);return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>影切·凛（暗）</a>
+    <a class="sidenav-item" href="#" onclick="switchCharFull(this,6);return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>龙刃·炎王（火）</a>
+    <a class="sidenav-item" href="#" onclick="switchCharFull(this,7);return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg>鸦天狗·天羽（风）</a>
+
+    <div class="sidenav-label" style="margin-top:10px">按技能类型</div>
+    <a class="sidenav-item" href="#" onclick="filterSkillType(this,'active');return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>主动技能</a>
+    <a class="sidenav-item" href="#" onclick="filterSkillType(this,'passive');return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>被动技能</a>
+    <a class="sidenav-item" href="#" onclick="filterSkillType(this,'ultimate');return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>终极技能</a>
+    <a class="sidenav-item" href="#" onclick="filterSkillType(this,'combo');return false;">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>联动技能</a>
+
+    <div class="sidenav-label" style="margin-top:10px">加点指南</div>
+    <a class="sidenav-item" href="#point">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>推荐加点顺序</a>
+    <a class="sidenav-item" href="#combo-chart">
+      <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:15px;height:15px;flex-shrink:0"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>连招时序</a>
+  </aside>
+
+  <main class="main-content">
+
+  <div id="skill-tree-section" class="sec-title">选择角色查看技能树</div>
+  <div class="tree-char-tabs"><button class="tree-char-btn active" onclick="switchChar(this,0)"><div class="char-dot" style="background:var(--red)"></div>阿琉</button><button class="tree-char-btn" onclick="switchChar(this,1)"><div class="char-dot" style="background:#3060a0"></div>雪姬</button><button class="tree-char-btn" onclick="switchChar(this,2)"><div class="char-dot" style="background:#207040"></div>风刃·影</button><button class="tree-char-btn" onclick="switchChar(this,3)"><div class="char-dot" style="background:var(--red)"></div>火巫·橙鸟</button><button class="tree-char-btn" onclick="switchChar(this,4)"><div class="char-dot" style="background:#8050c0"></div>鬼面将军</button><button class="tree-char-btn" onclick="switchChar(this,5)"><div class="char-dot" style="background:#8050c0"></div>影切·凛</button><button class="tree-char-btn" onclick="switchChar(this,6)"><div class="char-dot" style="background:var(--red)"></div>龙刃·炎王</button><button class="tree-char-btn" onclick="switchChar(this,7)"><div class="char-dot" style="background:#207040"></div>鸦天狗·天羽</button></div>
+  <div class="skill-tree-wrap char-tree" id="tree-0" >
+  <div class="skill-tree-head">
+    <span class="skill-tree-head-title" style="color:var(--red)">阿琉 · 技能树</span>
+    <span class="skill-tree-head-sub">共 16 个技能节点</span>
+  </div>
+  <div class="tree-grid"><div class="tree-col"><div class="tree-col-label">普通攻击</div><div class="skill-node unlocked">
+  <div class="skill-node-name">炎刃斩 Lv.1</div>
+  <div class="skill-node-type">近战·单体</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×280% 火伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">炎刃斩 Lv.2</div>
+  <div class="skill-node-type">连击强化</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">×310% +燃烧</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">炎刃斩 Lv.3</div>
+  <div class="skill-node-type">范围扩大</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">×360% 溅射</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">炎刃斩 MAX</div>
+  <div class="skill-node-type">终极强化</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">×420% 贯穿</div>
+</div></div><div class="tree-col"><div class="tree-col-label">主动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">爆炎冲锋 Lv.1</div>
+  <div class="skill-node-type">范围·CD12s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×420% 火伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">爆炎冲锋 Lv.2</div>
+  <div class="skill-node-type">CD10s·范围+</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">×480% 火伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">炎壁护甲 Lv.1</div>
+  <div class="skill-node-type">防御·CD18s</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">DEF+60%·8s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">炎壁护甲 Lv.2</div>
+  <div class="skill-node-type">CD14s·反伤+</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">破碎爆炸×300%</div>
+</div></div><div class="tree-col"><div class="tree-col-label">被动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">战鬼血脉</div>
+  <div class="skill-node-type">永久加成</div>
+  <div class="skill-node-cost">2 SP</div>
+  <div class="skill-node-dmg">火伤+10%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">燃烧强化</div>
+  <div class="skill-node-type">状态强化</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">燃烧伤害×1.5</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">爆发意志</div>
+  <div class="skill-node-type">HP低触发</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">HP<30% ATK+25%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">鬼神之怒</div>
+  <div class="skill-node-type">终极强化</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">终极伤害×1.3</div>
+</div></div><div class="tree-col"><div class="tree-col-label">终极技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">战鬼之魂 Lv.1</div>
+  <div class="skill-node-type">爆发·CD60s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×800% ATK+60%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">战鬼之魂 Lv.2</div>
+  <div class="skill-node-type">持续+5s</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×960% 持续25s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">战鬼之魂 MAX</div>
+  <div class="skill-node-type">CD45s</div>
+  <div class="skill-node-cost">10 SP</div>
+  <div class="skill-node-dmg">×1200% 终极强化</div>
+</div></div></div>
+</div><div class="skill-tree-wrap char-tree" id="tree-1" style="display:none">
+  <div class="skill-tree-head">
+    <span class="skill-tree-head-title" style="color:#3060a0">雪姬 · 技能树</span>
+    <span class="skill-tree-head-sub">共 16 个技能节点</span>
+  </div>
+  <div class="tree-grid"><div class="tree-col"><div class="tree-col-label">普通攻击</div><div class="skill-node unlocked">
+  <div class="skill-node-name">冰刃劈 Lv.1</div>
+  <div class="skill-node-type">近战·单体</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×240% 冰伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">冰刃劈 Lv.2</div>
+  <div class="skill-node-type">冻结概率+</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">×270% +冻结15%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">冰刃劈 Lv.3</div>
+  <div class="skill-node-type">范围冰溅</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">×310% 溅射冰伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">冰刃劈 MAX</div>
+  <div class="skill-node-type">必冻强化</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">×360% 冻结+20%</div>
+</div></div><div class="tree-col"><div class="tree-col-label">主动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">极冻刺 Lv.1</div>
+  <div class="skill-node-type">范围·CD10s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×320% 冰伤·冻结3s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">极冻刺 Lv.2</div>
+  <div class="skill-node-type">CD8s·范围+</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">×380% 冰伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">冰盾防御 Lv.1</div>
+  <div class="skill-node-type">防御·CD14s</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">冰盾500·破碎冻结</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">冰盾防御 Lv.2</div>
+  <div class="skill-node-type">冰盾量+</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">冰盾800·冻结2s</div>
+</div></div><div class="tree-col"><div class="tree-col-label">被动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">冰甲强化</div>
+  <div class="skill-node-type">叠加被动</div>
+  <div class="skill-node-cost">2 SP</div>
+  <div class="skill-node-dmg">受击积累·满层DEF+30%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">冻结延长</div>
+  <div class="skill-node-type">状态强化</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">冻结时间+1s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">寒冰共鸣</div>
+  <div class="skill-node-type">联动被动</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">冻结中队友伤害+25%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">极冰意志</div>
+  <div class="skill-node-type">终极强化</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">终极冰伤×1.4</div>
+</div></div><div class="tree-col"><div class="tree-col-label">终极技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">极光终焉 Lv.1</div>
+  <div class="skill-node-type">全局·CD55s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×600% 全场冻结5s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">极光终焉 Lv.2</div>
+  <div class="skill-node-type">冻结+2s</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×720% 冻结7s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">极光终焉 MAX</div>
+  <div class="skill-node-type">CD45s</div>
+  <div class="skill-node-cost">10 SP</div>
+  <div class="skill-node-dmg">×900% 队友+30%</div>
+</div></div></div>
+</div><div class="skill-tree-wrap char-tree" id="tree-2" style="display:none">
+  <div class="skill-tree-head">
+    <span class="skill-tree-head-title" style="color:#207040">风刃·影 · 技能树</span>
+    <span class="skill-tree-head-sub">共 16 个技能节点</span>
+  </div>
+  <div class="tree-grid"><div class="tree-col"><div class="tree-col-label">普通攻击</div><div class="skill-node unlocked">
+  <div class="skill-node-name">疾风斩 Lv.1</div>
+  <div class="skill-node-type">近战·3连</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×260% 风伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">疾风斩 Lv.2</div>
+  <div class="skill-node-type">3连→4连</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">×290% 4段连击</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">疾风斩 Lv.3</div>
+  <div class="skill-node-type">攻速+15%</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">×330% 风伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">疾风斩 MAX</div>
+  <div class="skill-node-type">连击+1</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">×380% 5段连击</div>
+</div></div><div class="tree-col"><div class="tree-col-label">主动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">瞬影步 Lv.1</div>
+  <div class="skill-node-type">位移·CD8s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×380% 背刺</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">瞬影步 Lv.2</div>
+  <div class="skill-node-type">CD6s·距离+</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">×440% 背刺</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">风刃旋风 Lv.1</div>
+  <div class="skill-node-type">范围·CD12s</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">×320% 风伤旋涡</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">风刃旋风 Lv.2</div>
+  <div class="skill-node-type">范围扩大</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×400% 持续伤害</div>
+</div></div><div class="tree-col"><div class="tree-col-label">被动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">风刃连击</div>
+  <div class="skill-node-type">连击被动</div>
+  <div class="skill-node-cost">2 SP</div>
+  <div class="skill-node-dmg">10连击后暴击+40%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">影踪加速</div>
+  <div class="skill-node-type">移速加成</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">背刺后移速+20%·3s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">疾风本能</div>
+  <div class="skill-node-type">永久加成</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">CRIT+8%·暴伤+20%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">风神庇护</div>
+  <div class="skill-node-type">终极联动</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">终极期间无敌·1s</div>
+</div></div><div class="tree-col"><div class="tree-col-label">终极技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">风神降临 Lv.1</div>
+  <div class="skill-node-type">范围·CD50s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×720% 风伤旋涡</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">风神降临 Lv.2</div>
+  <div class="skill-node-type">持续+5s</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×860% 持续10s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">风神降临 MAX</div>
+  <div class="skill-node-type">CD40s</div>
+  <div class="skill-node-cost">10 SP</div>
+  <div class="skill-node-dmg">×1000% 减速60%</div>
+</div></div></div>
+</div><div class="skill-tree-wrap char-tree" id="tree-3" style="display:none">
+  <div class="skill-tree-head">
+    <span class="skill-tree-head-title" style="color:#c46030">火巫·橙鸟 · 技能树</span>
+    <span class="skill-tree-head-sub">共 16 个技能节点</span>
+  </div>
+  <div class="tree-grid"><div class="tree-col"><div class="tree-col-label">普通攻击</div><div class="skill-node unlocked">
+  <div class="skill-node-name">火灵投射 Lv.1</div>
+  <div class="skill-node-type">远程·单体</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×180% 火伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">火灵投射 Lv.2</div>
+  <div class="skill-node-type">双发</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">×200%×2发</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">火灵投射 Lv.3</div>
+  <div class="skill-node-type">追踪</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">×230% 自动追踪</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">火灵投射 MAX</div>
+  <div class="skill-node-type">爆炸</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">×280% 命中爆炸</div>
+</div></div><div class="tree-col"><div class="tree-col-label">辅助技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">神火照耀 Lv.1</div>
+  <div class="skill-node-type">全场·CD12s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">破隐+×400%暗目标</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">神火照耀 Lv.2</div>
+  <div class="skill-node-type">范围扩大</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">×500%+持续灼烧</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">火神祝福 Lv.1</div>
+  <div class="skill-node-type">辅助·CD20s</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">全队火伤+20%·15s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">火神祝福 Lv.2</div>
+  <div class="skill-node-type">效果提升</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">火伤+30%·20s</div>
+</div></div><div class="tree-col"><div class="tree-col-label">被动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">神火守护</div>
+  <div class="skill-node-type">永久加成</div>
+  <div class="skill-node-cost">2 SP</div>
+  <div class="skill-node-dmg">队友受伤时减伤5%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">圣火共鸣</div>
+  <div class="skill-node-type">辅助强化</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">治愈技能同时造成伤害</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">火神眷顾</div>
+  <div class="skill-node-type">触发被动</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">使用辅助技后队友暴击+10%·5s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">神官天赋</div>
+  <div class="skill-node-type">全能强化</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">所有辅助效果+20%</div>
+</div></div><div class="tree-col"><div class="tree-col-label">终极技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">神火大祭 Lv.1</div>
+  <div class="skill-node-type">全场·CD70s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">全场×150%火伤·20s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">神火大祭 Lv.2</div>
+  <div class="skill-node-type">持续+10s</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">全场×180%火伤·30s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">神火大祭 MAX</div>
+  <div class="skill-node-type">范围+队友</div>
+  <div class="skill-node-cost">10 SP</div>
+  <div class="skill-node-dmg">全队ATK+40%·30s</div>
+</div></div></div>
+</div><div class="skill-tree-wrap char-tree" id="tree-4" style="display:none">
+  <div class="skill-tree-head">
+    <span class="skill-tree-head-title" style="color:#c83030">鬼面将军 · 技能树</span>
+    <span class="skill-tree-head-sub">共 16 个技能节点</span>
+  </div>
+  <div class="tree-grid"><div class="tree-col"><div class="tree-col-label">普通攻击</div><div class="skill-node unlocked">
+  <div class="skill-node-name">暗影斩 Lv.1</div>
+  <div class="skill-node-type">近战·单体</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×300% 暗伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">暗影斩 Lv.2</div>
+  <div class="skill-node-type">残影生成</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">×330%+残影攻击</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">暗影斩 Lv.3</div>
+  <div class="skill-node-type">双重打击</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">×370% 双重</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">暗影斩 MAX</div>
+  <div class="skill-node-type">穿透</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">×420% 穿透防御</div>
+</div></div><div class="tree-col"><div class="tree-col-label">主动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">分身幻影 Lv.1</div>
+  <div class="skill-node-type">分身·CD15s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">分身攻击10s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">分身幻影 Lv.2</div>
+  <div class="skill-node-type">2个分身</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">双分身15s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">鬼王踏击 Lv.1</div>
+  <div class="skill-node-type">范围·CD12s</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">×400% 暗伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">鬼王踏击 Lv.2</div>
+  <div class="skill-node-type">范围+</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×500% 全场</div>
+</div></div><div class="tree-col"><div class="tree-col-label">被动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">暗甲强化</div>
+  <div class="skill-node-type">叠加被动</div>
+  <div class="skill-node-cost">2 SP</div>
+  <div class="skill-node-dmg">击败敌人ATK+2%·20层</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">鬼王之怒</div>
+  <div class="skill-node-type">触发被动</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">HP<50% ATK+30%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">暗影同化</div>
+  <div class="skill-node-type">分身强化</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">分身伤害从50%升至80%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">鬼神血脉</div>
+  <div class="skill-node-type">终极强化</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">终极期间免疫控制</div>
+</div></div><div class="tree-col"><div class="tree-col-label">终极技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">鬼神降临 Lv.1</div>
+  <div class="skill-node-type">全局·CD65s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×1000% 鬼神30s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">鬼神降临 Lv.2</div>
+  <div class="skill-node-type">持续+10s</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×1200% 全属性+60%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">鬼神降临 MAX</div>
+  <div class="skill-node-type">CD50s</div>
+  <div class="skill-node-cost">10 SP</div>
+  <div class="skill-node-dmg">×1500% 无敌时间</div>
+</div></div></div>
+</div><div class="skill-tree-wrap char-tree" id="tree-5" style="display:none">
+  <div class="skill-tree-head">
+    <span class="skill-tree-head-title" style="color:#9060e0">影切·凛 · 技能树</span>
+    <span class="skill-tree-head-sub">共 16 个技能节点</span>
+  </div>
+  <div class="tree-grid"><div class="tree-col"><div class="tree-col-label">普通攻击</div><div class="skill-node unlocked">
+  <div class="skill-node-name">影切斩 Lv.1</div>
+  <div class="skill-node-type">近战·单体</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×240% 暗伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">影切斩 Lv.2</div>
+  <div class="skill-node-type">隐身倍率+</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">隐身发动×2→×2.5</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">影切斩 Lv.3</div>
+  <div class="skill-node-type">追踪背刺</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">×280% 自动绕背</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">影切斩 MAX</div>
+  <div class="skill-node-type">必暴</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">隐身发动必定暴击</div>
+</div></div><div class="tree-col"><div class="tree-col-label">主动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">暗影潜行 Lv.1</div>
+  <div class="skill-node-type">隐身·CD12s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">隐身8s 移速+30%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">暗影潜行 Lv.2</div>
+  <div class="skill-node-type">CD9s·时间+</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">隐身10s 移速+40%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">影刃飞掷 Lv.1</div>
+  <div class="skill-node-type">远程·CD10s</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">×280% 暗伤·减速</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">影刃飞掷 Lv.2</div>
+  <div class="skill-node-type">双重投掷</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×350%×2 命中晕</div>
+</div></div><div class="tree-col"><div class="tree-col-label">被动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">背刺强化</div>
+  <div class="skill-node-type">触发被动</div>
+  <div class="skill-node-cost">2 SP</div>
+  <div class="skill-node-dmg">隐身攻击暴击+50% 暴伤+80%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">影踪消散</div>
+  <div class="skill-node-type">移速加成</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">进入隐身后2s无法被发现</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">暗影积累</div>
+  <div class="skill-node-type">叠加被动</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">每次背刺ATK+5%·10层</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">凛刃天赋</div>
+  <div class="skill-node-type">全能强化</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">背刺伤害额外+40%</div>
+</div></div><div class="tree-col"><div class="tree-col-label">终极技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">影神之刃 Lv.1</div>
+  <div class="skill-node-type">单体·CD55s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×900% 必定暴击</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">影神之刃 Lv.2</div>
+  <div class="skill-node-type">+暗影爆炸</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×1100%+溅射×300%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">影神之刃 MAX</div>
+  <div class="skill-node-type">CD45s</div>
+  <div class="skill-node-cost">10 SP</div>
+  <div class="skill-node-dmg">×1400% 无视50%防御</div>
+</div></div></div>
+</div><div class="skill-tree-wrap char-tree" id="tree-6" style="display:none">
+  <div class="skill-tree-head">
+    <span class="skill-tree-head-title" style="color:#d08030">龙刃·炎王 · 技能树</span>
+    <span class="skill-tree-head-sub">共 16 个技能节点</span>
+  </div>
+  <div class="tree-grid"><div class="tree-col"><div class="tree-col-label">普通攻击</div><div class="skill-node unlocked">
+  <div class="skill-node-name">龙焰斩 Lv.1</div>
+  <div class="skill-node-type">近战·单体</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×300% 火伤</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">龙焰斩 Lv.2</div>
+  <div class="skill-node-type">龙焰附魔</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">×330%+龙焰3s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">龙焰斩 Lv.3</div>
+  <div class="skill-node-type">龙爪连击</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">×370% 2段</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">龙焰斩 MAX</div>
+  <div class="skill-node-type">龙焰共鸣</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">×420% 龙焰爆炸</div>
+</div></div><div class="tree-col"><div class="tree-col-label">主动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">龙卷冲击 Lv.1</div>
+  <div class="skill-node-type">范围·CD14s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×450% 龙焰溅射</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">龙卷冲击 Lv.2</div>
+  <div class="skill-node-type">龙焰持续</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">×550%+持续灼烧</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">龙鳞盾击 Lv.1</div>
+  <div class="skill-node-type">防御·CD16s</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">反弹20%+震慑</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">龙鳞盾击 Lv.2</div>
+  <div class="skill-node-type">反弹+</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">反弹35%+嘲讽</div>
+</div></div><div class="tree-col"><div class="tree-col-label">被动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">龙族血脉</div>
+  <div class="skill-node-type">永久加成</div>
+  <div class="skill-node-cost">2 SP</div>
+  <div class="skill-node-dmg">火伤+12%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">龙鳞护体</div>
+  <div class="skill-node-type">受击被动</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">受暴击反弹20%给攻击者</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">龙王之怒</div>
+  <div class="skill-node-type">触发被动</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">HP<40% ATK+35%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">炎龙天赋</div>
+  <div class="skill-node-type">终极强化</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">终极期间免疫灼烧</div>
+</div></div><div class="tree-col"><div class="tree-col-label">终极技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">炎龙降世 Lv.1</div>
+  <div class="skill-node-type">全局·CD70s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×1100% 炎龙攻击20s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">炎龙降世 Lv.2</div>
+  <div class="skill-node-type">炎龙强化</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×1300% 攻击30s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">炎龙降世 MAX</div>
+  <div class="skill-node-type">CD55s</div>
+  <div class="skill-node-cost">10 SP</div>
+  <div class="skill-node-dmg">×1600% 全属性+50%</div>
+</div></div></div>
+</div><div class="skill-tree-wrap char-tree" id="tree-7" style="display:none">
+  <div class="skill-tree-head">
+    <span class="skill-tree-head-title" style="color:#40a060">鸦天狗·天羽 · 技能树</span>
+    <span class="skill-tree-head-sub">共 16 个技能节点</span>
+  </div>
+  <div class="tree-grid"><div class="tree-col"><div class="tree-col-label">普通攻击</div><div class="skill-node unlocked">
+  <div class="skill-node-name">疾风羽刃 Lv.1</div>
+  <div class="skill-node-type">远程·范围</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×220% 风伤·减速</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">疾风羽刃 Lv.2</div>
+  <div class="skill-node-type">减速时间+</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">×245% 减速+1s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">疾风羽刃 Lv.3</div>
+  <div class="skill-node-type">3连羽刃</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">×270%×3发</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">疾风羽刃 MAX</div>
+  <div class="skill-node-type">追踪</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">×310% 自动追踪</div>
+</div></div><div class="tree-col"><div class="tree-col-label">控制技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">天羽旋风 Lv.1</div>
+  <div class="skill-node-type">范围·CD10s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×340% 眩晕3s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">天羽旋风 Lv.2</div>
+  <div class="skill-node-type">眩晕+1s</div>
+  <div class="skill-node-cost">4 SP</div>
+  <div class="skill-node-dmg">×400% 眩晕4s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">神风领域 Lv.1</div>
+  <div class="skill-node-type">范围·CD18s</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">范围减速·队友速度+</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">神风领域 Lv.2</div>
+  <div class="skill-node-type">效果增强</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">减速+30% 队友+50%</div>
+</div></div><div class="tree-col"><div class="tree-col-label">被动技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">神风庇护</div>
+  <div class="skill-node-type">辅助被动</div>
+  <div class="skill-node-cost">2 SP</div>
+  <div class="skill-node-dmg">全队技能CD-20%·10s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">鸦翼加速</div>
+  <div class="skill-node-type">移速加成</div>
+  <div class="skill-node-cost">3 SP</div>
+  <div class="skill-node-dmg">使用技能后移速+15%·3s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node">
+  <div class="skill-node-name">风控天赋</div>
+  <div class="skill-node-type">控制强化</div>
+  <div class="skill-node-cost">5 SP</div>
+  <div class="skill-node-dmg">眩晕时间+0.5s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">天使眷顾</div>
+  <div class="skill-node-type">治愈被动</div>
+  <div class="skill-node-cost">8 SP</div>
+  <div class="skill-node-dmg">使用控制技能后为最低HP队友回血</div>
+</div></div><div class="tree-col"><div class="tree-col-label">终极技能</div><div class="skill-node unlocked">
+  <div class="skill-node-name">风神大祭 Lv.1</div>
+  <div class="skill-node-type">全局·CD60s</div>
+  <div class="skill-node-cost">初始</div>
+  <div class="skill-node-dmg">×700% 减速60%·8s</div>
+</div><div class="arrow-down">↓</div><div class="skill-node unlocked">
+  <div class="skill-node-name">风神大祭 Lv.2</div>
+  <div class="skill-node-type">减速+队友</div>
+  <div class="skill-node-cost">6 SP</div>
+  <div class="skill-node-dmg">×850% 队友速度+40%</div>
+</div><div class="arrow-down">↓</div><div class="skill-node locked">
+  <div class="skill-node-name">风神大祭 MAX</div>
+  <div class="skill-node-type">CD50s</div>
+  <div class="skill-node-cost">10 SP</div>
+  <div class="skill-node-dmg">×1000% 眩晕2s后减速</div>
+</div></div></div>
+</div>
+
+  <hr class="divider">
+  <div id="skill-detail-wrap"></div>
+  <div class="sec-title">技能详情列表 <span class="sec-title-more">点击展开/折叠</span></div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterType(this,'all')">全部</button>
+    <button class="filter-btn" onclick="filterType(this,'active')">⚡ 主动</button>
+    <button class="filter-btn" onclick="filterType(this,'passive')">🛡️ 被动</button>
+    <button class="filter-btn" onclick="filterType(this,'ultimate')">💥 终极</button>
+    <button class="filter-btn" onclick="filterType(this,'combo')">🔗 联动</button>
+  </div>
+  <div id="skill-card-list"><div class="char-skills" id="skills-0" ><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">炎刃斩</div>
+      <div class="skill-type">普通·单体·无CD · 主动</div>
+    </div>
+    <span class="skill-cost">0 MP</span>
+  </div>
+  <div class="skill-body" >×280%火伤，附燃烧3秒，命中燃烧目标额外+15%伤害。Lv.MAX后溅射伤害并贯穿。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">爆炎冲锋</div>
+      <div class="skill-type">主动·范围·CD12s · 主动</div>
+    </div>
+    <span class="skill-cost">30 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×420%火伤，击退效果。目标燃烧时额外+50%。Lv.2后范围扩大，CD缩至10s。</div>
+</div><div class="skill-card" data-stype="passive" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">炎壁护甲</div>
+      <div class="skill-type">防御·自身·CD18s · 被动</div>
+    </div>
+    <span class="skill-cost">25 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">DEF+60%持续8秒，受击反弹80火伤。护盾破碎时爆炸×200%范围火伤。</div>
+</div><div class="skill-card" data-stype="ultimate" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">战鬼之魂</div>
+      <div class="skill-type">终极·全局·CD60s · 终极</div>
+    </div>
+    <span class="skill-cost">100 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×800%终结爆炎，形态20秒ATK+60%，所有CD减半。Lv.MAX伤害×1200%，CD缩至45s。</div>
+</div><div class="skill-card" data-stype="combo" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">冰火共鸣</div>
+      <div class="skill-type">联动·雪姬在队 · 联动</div>
+    </div>
+    <span class="skill-cost">自动</span>
+  </div>
+  <div class="skill-body" style="display:none">雪姬使用冻结技能后，阿琉下次火属性攻击触发联动，额外+25%伤害并引爆冻结。</div>
+</div></div><div class="char-skills" id="skills-1" style="display:none"><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">冰刃劈</div>
+      <div class="skill-type">普通·单体·无CD · 主动</div>
+    </div>
+    <span class="skill-cost">0 MP</span>
+  </div>
+  <div class="skill-body" >×240%冰伤，MAX后有20%必定冻结概率。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">极冻刺</div>
+      <div class="skill-type">主动·范围·CD10s · 主动</div>
+    </div>
+    <span class="skill-cost">30 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×320%冰伤，冻结命中目标3秒。Lv.2范围扩大CD缩至8s。</div>
+</div><div class="skill-card" data-stype="passive" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">冰盾防御</div>
+      <div class="skill-type">防御·自身·CD14s · 被动</div>
+    </div>
+    <span class="skill-cost">20 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">释放冰盾吸收500伤害，破碎时冻结周围敌人2秒。Lv.2冰盾提升至800。</div>
+</div><div class="skill-card" data-stype="ultimate" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">极光终焉</div>
+      <div class="skill-type">终极·全局·CD55s · 终极</div>
+    </div>
+    <span class="skill-cost">100 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×600%冰伤，全场冻结5秒，期间队友伤害+25%。MAX伤害×900%，CD缩至45s。</div>
+</div><div class="skill-card" data-stype="combo" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">冰火共鸣</div>
+      <div class="skill-type">联动·阿琉在队 · 联动</div>
+    </div>
+    <span class="skill-cost">自动</span>
+  </div>
+  <div class="skill-body" style="display:none">雪姬使用冻结技能后，阿琉的下次火属性攻击触发，额外+25%联动伤害。</div>
+</div></div><div class="char-skills" id="skills-2" style="display:none"><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">疾风斩</div>
+      <div class="skill-type">普通·近战·无CD · 主动</div>
+    </div>
+    <span class="skill-cost">0 MP</span>
+  </div>
+  <div class="skill-body" >×260%风伤，命中后可立即发动下次攻击，最多3连。MAX后升至5连。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">瞬影步</div>
+      <div class="skill-type">主动·位移·CD8s · 主动</div>
+    </div>
+    <span class="skill-cost">25 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">瞬间移动至目标身后发动×380%背刺伤害。Lv.2后CD缩至6s。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">风刃旋风</div>
+      <div class="skill-type">主动·范围·CD12s · 主动</div>
+    </div>
+    <span class="skill-cost">30 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×320%风伤，旋涡持续3秒持续造成伤害。Lv.2范围扩大+持续伤害提升。</div>
+</div><div class="skill-card" data-stype="ultimate" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">风神降临</div>
+      <div class="skill-type">终极·范围·CD50s · 终极</div>
+    </div>
+    <span class="skill-cost">100 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×720%风伤，全场风刃旋涡持续10秒。MAX伤害×1000%并使敌人减速60%。</div>
+</div><div class="skill-card" data-stype="combo" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">风影联动</div>
+      <div class="skill-type">联动·鸦天狗在队 · 联动</div>
+    </div>
+    <span class="skill-cost">自动</span>
+  </div>
+  <div class="skill-body" style="display:none">鸦天狗使用眩晕技能后，风刃·影的下次攻击对眩晕目标造成×2伤害。</div>
+</div></div><div class="char-skills" id="skills-3" style="display:none"><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">神火照耀</div>
+      <div class="skill-type">主动·全场·CD12s · 主动</div>
+    </div>
+    <span class="skill-cost">30 MP</span>
+  </div>
+  <div class="skill-body" >强制破除场内所有隐身效果，对隐身目标造成×400%伤害。Lv.2效果提升至×500%+持续灼烧。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">火神祝福</div>
+      <div class="skill-type">辅助·全队·CD20s · 主动</div>
+    </div>
+    <span class="skill-cost">25 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">为全队提供火属性伤害+20%持续15秒。Lv.2提升至+30%持续20秒。</div>
+</div><div class="skill-card" data-stype="passive" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">圣火壁垒</div>
+      <div class="skill-type">防御·范围·CD18s · 被动</div>
+    </div>
+    <span class="skill-cost">20 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">在指定区域创造火焰壁垒，阻挡敌人并每秒造成持续灼烧伤害。</div>
+</div><div class="skill-card" data-stype="ultimate" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">神火大祭</div>
+      <div class="skill-type">终极·全场·CD70s · 终极</div>
+    </div>
+    <span class="skill-cost">100 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">全场持续×150%火伤持续20秒。MAX后效果提升，同时为全队ATK+40%。</div>
+</div><div class="skill-card" data-stype="combo" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">神火联动</div>
+      <div class="skill-type">联动·任意火系角色 · 联动</div>
+    </div>
+    <span class="skill-cost">自动</span>
+  </div>
+  <div class="skill-body" style="display:none">与阿琉或龙刃·炎王同队时，火系技能对燃烧目标额外+15%伤害。</div>
+</div></div><div class="char-skills" id="skills-4" style="display:none"><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">暗影斩</div>
+      <div class="skill-type">普通·近战·无CD · 主动</div>
+    </div>
+    <span class="skill-cost">0 MP</span>
+  </div>
+  <div class="skill-body" >×300%暗伤，MAX后穿透目标防御20%。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">分身幻影</div>
+      <div class="skill-type">主动·分身·CD15s · 主动</div>
+    </div>
+    <span class="skill-cost">35 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">召唤暗影分身协同攻击10秒，分身造成50%本体伤害。Lv.2召唤2个分身，持续15秒。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">鬼王踏击</div>
+      <div class="skill-type">主动·范围·CD12s · 主动</div>
+    </div>
+    <span class="skill-cost">30 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×400%暗伤，范围击退。Lv.2提升至×500%全场覆盖。</div>
+</div><div class="skill-card" data-stype="ultimate" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">鬼神降临</div>
+      <div class="skill-type">终极·全局·CD65s · 终极</div>
+    </div>
+    <span class="skill-cost">100 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×1000%暗伤，进入鬼神形态30秒，全属性+50%。MAX伤害×1500%，CD缩至50s。</div>
+</div><div class="skill-card" data-stype="combo" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">鬼影联动</div>
+      <div class="skill-type">联动·影切·凛在队 · 联动</div>
+    </div>
+    <span class="skill-cost">自动</span>
+  </div>
+  <div class="skill-body" style="display:none">影切·凛隐身状态下，鬼面将军的分身攻击触发暗影共鸣，额外+35%联动伤害。</div>
+</div></div><div class="char-skills" id="skills-5" style="display:none"><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">影切斩</div>
+      <div class="skill-type">普通·近战·无CD · 主动</div>
+    </div>
+    <span class="skill-cost">0 MP</span>
+  </div>
+  <div class="skill-body" >×240%暗伤，从隐身发动时伤害×2。MAX后从隐身发动必定暴击。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">暗影潜行</div>
+      <div class="skill-type">主动·自身·CD12s · 主动</div>
+    </div>
+    <span class="skill-cost">20 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">进入隐身状态8秒，移速+30%。Lv.2隐身延长至10秒，CD缩至9s。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">影刃飞掷</div>
+      <div class="skill-type">主动·远程·CD10s · 主动</div>
+    </div>
+    <span class="skill-cost">25 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×280%暗伤并减速。Lv.2变为双重投掷，命中后晕眩0.5秒。</div>
+</div><div class="skill-card" data-stype="ultimate" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">影神之刃</div>
+      <div class="skill-type">终极·单体·CD55s · 终极</div>
+    </div>
+    <span class="skill-cost">100 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×900%暗伤，必定暴击。Lv.2附加范围爆炸×300%。MAX伤害×1400%，无视50%防御。</div>
+</div><div class="skill-card" data-stype="combo" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">暗影共鸣</div>
+      <div class="skill-type">联动·鬼面将军在队 · 联动</div>
+    </div>
+    <span class="skill-cost">自动</span>
+  </div>
+  <div class="skill-body" style="display:none">鬼面将军的分身攻击期间，影切·凛的背刺伤害额外+35%联动伤害。</div>
+</div></div><div class="char-skills" id="skills-6" style="display:none"><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">龙焰斩</div>
+      <div class="skill-type">普通·近战·无CD · 主动</div>
+    </div>
+    <span class="skill-cost">0 MP</span>
+  </div>
+  <div class="skill-body" >×300%火伤，MAX后命中触发龙焰爆炸额外伤害。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">龙卷冲击</div>
+      <div class="skill-type">主动·范围·CD14s · 主动</div>
+    </div>
+    <span class="skill-cost">35 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×450%火伤+龙焰溅射。Lv.2附加持续灼烧效果。</div>
+</div><div class="skill-card" data-stype="passive" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">龙鳞盾击</div>
+      <div class="skill-type">防御·自身·CD16s · 被动</div>
+    </div>
+    <span class="skill-cost">20 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">受到攻击时反弹20%伤害给攻击者。Lv.2提升至35%并附加嘲讽效果。</div>
+</div><div class="skill-card" data-stype="ultimate" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">炎龙降世</div>
+      <div class="skill-type">终极·全局·CD70s · 终极</div>
+    </div>
+    <span class="skill-cost">100 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×1100%火伤，召唤炎龙持续攻击20秒。MAX伤害×1600%，同时全属性+50%。</div>
+</div><div class="skill-card" data-stype="combo" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">龙火联动</div>
+      <div class="skill-type">联动·火巫·橙鸟在队 · 联动</div>
+    </div>
+    <span class="skill-cost">自动</span>
+  </div>
+  <div class="skill-body" style="display:none">火巫·橙鸟的火神祝福激活期间，龙刃·炎王的火系技能额外+20%联动伤害。</div>
+</div></div><div class="char-skills" id="skills-7" style="display:none"><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">天羽旋风</div>
+      <div class="skill-type">主动·范围·CD10s · 主动</div>
+    </div>
+    <span class="skill-cost">30 MP</span>
+  </div>
+  <div class="skill-body" >×340%风伤，眩晕命中目标3秒。Lv.2眩晕延长至4秒。</div>
+</div><div class="skill-card" data-stype="active" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">神风领域</div>
+      <div class="skill-type">主动·范围·CD18s · 主动</div>
+    </div>
+    <span class="skill-cost">25 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">在指定区域施加减速，同时提升区域内队友移速。Lv.2效果大幅增强。</div>
+</div><div class="skill-card" data-stype="passive" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">神风庇护</div>
+      <div class="skill-type">辅助·全队·CD25s · 被动</div>
+    </div>
+    <span class="skill-cost">0 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">为全队减少所有技能CD 20%持续10秒。</div>
+</div><div class="skill-card" data-stype="ultimate" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">风神大祭</div>
+      <div class="skill-type">终极·全局·CD60s · 终极</div>
+    </div>
+    <span class="skill-cost">100 MP</span>
+  </div>
+  <div class="skill-body" style="display:none">×700%风伤，全场减速60%持续8秒，队友速度+40%。MAX后先眩晕2秒再减速。</div>
+</div><div class="skill-card" data-stype="combo" onclick="toggleSkill(this)">
+  <div class="skill-head">
+    <div class="skill-icon2"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="var(--red)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div class="skill-info">
+      <div class="skill-nm">风影联动</div>
+      <div class="skill-type">联动·风刃·影在队 · 联动</div>
+    </div>
+    <span class="skill-cost">自动</span>
+  </div>
+  <div class="skill-body" style="display:none">鸦天狗眩晕技能后，风刃·影对眩晕目标的攻击伤害×2。</div>
+</div></div></div>
+
+  <hr class="divider">
+  <div class="sec-title">最优连招时序</div>
+  <div id="combo-chart"><div class="char-combo" id="combo-0" >
+  <div style="font-size:13px;color:var(--text2);margin-bottom:16px">阿琉 爆发流标准循环：</div>
+  <div class="combo-flow"><div class="combo-step"><div class="combo-step-name">炎刃斩</div><div class="combo-step-dmg">×280%</div><div class="combo-step-time">0s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">爆炎冲锋</div><div class="combo-step-dmg">×630%🔥</div><div class="combo-step-time">1.2s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">炎刃斩×3</div><div class="combo-step-dmg">×840%</div><div class="combo-step-time">3-6s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">战鬼之魂</div><div class="combo-step-dmg">爆发窗口⚡</div><div class="combo-step-time">7s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">爆炎冲锋×2</div><div class="combo-step-dmg">×1260%</div><div class="combo-step-time">7-17s</div></div><div class="combo-arrow">→</div><div class="combo-result"><div class="combo-result-label">总伤害估算</div><div class="combo-result-val">1,200,000+</div></div></div>
+  <div style="margin-top:14px;padding:12px;background:var(--paper2);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.9">
+    <strong>关键时机：</strong>爆炎冲锋命中燃烧目标伤害+50%（🔥处）。战鬼之魂开启后利用CD减半在20秒内打满2次爆炎冲锋是最大化伤害的核心。
+  </div>
+</div><div class="char-combo" id="combo-1" style="display:none">
+  <div style="font-size:13px;color:var(--text2);margin-bottom:16px">雪姬 冰控流标准循环：</div>
+  <div class="combo-flow"><div class="combo-step"><div class="combo-step-name">冰刃劈×2</div><div class="combo-step-dmg">×480%</div><div class="combo-step-time">0s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">极冻刺</div><div class="combo-step-dmg">×320%❄️</div><div class="combo-step-time">2s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">冰刃劈×3</div><div class="combo-step-dmg">×720%</div><div class="combo-step-time">3-7s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">极光终焉</div><div class="combo-step-dmg">全场冻结⚡</div><div class="combo-step-time">8s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">冰刃劈×5</div><div class="combo-step-dmg">×1200%</div><div class="combo-step-time">8-18s</div></div><div class="combo-arrow">→</div><div class="combo-result"><div class="combo-result-label">总伤害估算</div><div class="combo-result-val">800,000+</div></div></div>
+  <div style="margin-top:14px;padding:12px;background:var(--paper2);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.9">
+    <strong>关键时机：</strong>极冻刺冻结目标后，冻结中的目标受到伤害提升40%（❄️处）。极光终焉冻结全场后，是输出最高峰值时间。
+  </div>
+</div><div class="char-combo" id="combo-2" style="display:none">
+  <div style="font-size:13px;color:var(--text2);margin-bottom:16px">风刃·影 连击流标准循环：</div>
+  <div class="combo-flow"><div class="combo-step"><div class="combo-step-name">疾风斩×3</div><div class="combo-step-dmg">×780%</div><div class="combo-step-time">0s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">瞬影步</div><div class="combo-step-dmg">×380%背刺</div><div class="combo-step-time">1.5s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">疾风斩×4</div><div class="combo-step-dmg">×1040%</div><div class="combo-step-time">3-7s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">风神降临</div><div class="combo-step-dmg">×720%⚡</div><div class="combo-step-time">8s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">瞬影步×2</div><div class="combo-step-dmg">×760%</div><div class="combo-step-time">8-18s</div></div><div class="combo-arrow">→</div><div class="combo-result"><div class="combo-result-label">总伤害估算</div><div class="combo-result-val">950,000+</div></div></div>
+  <div style="margin-top:14px;padding:12px;background:var(--paper2);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.9">
+    <strong>关键时机：</strong>10连击后暴击率+40%，尽量维持连击数不断。瞬影步背刺命中后立刻接疾风斩保持连击（💨处）。
+  </div>
+</div><div class="char-combo" id="combo-3" style="display:none">
+  <div style="font-size:13px;color:var(--text2);margin-bottom:16px">火巫·橙鸟 辅助流标准循环：</div>
+  <div class="combo-flow"><div class="combo-step key"><div class="combo-step-name">火神祝福</div><div class="combo-step-dmg">全队+20%</div><div class="combo-step-time">0s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">火灵投射×3</div><div class="combo-step-dmg">×540%</div><div class="combo-step-time">1s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">神火照耀</div><div class="combo-step-dmg">破隐+伤</div><div class="combo-step-time">5s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">火灵投射×4</div><div class="combo-step-dmg">×720%</div><div class="combo-step-time">7-12s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">神火大祭</div><div class="combo-step-dmg">全场持续⚡</div><div class="combo-step-time">20s</div></div><div class="combo-arrow">→</div><div class="combo-result"><div class="combo-result-label">总伤害估算</div><div class="combo-result-val">辅助为主</div></div></div>
+  <div style="margin-top:14px;padding:12px;background:var(--paper2);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.9">
+    <strong>关键时机：</strong>开局先放火神祝福为队伍提升火伤，遇到隐身敌人立即用神火照耀破除。神火大祭是长期战斗的核心。
+  </div>
+</div><div class="char-combo" id="combo-4" style="display:none">
+  <div style="font-size:13px;color:var(--text2);margin-bottom:16px">鬼面将军 分身爆发流标准循环：</div>
+  <div class="combo-flow"><div class="combo-step"><div class="combo-step-name">暗影斩×2</div><div class="combo-step-dmg">×600%</div><div class="combo-step-time">0s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">分身幻影</div><div class="combo-step-dmg">双分身⚡</div><div class="combo-step-time">1.5s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">暗影斩×4</div><div class="combo-step-dmg">×1200%</div><div class="combo-step-time">2-8s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">鬼神降临</div><div class="combo-step-dmg">×1000%💥</div><div class="combo-step-time">9s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">鬼王踏击×2</div><div class="combo-step-dmg">×800%</div><div class="combo-step-time">9-19s</div></div><div class="combo-arrow">→</div><div class="combo-result"><div class="combo-result-label">总伤害估算</div><div class="combo-result-val">1,500,000+</div></div></div>
+  <div style="margin-top:14px;padding:12px;background:var(--paper2);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.9">
+    <strong>关键时机：</strong>分身幻影激活后，分身伤害80%与本体同步输出（⚡处）。鬼神降临期间全属性+50%，是最高爆发窗口。
+  </div>
+</div><div class="char-combo" id="combo-5" style="display:none">
+  <div style="font-size:13px;color:var(--text2);margin-bottom:16px">影切·凛 背刺一击流标准循环：</div>
+  <div class="combo-flow"><div class="combo-step key"><div class="combo-step-name">暗影潜行</div><div class="combo-step-dmg">隐身10s</div><div class="combo-step-time">0s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">影刃飞掷</div><div class="combo-step-dmg">×280%减速</div><div class="combo-step-time">2s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">影切斩</div><div class="combo-step-dmg">×480%×2⚡</div><div class="combo-step-time">4s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">影神之刃</div><div class="combo-step-dmg">×900%必暴</div><div class="combo-step-time">6s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">暗影潜行</div><div class="combo-step-dmg">再次隐身</div><div class="combo-step-time">20s</div></div><div class="combo-arrow">→</div><div class="combo-result"><div class="combo-result-label">总伤害估算</div><div class="combo-result-val">900,000+</div></div></div>
+  <div style="margin-top:14px;padding:12px;background:var(--paper2);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.9">
+    <strong>关键时机：</strong>隐身状态下影切斩伤害×2，背刺强化触发暴击+50%暴伤+80%（⚡处）。影神之刃必定暴击是核心输出技。
+  </div>
+</div><div class="char-combo" id="combo-6" style="display:none">
+  <div style="font-size:13px;color:var(--text2);margin-bottom:16px">龙刃·炎王 龙焰爆发流标准循环：</div>
+  <div class="combo-flow"><div class="combo-step"><div class="combo-step-name">龙焰斩×2</div><div class="combo-step-dmg">×600%</div><div class="combo-step-time">0s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">龙卷冲击</div><div class="combo-step-dmg">×450%🔥</div><div class="combo-step-time">2s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">龙焰斩×3</div><div class="combo-step-dmg">×900%</div><div class="combo-step-time">4-8s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">炎龙降世</div><div class="combo-step-dmg">×1100%⚡</div><div class="combo-step-time">9s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">龙卷冲击×2</div><div class="combo-step-dmg">×900%</div><div class="combo-step-time">9-19s</div></div><div class="combo-arrow">→</div><div class="combo-result"><div class="combo-result-label">总伤害估算</div><div class="combo-result-val">1,300,000+</div></div></div>
+  <div style="margin-top:14px;padding:12px;background:var(--paper2);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.9">
+    <strong>关键时机：</strong>龙焰附魔状态下龙卷冲击触发持续灼烧（🔥处）。炎龙降世召唤的炎龙持续攻击20秒，是持续伤害的核心。
+  </div>
+</div><div class="char-combo" id="combo-7" style="display:none">
+  <div style="font-size:13px;color:var(--text2);margin-bottom:16px">鸦天狗·天羽 控制辅助流标准循环：</div>
+  <div class="combo-flow"><div class="combo-step key"><div class="combo-step-name">神风庇护</div><div class="combo-step-dmg">全队CD-20%</div><div class="combo-step-time">0s</div></div><div class="combo-arrow">→</div><div class="combo-step"><div class="combo-step-name">疾风羽刃×3</div><div class="combo-step-dmg">×660%</div><div class="combo-step-time">1s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">天羽旋风</div><div class="combo-step-dmg">眩晕4s⚡</div><div class="combo-step-time">4s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">神风领域</div><div class="combo-step-dmg">减速+队友↑</div><div class="combo-step-time">6s</div></div><div class="combo-arrow">→</div><div class="combo-step key"><div class="combo-step-name">风神大祭</div><div class="combo-step-dmg">×700%全场</div><div class="combo-step-time">15s</div></div><div class="combo-arrow">→</div><div class="combo-result"><div class="combo-result-label">总伤害估算</div><div class="combo-result-val">控制为主</div></div></div>
+  <div style="margin-top:14px;padding:12px;background:var(--paper2);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.9">
+    <strong>关键时机：</strong>神风庇护开局先放，为队友减少所有CD。天羽旋风眩晕期间队友可打出最高伤害（⚡处）。配合风刃·影触发风影联动×2伤害。
+  </div>
+</div></div>
+
+  <hr class="divider">
+  <div id="point" class="sec-title">推荐加点顺序</div>
+  <div id="point-tables"><div class="char-point" id="point-0" ><div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px">阿琉 · 推荐加点顺序</div><table class="data-table"><thead><tr><th>优先级</th><th>技能</th><th>SP消耗</th><th>效益说明</th></tr></thead><tbody><tr><td style="color:var(--red);font-weight:700">① 最优先</td><td>战鬼之魂→Lv.2</td><td>6 SP</td><td>爆发伤害+20%，窗口+5s，投入产出比最高</td></tr><tr><td style="color:#8a6010;font-weight:500">② 次优先</td><td>鬼神之怒</td><td>8 SP</td><td>终极伤害永久×1.3</td></tr><tr><td style="color:#8a6010;font-weight:500">③ 推荐</td><td>爆炎冲锋→Lv.2</td><td>4 SP</td><td>CD缩2s，爆发窗口多打一次</td></tr><tr><td style="">④ 可选</td><td>炎刃斩→Lv.3</td><td>5 SP</td><td>普攻溅射提升</td></tr><tr><td style="">⑤ 最后</td><td>炎壁护甲→Lv.2</td><td>6 SP</td><td>高难度再升</td></tr></tbody></table></div><div class="char-point" id="point-1" style="display:none"><div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px">雪姬 · 推荐加点顺序</div><table class="data-table"><thead><tr><th>优先级</th><th>技能</th><th>SP消耗</th><th>效益说明</th></tr></thead><tbody><tr><td style="color:var(--red);font-weight:700">① 最优先</td><td>极光终焉→Lv.2</td><td>6 SP</td><td>冻结时间+2s，联动窗口更长</td></tr><tr><td style="color:#8a6010;font-weight:500">② 次优先</td><td>寒冰共鸣</td><td>5 SP</td><td>冻结中队友伤害+25%，协同核心</td></tr><tr><td style="color:#8a6010;font-weight:500">③ 推荐</td><td>极冻刺→Lv.2</td><td>4 SP</td><td>CD缩2s，控制频率提升</td></tr><tr><td style="">④ 可选</td><td>冰盾防御→Lv.2</td><td>6 SP</td><td>冰盾量翻倍，生存提升</td></tr><tr><td style="">⑤ 最后</td><td>冻结延长</td><td>4 SP</td><td>控制时间更长</td></tr></tbody></table></div><div class="char-point" id="point-2" style="display:none"><div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px">风刃·影 · 推荐加点顺序</div><table class="data-table"><thead><tr><th>优先级</th><th>技能</th><th>SP消耗</th><th>效益说明</th></tr></thead><tbody><tr><td style="color:var(--red);font-weight:700">① 最优先</td><td>风神降临→Lv.2</td><td>6 SP</td><td>持续时间+5s，输出窗口大幅延长</td></tr><tr><td style="color:#8a6010;font-weight:500">② 次优先</td><td>疾风本能</td><td>5 SP</td><td>暴击率+8%暴伤+20%，持续输出核心</td></tr><tr><td style="color:#8a6010;font-weight:500">③ 推荐</td><td>瞬影步→Lv.2</td><td>4 SP</td><td>CD缩2s，背刺频率提升</td></tr><tr><td style="">④ 可选</td><td>风刃旋风→Lv.2</td><td>6 SP</td><td>范围扩大覆盖更多敌人</td></tr><tr><td style="">⑤ 最后</td><td>风刃连击</td><td>2 SP</td><td>连击爆发核心被动，早升</td></tr></tbody></table></div><div class="char-point" id="point-3" style="display:none"><div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px">火巫·橙鸟 · 推荐加点顺序</div><table class="data-table"><thead><tr><th>优先级</th><th>技能</th><th>SP消耗</th><th>效益说明</th></tr></thead><tbody><tr><td style="color:var(--red);font-weight:700">① 最优先</td><td>火神祝福→Lv.2</td><td>6 SP</td><td>全队火伤+30%，协同输出核心</td></tr><tr><td style="color:#8a6010;font-weight:500">② 次优先</td><td>神官天赋</td><td>8 SP</td><td>所有辅助效果+20%，高优先级</td></tr><tr><td style="color:#8a6010;font-weight:500">③ 推荐</td><td>神火照耀→Lv.2</td><td>4 SP</td><td>破隐伤害提升，第四章必备</td></tr><tr><td style="">④ 可选</td><td>火神眷顾</td><td>5 SP</td><td>辅助后队友暴击+10%</td></tr><tr><td style="">⑤ 最后</td><td>神火大祭→Lv.2</td><td>6 SP</td><td>持续时间大幅延长</td></tr></tbody></table></div><div class="char-point" id="point-4" style="display:none"><div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px">鬼面将军 · 推荐加点顺序</div><table class="data-table"><thead><tr><th>优先级</th><th>技能</th><th>SP消耗</th><th>效益说明</th></tr></thead><tbody><tr><td style="color:var(--red);font-weight:700">① 最优先</td><td>鬼神降临→Lv.2</td><td>6 SP</td><td>全属性+60%，爆发核心</td></tr><tr><td style="color:#8a6010;font-weight:500">② 次优先</td><td>暗影同化</td><td>5 SP</td><td>分身伤害从50%升至80%，大幅提升持续输出</td></tr><tr><td style="color:#8a6010;font-weight:500">③ 推荐</td><td>分身幻影→Lv.2</td><td>4 SP</td><td>双分身覆盖范围更广</td></tr><tr><td style="">④ 可选</td><td>暗甲强化</td><td>2 SP</td><td>早升积累层数</td></tr><tr><td style="">⑤ 最后</td><td>鬼神血脉</td><td>8 SP</td><td>终极免疫控制，高难度必备</td></tr></tbody></table></div><div class="char-point" id="point-5" style="display:none"><div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px">影切·凛 · 推荐加点顺序</div><table class="data-table"><thead><tr><th>优先级</th><th>技能</th><th>SP消耗</th><th>效益说明</th></tr></thead><tbody><tr><td style="color:var(--red);font-weight:700">① 最优先</td><td>背刺强化</td><td>2 SP</td><td>暴击+50%暴伤+80%，核心被动早升</td></tr><tr><td style="color:#8a6010;font-weight:500">② 次优先</td><td>影神之刃→Lv.2</td><td>6 SP</td><td>附加范围爆炸，大幅提升AOE</td></tr><tr><td style="color:#8a6010;font-weight:500">③ 推荐</td><td>暗影潜行→Lv.2</td><td>4 SP</td><td>隐身时间+2s，操作容错更高</td></tr><tr><td style="">④ 可选</td><td>凛刃天赋</td><td>8 SP</td><td>背刺额外+40%，最高性价比</td></tr><tr><td style="">⑤ 最后</td><td>暗影积累</td><td>5 SP</td><td>叠层ATK提升，前期慢后期强</td></tr></tbody></table></div><div class="char-point" id="point-6" style="display:none"><div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px">龙刃·炎王 · 推荐加点顺序</div><table class="data-table"><thead><tr><th>优先级</th><th>技能</th><th>SP消耗</th><th>效益说明</th></tr></thead><tbody><tr><td style="color:var(--red);font-weight:700">① 最优先</td><td>炎龙降世→Lv.2</td><td>6 SP</td><td>炎龙攻击时间+10s，持续输出大幅提升</td></tr><tr><td style="color:#8a6010;font-weight:500">② 次优先</td><td>龙族血脉</td><td>2 SP</td><td>永久火伤+12%，早升性价比高</td></tr><tr><td style="color:#8a6010;font-weight:500">③ 推荐</td><td>龙卷冲击→Lv.2</td><td>4 SP</td><td>灼烧效果触发更多被动</td></tr><tr><td style="">④ 可选</td><td>龙王之怒</td><td>5 SP</td><td>低血量爆发核心</td></tr><tr><td style="">⑤ 最后</td><td>龙鳞护体</td><td>4 SP</td><td>高难度必备被动</td></tr></tbody></table></div><div class="char-point" id="point-7" style="display:none"><div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px">鸦天狗·天羽 · 推荐加点顺序</div><table class="data-table"><thead><tr><th>优先级</th><th>技能</th><th>SP消耗</th><th>效益说明</th></tr></thead><tbody><tr><td style="color:var(--red);font-weight:700">① 最优先</td><td>天羽旋风→Lv.2</td><td>4 SP</td><td>眩晕+1s，联动窗口更长</td></tr><tr><td style="color:#8a6010;font-weight:500">② 次优先</td><td>神风庇护</td><td>2 SP</td><td>全队CD-20%，极高性价比早升</td></tr><tr><td style="color:#8a6010;font-weight:500">③ 推荐</td><td>风神大祭→Lv.2</td><td>6 SP</td><td>队友速度+40%，协同提升显著</td></tr><tr><td style="">④ 可选</td><td>风控天赋</td><td>5 SP</td><td>眩晕时间+0.5s，控制更稳</td></tr><tr><td style="">⑤ 最后</td><td>天使眷顾</td><td>8 SP</td><td>控制+治愈双效，高难度必备</td></tr></tbody></table></div></div>
+
+</main>
+
+  <aside class="sidebar-right">
+    <div class="widget">
+      <div class="widget-title">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="var(--red)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        技能强度
+      </div>
+      <div class="sidebar-ratings" id="ratings-0" ><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>战鬼之魂</span><span style="font-weight:700;color:var(--red)">S+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>爆炎冲锋</span><span style="font-weight:700;color:var(--red)">S</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>鬼神之怒</span><span style="font-weight:700;color:#8a6010">A+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>炎刃斩</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>炎壁护甲</span><span style="font-weight:700;color:var(--text3)">B+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>爆发意志</span><span style="font-weight:700;color:var(--text3)">B</span></div></div><div class="sidebar-ratings" id="ratings-1" style="display:none"><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>极光终焉</span><span style="font-weight:700;color:var(--red)">S+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>极冻刺</span><span style="font-weight:700;color:var(--red)">S</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>寒冰共鸣</span><span style="font-weight:700;color:#8a6010">A+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>冰盾防御</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>冰甲强化</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>冻结延长</span><span style="font-weight:700;color:var(--text3)">B+</span></div></div><div class="sidebar-ratings" id="ratings-2" style="display:none"><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>风神降临</span><span style="font-weight:700;color:var(--red)">S+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>疾风本能</span><span style="font-weight:700;color:var(--red)">S</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>瞬影步</span><span style="font-weight:700;color:#8a6010">A+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>风刃旋风</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>风刃连击</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>影踪加速</span><span style="font-weight:700;color:var(--text3)">B+</span></div></div><div class="sidebar-ratings" id="ratings-3" style="display:none"><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>神火大祭</span><span style="font-weight:700;color:var(--red)">S+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>火神祝福</span><span style="font-weight:700;color:var(--red)">S</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>神官天赋</span><span style="font-weight:700;color:#8a6010">A+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>神火照耀</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>火神眷顾</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>圣火共鸣</span><span style="font-weight:700;color:var(--text3)">B+</span></div></div><div class="sidebar-ratings" id="ratings-4" style="display:none"><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>鬼神降临</span><span style="font-weight:700;color:var(--red)">S+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>暗影同化</span><span style="font-weight:700;color:var(--red)">S</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>分身幻影</span><span style="font-weight:700;color:#8a6010">A+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>暗甲强化</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>鬼王之怒</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>鬼神血脉</span><span style="font-weight:700;color:var(--text3)">B+</span></div></div><div class="sidebar-ratings" id="ratings-5" style="display:none"><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>影神之刃</span><span style="font-weight:700;color:var(--red)">S+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>背刺强化</span><span style="font-weight:700;color:var(--red)">S</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>凛刃天赋</span><span style="font-weight:700;color:#8a6010">A+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>暗影潜行</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>暗影积累</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>影刃飞掷</span><span style="font-weight:700;color:var(--text3)">B+</span></div></div><div class="sidebar-ratings" id="ratings-6" style="display:none"><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>炎龙降世</span><span style="font-weight:700;color:var(--red)">S+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>龙族血脉</span><span style="font-weight:700;color:var(--red)">S</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>龙卷冲击</span><span style="font-weight:700;color:#8a6010">A+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>龙王之怒</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>龙鳞护体</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>龙焰斩</span><span style="font-weight:700;color:var(--text3)">B+</span></div></div><div class="sidebar-ratings" id="ratings-7" style="display:none"><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>风神大祭</span><span style="font-weight:700;color:var(--red)">S+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>神风庇护</span><span style="font-weight:700;color:var(--red)">S</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>天羽旋风</span><span style="font-weight:700;color:#8a6010">A+</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>神风领域</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px"><span>风控天赋</span><span style="font-weight:700;color:#8a6010">A</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>天使眷顾</span><span style="font-weight:700;color:var(--text3)">B+</span></div></div>
+    </div>
+    <div class="widget">
+      <div class="widget-title">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="var(--red)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        技能点获取
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:2">
+        · 每升一级获得 1 SP<br>
+        · 主线通关奖励 +2 SP<br>
+        · 隐藏宝箱偶尔含 SP 书<br>
+        · 满级上限 50 SP
+      </div>
+    </div>
+    <div class="widget">
+      <div class="widget-title">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        联动技巧
+      </div>
+      <div class="sidebar-combo" id="scombo-0"  style="font-size:13px;color:var(--text2);line-height:1.9">雪姬冻结 + 阿琉爆炎冲锋触发「冰火共鸣」，额外+25%伤害，是双人组合最优输出思路。</div><div class="sidebar-combo" id="scombo-1" style="display:none" style="font-size:13px;color:var(--text2);line-height:1.9">雪姬冻结 + 阿琉爆炎冲锋触发「冰火共鸣」+25%。极光终焉冻结全场后是团队最大伤害窗口。</div><div class="sidebar-combo" id="scombo-2" style="display:none" style="font-size:13px;color:var(--text2);line-height:1.9">鸦天狗·天羽眩晕后，风刃·影对眩晕目标攻击伤害×2，是风系最强联动。</div><div class="sidebar-combo" id="scombo-3" style="display:none" style="font-size:13px;color:var(--text2);line-height:1.9">与阿琉或龙刃·炎王同队时，火神祝福激活期间火系技能额外+15%联动伤害。神火照耀是第四章隐身敌人的克星。</div><div class="sidebar-combo" id="scombo-4" style="display:none" style="font-size:13px;color:var(--text2);line-height:1.9">影切·凛隐身期间，鬼面将军分身攻击触发「暗影共鸣」，额外+35%联动伤害，是暗系最强双人组合。</div><div class="sidebar-combo" id="scombo-5" style="display:none" style="font-size:13px;color:var(--text2);line-height:1.9">与鬼面将军同队时，分身攻击期间背刺伤害额外+35%。从隐身发动影神之刃必定暴击是最高单次爆发。</div><div class="sidebar-combo" id="scombo-6" style="display:none" style="font-size:13px;color:var(--text2);line-height:1.9">火巫·橙鸟火神祝福激活期间，龙刃·炎王火系技能额外+20%联动伤害「龙火联动」。炎龙降世+火巫大祭是最强AOE组合。</div><div class="sidebar-combo" id="scombo-7" style="display:none" style="font-size:13px;color:var(--text2);line-height:1.9">鸦天狗眩晕后，风刃·影攻击眩晕目标伤害×2「风影联动」。神风庇护全队CD-20%是最强辅助buff之一。</div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-logo">羊蹄山战鬼 · 攻略站</div>
+  <div class="footer-links"><a href="#">关于我们</a><a href="#">投稿</a><a href="#">免责声明</a></div>
+  <div class="footer-copy">© 2026 非官方粉丝站</div>
+</footer>
+
+<script>
+var currentChar = 0;
+
+function switchChar(btn, idx){
+  document.querySelectorAll('.tree-char-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.char-tree').forEach(function(t,i){ t.style.display = i===idx ? '' : 'none'; });
+  document.querySelectorAll('.char-skills').forEach(function(t,i){ t.style.display = i===idx ? '' : 'none'; });
+  document.querySelectorAll('.char-point').forEach(function(t,i){ t.style.display = i===idx ? '' : 'none'; });
+  document.querySelectorAll('.char-combo').forEach(function(t,i){ t.style.display = i===idx ? '' : 'none'; });
+  document.querySelectorAll('.char-strength').forEach(function(t,i){ t.style.display = i===idx ? '' : 'none'; });
+  document.querySelectorAll('.char-combo-tip').forEach(function(t,i){ t.style.display = i===idx ? '' : 'none'; });
+  currentChar = idx;
+}
+
+function switchCharFull(navEl, idx){
+  document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+  navEl.classList.add('active');
+  var btn = document.querySelectorAll('.tree-char-btn')[idx];
+  if(btn) switchChar(btn, idx);
+  var el = document.getElementById('skill-tree-section');
+  if(el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 68, behavior:'smooth'});
+}
+
+function filterSkillType(navEl, type){
+  document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+  navEl.classList.add('active');
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  filterType(null, type);
+  var el = document.getElementById('skill-detail-wrap');
+  if(el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 68, behavior:'smooth'});
+}
+
+function filterType(btn, type){
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  var activeSkills = document.querySelector('.char-skills:not([style*="none"])');
+  if(!activeSkills) return;
+  activeSkills.querySelectorAll('.skill-card').forEach(function(c){
+    c.style.display = (type==='all' || c.getAttribute('data-stype')===type) ? '' : 'none';
+  });
+}
+
+function toggleSkill(card){
+  var body = card.querySelector('.skill-body');
+  if(body) body.style.display = body.style.display === 'none' ? 'block' : 'none';
+}
+
+// Anchor smooth scroll
+document.querySelectorAll('a.sidenav-item[href^="#"]').forEach(function(a){
+  if(a.getAttribute('onclick')) return;
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var el = document.getElementById(this.getAttribute('href').slice(1));
+    if(el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 68, behavior:'smooth'});
+    document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

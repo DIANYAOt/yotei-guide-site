@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关卡攻略 — 羊蹄山战鬼攻略站</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --ink: #0d0b08;
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --paper3: #e2dcd0;
+  --red: #8b1a1a;
+  --red-light: #c46030;
+  --red-dim: #4a1010;
+  --gold: #c8a050;
+  --gold-dim: #8a6830;
+  --mist: #a09880;
+  --mist-dark: #605848;
+  --text: #1e1a14;
+  --text2: #4a4438;
+  --text3: #7a7060;
+  --border: rgba(30,26,20,0.12);
+  --border2: rgba(30,26,20,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+.serif { font-family: 'Noto Serif SC', serif; }
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--ink);
+  border-bottom: 2px solid var(--red);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+}
+.logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+.logo-text { font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:#f0e8d8; letter-spacing:0.05em; }
+.logo-sub { font-size:11px; color:var(--mist); margin-left:6px; letter-spacing:0.08em; }
+.topnav { display:flex; gap:2px; }
+.topnav a {
+  font-size:13px; color:var(--mist); padding:6px 14px;
+  border-radius:4px; text-decoration:none; letter-spacing:0.04em;
+  transition:color 0.2s,background 0.2s; cursor:pointer;
+}
+.topnav a:hover { color:#f0e8d8; background:rgba(255,255,255,0.06); }
+.topnav a.active { color:var(--red-light); }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.search-wrap {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px; display:flex; align-items:center; gap:8px; padding:0 12px; height:34px;
+}
+.search-wrap svg { width:14px; height:14px; stroke:var(--mist); fill:none; flex-shrink:0; }
+.search-wrap input {
+  background:none; border:none; outline:none; font-size:13px;
+  color:#f0e8d8; width:160px; font-family:'Noto Sans SC',sans-serif;
+}
+.search-wrap input::placeholder { color:var(--mist-dark); }
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  padding:10px 40px; background:var(--paper2); border-bottom:1px solid var(--border);
+  font-size:12px; color:var(--text3); display:flex; gap:6px; align-items:center;
+}
+.breadcrumb a { color:var(--text3); text-decoration:none; }
+.breadcrumb a:hover { color:var(--red); }
+.breadcrumb span { color:var(--border2); }
+
+/* ── Layout ── */
+.page-body { display:flex; min-height:calc(100vh - 200px); }
+.sidebar-left {
+  width:200px; flex-shrink:0; border-right:1px solid var(--border);
+  background:var(--paper); padding:24px 0;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+.main-content { flex:1; padding:32px 36px; min-width:0; }
+.sidebar-right {
+  width:260px; flex-shrink:0; border-left:1px solid var(--border);
+  background:var(--paper); padding:24px 20px;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+
+/* ── Sidenav ── */
+.sidenav-label { font-size:10px; color:var(--mist-dark); letter-spacing:0.12em; text-transform:uppercase; padding:8px 20px 4px; }
+.sidenav-item {
+  display:flex; align-items:center; gap:10px; padding:8px 20px;
+  font-size:13px; color:var(--text2); cursor:pointer;
+  transition:background 0.15s,color 0.15s;
+  border-left:2px solid transparent; text-decoration:none;
+}
+.sidenav-item:hover { background:var(--paper2); color:var(--text); }
+.sidenav-item.active { background:var(--paper2); color:var(--red); border-left-color:var(--red); font-weight:500; }
+.sidenav-item svg { width:15px; height:15px; stroke:currentColor; fill:none; flex-shrink:0; }
+.sidenav-badge { margin-left:auto; font-size:10px; background:var(--red); color:#fff; border-radius:10px; padding:1px 6px; }
+
+/* ── Page header ── */
+.page-header {
+  background:var(--ink); padding:36px 40px 32px;
+  position:relative; overflow:hidden;
+  border-bottom:2px solid var(--red);
+}
+.page-header-bg {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 50% 100% at 90% 50%, rgba(139,26,26,0.15) 0%, transparent 70%);
+}
+.page-header-inner { position:relative; }
+.page-eyebrow { font-size:11px; color:var(--red-light); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.page-eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--red-light); }
+.page-title { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:700; color:#f5ede0; margin-bottom:8px; }
+.page-desc { font-size:13px; color:#9a9080; line-height:1.8; }
+
+/* ── Section title ── */
+.sec-title {
+  font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700;
+  color:var(--text); margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-title::before { content:''; display:block; width:4px; height:18px; background:var(--red); border-radius:2px; }
+.sec-title-more { margin-left:auto; font-family:'Noto Sans SC',sans-serif; font-size:12px; color:var(--text3); font-weight:400; }
+
+/* ── Cards ── */
+.card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:10px; padding:18px 16px;
+  transition:border-color 0.2s, transform 0.15s;
+  text-decoration: none; display: block; color: var(--text);
+}
+.card:hover { border-color:var(--border2); transform:translateY(-1px); }
+.card-red:hover { border-color:var(--red); }
+
+/* ── Tags ── */
+.tag { display:inline-block; font-size:11px; border-radius:3px; padding:2px 7px; }
+.tag-hot  { background:#fdf0f0; color:#a03030; border:1px solid #f0c0c0; }
+.tag-new  { background:#f0fdf0; color:#2a6a2a; border:1px solid #b0dbb0; }
+.tag-upd  { background:#fdfaf0; color:#7a6010; border:1px solid #e0d090; }
+.tag-lim  { background:#fdf0e8; color:var(--red-light); border:1px solid #f0c8a0; }
+.tag-s    { background:#f0f0fd; color:#4040a0; border:1px solid #c0c0f0; }
+
+/* ── Diff dots ── */
+.diff-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; display:inline-block; }
+.diff-easy { background:#3a7a3a; }
+.diff-mid  { background:#9a7010; }
+.diff-hard { background:var(--red); }
+
+/* ── Widget (right sidebar) ── */
+.widget { background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px; }
+.widget-title { font-size:13px; font-weight:500; color:var(--text); margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+.widget-title svg { width:14px; height:14px; stroke:var(--red); fill:none; }
+
+/* ── Table ── */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table th { font-size:11px; color:var(--text3); font-weight:500; letter-spacing:0.06em; text-align:left; padding:8px 12px; border-bottom:1px solid var(--border2); background:var(--paper2); }
+.data-table td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text2); vertical-align:middle; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:var(--paper); }
+
+/* ── Filters ── */
+.filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.filter-btn {
+  font-size:12px; padding:6px 14px; border-radius:20px;
+  border:1px solid var(--border2); background:#fff;
+  color:var(--text2); cursor:pointer; font-family:'Noto Sans SC',sans-serif;
+  transition:all 0.15s;
+}
+.filter-btn:hover, .filter-btn.active { background:var(--red); color:#fff; border-color:var(--red); }
+
+/* ── Star rating ── */
+.stars { color:var(--gold); font-size:12px; letter-spacing:1px; }
+
+/* ── Divider ── */
+.divider { border:none; border-top:1px solid var(--border); margin:28px 0; }
+
+/* ── Quick btn ── */
+.quick-btn {
+  display:flex; align-items:center; gap:8px; width:100%;
+  padding:9px 12px; background:var(--paper2); border:1px solid var(--border);
+  border-radius:7px; font-size:13px; color:var(--text2); cursor:pointer;
+  margin-bottom:7px; transition:background 0.15s,border-color 0.15s;
+  font-family:'Noto Sans SC',sans-serif; text-align:left; text-decoration:none;
+}
+.quick-btn:hover { background:#fdf0e8; border-color:var(--red-light); color:var(--red); }
+.quick-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; flex-shrink:0; }
+
+/* ── Progress bar ── */
+.progress-bar { height:6px; background:var(--paper3); border-radius:3px; overflow:hidden; margin-top:4px; }
+.progress-fill { height:100%; background:var(--red); border-radius:3px; }
+
+/* ── Footer ── */
+footer {
+  background:var(--ink); padding:28px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-logo { font-family:'Noto Serif SC',serif; font-size:14px; color:var(--mist); }
+.footer-links { display:flex; gap:20px; }
+.footer-links a { font-size:12px; color:var(--mist-dark); text-decoration:none; }
+.footer-links a:hover { color:var(--mist); }
+.footer-copy { font-size:12px; color:#3a3428; }
+
+/* ── Animations ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.4s ease both; }
+
+/* ── Responsive ── */
+@media (max-width:900px) {
+  .sidebar-left, .sidebar-right { display:none; }
+  .topnav { display:none; }
+  .page-header { padding:28px 20px; }
+  .main-content { padding:20px; }
+  .topbar { padding:0 20px; }
+  .breadcrumb { padding:10px 20px; }
+  footer { flex-direction:column; gap:12px; text-align:center; padding:20px; }
+}
+
+</style>
+<style>
+.chapter-block { margin-bottom:28px; }
+.chapter-header {
+  background:var(--ink); color:#f0e8d8;
+  padding:14px 18px; border-radius:10px 10px 0 0;
+  display:flex; align-items:center; gap:12px;
+  font-family:'Noto Serif SC',serif; font-size:15px; font-weight:700;
+}
+.chapter-num { background:var(--red); width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; }
+.chapter-meta { margin-left:auto; font-size:12px; color:var(--mist); font-family:'Noto Sans SC',sans-serif; font-weight:400; }
+.stage-list { border:1px solid var(--border); border-top:none; border-radius:0 0 10px 10px; background:#fff; overflow:hidden; }
+.stage-row { display:flex; align-items:center; gap:12px; padding:13px 18px; border-bottom:1px solid var(--border); cursor:pointer; transition:background 0.15s; text-decoration:none; }
+.stage-row:last-child { border-bottom:none; }
+.stage-row:hover { background:var(--paper); }
+.stage-id { font-family:'Noto Serif SC',serif; font-size:13px; font-weight:700; color:var(--red); width:36px; flex-shrink:0; }
+.stage-name { flex:1; font-size:14px; color:var(--text); }
+.stage-sub { font-size:12px; color:var(--text3); margin-top:2px; }
+.stage-badges { display:flex; gap:6px; flex-shrink:0; align-items:center; }
+.boss-badge { font-size:11px; background:#fdf0f0; color:var(--red); border:1px solid #f0c0c0; border-radius:3px; padding:2px 7px; }
+.chest-badge { font-size:11px; background:#fdfaf0; color:#7a6010; border:1px solid #e0d090; border-radius:3px; padding:2px 7px; }
+.stage-diff { display:flex; align-items:center; gap:4px; font-size:12px; color:var(--text3); }
+
+.boss-card { background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:16px; }
+.boss-card-header { background:linear-gradient(to right, #1a0808, #0d0b08); padding:18px 20px; display:flex; align-items:center; gap:14px; border-bottom:2px solid var(--red); }
+.boss-portrait { width:60px; height:60px; background:rgba(139,26,26,0.15); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.boss-portrait svg { width:28px; height:28px; stroke:#c46030; fill:none; }
+.boss-name { font-family:'Noto Serif SC',serif; font-size:17px; color:#f0e8d8; margin-bottom:4px; }
+.boss-loc { font-size:12px; color:var(--mist); }
+.boss-body { padding:16px 20px; }
+.boss-tip-row { display:flex; gap:10px; margin-bottom:10px; align-items:flex-start; }
+.boss-tip-icon { width:22px; height:22px; background:var(--paper2); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.boss-tip-icon svg { width:12px; height:12px; stroke:var(--red); fill:none; }
+.boss-tip-text { font-size:13px; color:var(--text2); line-height:1.7; }
+.boss-phase { display:inline-block; font-size:11px; background:#fdf0f0; color:var(--red); border:1px solid #f0c0c0; border-radius:3px; padding:2px 7px; margin-right:6px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="index.html"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div><span class="logo-text">羊蹄山战鬼<span class="logo-sub">攻略站</span></span></a>
+    <nav class="topnav">
+    <a href="index.html">首页</a>
+    <a href="characters.html">角色图鉴</a>
+    <a href="stages.html" class="active">关卡攻略</a>
+    <a href="equipment.html">装备/配装</a>
+    <a href="skills.html">技能解析</a>
+    <a href="map.html">资源地图</a>
+    <a href="guide.html">新手教程</a>
+    <a href="events.html">活动日历</a>
+  </nav>
+  <div class="topbar-right"><div class="search-wrap"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="search" placeholder="搜索关卡…"></div></div>
+</header>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-inner">
+    <div class="page-eyebrow">关卡攻略</div>
+    <div class="page-title serif">主线 · 支线全攻略</div>
+    <div class="page-desc">18 章主线 + 62 个支线任务完整通关攻略，含 Boss 打法、隐藏宝箱及全结局触发条件。</div>
+  </div>
+</div>
+
+<div class="breadcrumb"><a href="index.html">首页</a><span>›</span><span>关卡攻略</span></div>
+
+<div class="page-body">
+  <aside class="sidebar-left">
+    <div class="sidenav-label">主线章节</div>
+    <a class="sidenav-item active" href="#ch1"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>第一章</a>
+    <a class="sidenav-item" href="#ch2">第二章</a>
+    <a class="sidenav-item" href="#ch3">第三章</a>
+    <a class="sidenav-item" href="#ch4">第四章</a>
+    <a class="sidenav-item" href="#ch5">第五章</a>
+    <div class="sidenav-label" style="margin-top:8px">特殊内容</div>
+    <a class="sidenav-item" href="#boss-guide"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Boss 攻略</a>
+    <a class="sidenav-item" href="#hidden-stages"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>隐藏关卡</a>
+    <a class="sidenav-item" href="#hidden-endings"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>隐藏结局</a>
+    <a class="sidenav-item" href="#all-chests"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>全宝箱位置</a>
+    <div class="sidenav-label" style="margin-top:8px">支线任务</div>
+    <a class="sidenav-item" href="#side-village" onclick="filterSideQuests(this,'all');return true;">全部支线</a>
+    <a class="sidenav-item" href="#side-village" onclick="filterSideQuests(this,'village');return true;">村落系列</a>
+    <a class="sidenav-item" href="#side-village" onclick="filterSideQuests(this,'shrine');return true;">神社系列</a>
+    <a class="sidenav-item" href="#side-village" onclick="filterSideQuests(this,'hunter');return true;">猎人系列</a>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterStages(this,'all')">主线关卡</button>
+      <button class="filter-btn" onclick="filterStages(this,'side')">支线任务</button>
+      <button class="filter-btn" onclick="filterStages(this,'hidden')">隐藏关卡</button>
+      <button class="filter-btn" onclick="filterStages(this,'boss')">含 Boss</button>
+      <button class="filter-btn" onclick="filterStages(this,'chest')">含宝箱</button>
+    </div>
+
+    <!-- ══════════ CHAPTER 1 ══════════ -->
+    <div id="ch1" class="chapter-block">
+      <div class="chapter-header">
+        <div class="chapter-num">1</div>第一章：战鬼降临
+        <span class="chapter-meta">4 关卡 · 1 Boss · 8 宝箱</span>
+      </div>
+
+      <div style="padding:16px 20px;background:var(--paper);border:1px solid var(--border);border-top:none;border-bottom:none;font-size:13px;color:var(--text2);line-height:1.9">
+        <strong style="color:var(--text)">剧情概要：</strong>主角阿琉回到故乡羊蹄山山麓，发现村落遭鬼怪侵袭，幸存村民四散逃亡。追踪鬼怪踪迹进入山间神社，最终在神社正殿与鬼面将军展开初次对决。<br>
+        <strong style="color:var(--text)">推荐等级：</strong>1–8 级 &nbsp;·&nbsp; <strong style="color:var(--text)">主要区域：</strong>羊蹄山山麓、入山之路、山间神社 &nbsp;·&nbsp; <strong style="color:var(--text)">新手注意：</strong>本章所有宝箱均不可错过，尤其 1-3 神社隐藏暗门含本章最强饰品。
+      </div>
+
+      <div class="stage-list">
+        <a class="stage-row" href="#" data-tag="main chest">
+          <div class="stage-id">1-1</div>
+          <div><div class="stage-name">序章：雪原的哭声</div><div class="stage-sub">推荐等级 1–3 · 羊蹄山山麓 · 初次接触战斗系统</div></div>
+          <div class="stage-badges"><span class="chest-badge">2 宝箱</span></div>
+          <div class="stage-diff"><div class="diff-dot diff-easy"></div>简单</div>
+        </a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          教学关卡，引导玩家掌握移动、普通攻击与闪避。宝箱①在起始村庄东侧茅屋内，宝箱②在山路第一个岔口右转尽头。<br>
+          <strong style="color:var(--text2)">关键任务：</strong>找到村长遗留的信件，触发主线剧情推进。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest">
+          <div class="stage-id">1-2</div>
+          <div><div class="stage-name">村落的守护者</div><div class="stage-sub">推荐等级 3–5 · 入山之路 · 首次遭遇精英怪</div></div>
+          <div class="stage-badges"><span class="chest-badge">1 宝箱</span></div>
+          <div class="stage-diff"><div class="diff-dot diff-easy"></div>简单</div>
+        </a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          首次出现精英怪「守卫鬼」，血量是普通怪的 3 倍，但无特殊机制，正面连击即可。宝箱在守卫室内击败守卫后开启，含炎刃护甲碎片 ×1。<br>
+          <strong style="color:var(--text2)">技巧：</strong>精英怪被击倒后有 2 秒硬直，此时可打出完整连段。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest hidden">
+          <div class="stage-id">1-3</div>
+          <div><div class="stage-name">神社的秘密</div><div class="stage-sub">推荐等级 5–7 · 山间神社 · 含隐藏路线</div></div>
+          <div class="stage-badges"><span class="chest-badge">3 宝箱</span><span class="tag tag-new" style="font-size:11px;padding:2px 7px">隐藏路线</span></div>
+          <div class="stage-diff"><div class="diff-dot diff-mid"></div>中等</div>
+        </a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf6f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          <strong style="color:var(--red)">⭐ 本章最重要关卡。</strong>神社左侧有一扇暗门（靠近石灯笼的墙壁，攻击三次即可打开），内含「战鬼之戒原石」——合成战鬼之戒的核心材料，务必收集。<br>
+          宝箱①在神社大殿屋顶跳台（需二段跳），含技能点书 ×1；宝箱②在右侧庭院石灯后；宝箱③在隐藏暗门内。<br>
+          <strong style="color:var(--text2)">解谜：</strong>寻找三个发光石像并依次互动，打开通往神社内殿的封印门。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest boss">
+          <div class="stage-id">1-4</div>
+          <div><div class="stage-name">Boss：鬼面将军</div><div class="stage-sub">推荐等级 8+ · 神社正殿 · 首位 Boss</div></div>
+          <div class="stage-badges"><span class="boss-badge">BOSS</span><span class="chest-badge">2 宝箱</span></div>
+          <div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div>
+        </a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf0f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          Boss 战前准备室内有复活丹 ×2，记得开箱。战斗分两阶段：阶段一正面近战，阶段二召唤暗影分身。<br>
+          <strong style="color:var(--red)">关键点：</strong>阶段二出现分身时，攻击<strong>发光的本体</strong>，攻击分身无效且会被反击。建议携带 3 瓶复活丹，详细打法见 Boss 攻略区。<br>
+          击败后必得：鬼面护符 ★★★（本章最强防具），章节完成额外奖励 SP ×2。
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ CHAPTER 2 ══════════ -->
+    <div id="ch2" class="chapter-block">
+      <div class="chapter-header">
+        <div class="chapter-num">2</div>第二章：霜雪之刃
+        <span class="chapter-meta">5 关卡 · 1 Boss · 10 宝箱</span>
+      </div>
+
+      <div style="padding:16px 20px;background:var(--paper);border:1px solid var(--border);border-top:none;border-bottom:none;font-size:13px;color:var(--text2);line-height:1.9">
+        <strong style="color:var(--text)">剧情概要：</strong>追踪鬼面将军的同伙进入北山，途经冰封山道与霜原高地，发现霜鬼女王正在以冰封之力控制整个北山区域的村民。雪姬加入队伍，共同深入冰窟对抗霜鬼女王。<br>
+        <strong style="color:var(--text)">推荐等级：</strong>9–15 级 &nbsp;·&nbsp; <strong style="color:var(--text)">主要区域：</strong>北山山道、霜原高地、废弃村落、北山冰窟 &nbsp;·&nbsp; <strong style="color:var(--text)">新增机制：</strong>冰属性克制、冻结状态、冰火共鸣联动技。
+      </div>
+
+      <div class="stage-list">
+        <a class="stage-row" href="#" data-tag="main chest"><div class="stage-id">2-1</div><div><div class="stage-name">冰封的山道</div><div class="stage-sub">推荐等级 9–11 · 北山山道 · 初遇冰属性敌人</div></div><div class="stage-badges"><span class="chest-badge">2 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-mid"></div>中等</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          首次出现冰属性敌人，对冰属性攻击有抗性（伤害×0.5），建议改用火属性技能。山道地面有冰面滑落陷阱，走在草地区域可规避。宝箱①在第一个雪堆后，②在瞭望哨站内需击败守卫开启。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest"><div class="stage-id">2-2</div><div><div class="stage-name">雪中决战</div><div class="stage-sub">推荐等级 11–13 · 霜原高地 · 首次多波次战斗</div></div><div class="stage-badges"><span class="chest-badge">3 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-mid"></div>中等</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          三波次战斗，每波清完后短暂喘息再继续。第三波出现精英怪「霜甲鬼」，有护盾需先破盾再输出（爆炎冲锋可一次破盾）。三个宝箱分布在高地东、西、南三个角落。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main side"><div class="stage-id">2-3</div><div><div class="stage-name">消失的村民</div><div class="stage-sub">推荐等级 12–14 · 废弃村落 · 含支线触发点</div></div><div class="stage-badges"><span class="tag tag-new" style="font-size:11px;padding:2px 7px">支线触发</span></div><div class="stage-diff"><div class="diff-dot diff-mid"></div>中等</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          与废弃村落中的幸存村民对话，可触发支线「孤儿的请求」及「消失的猎人」。建议此关完成后先做支线再推进主线，支线奖励的 SP×2 对第二章 Boss 帮助很大。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest"><div class="stage-id">2-4</div><div><div class="stage-name">冰窟的真相</div><div class="stage-sub">推荐等级 13–15 · 北山冰窟 · 解谜关卡</div></div><div class="stage-badges"><span class="chest-badge">3 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          冰窟地图分 B1、B2 两层，B2 层含稀有素材「极冰水晶」采集点（每 24h 刷新）。三个宝箱分别在 B1 入口、B1 深处隐藏壁龛、B2 Boss 前室。本关有冰面反射谜题，参考攻略图或尝试攻击不同冰柱顺序。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest boss"><div class="stage-id">2-5</div><div><div class="stage-name">Boss：霜鬼女王</div><div class="stage-sub">推荐等级 15+ · 冰宫深处 · 三阶段战斗</div></div><div class="stage-badges"><span class="boss-badge">BOSS</span><span class="chest-badge">2 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf0f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          三阶段 Boss，核心机制是「阶段二的橙色安全区」——站在中央橙色圆圈内免疫全场冻结光环。阶段三狂暴化后用战鬼之魂爆发速推。携带阿琉+雪姬可触发冰火共鸣联动 +25% 伤害，是本关最优解。
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ CHAPTER 3 ══════════ -->
+    <div id="ch3" class="chapter-block">
+      <div class="chapter-header">
+        <div class="chapter-num">3</div>第三章：风神之怒
+        <span class="chapter-meta">5 关卡 · 1 Boss · 12 宝箱</span>
+      </div>
+
+      <div style="padding:16px 20px;background:var(--paper);border:1px solid var(--border);border-top:none;border-bottom:none;font-size:13px;color:var(--text2);line-height:1.9">
+        <strong style="color:var(--text)">剧情概要：</strong>得知风神鸦天狗被鬼怪力量腐蚀，正在以狂风摧毁北山周边村落。阿琉与雪姬攀登北山顶峰，途经鸦天狗的试炼地，最终在山顶祭坛净化腐蚀之力并击败鸦天狗。<br>
+        <strong style="color:var(--text)">推荐等级：</strong>16–22 级 &nbsp;·&nbsp; <strong style="color:var(--text)">主要区域：</strong>北山顶峰、天神社、隐秘神殿 &nbsp;·&nbsp; <strong style="color:var(--text)">新增机制：</strong>飞行敌人、风刃旋涡陷阱、隐藏地图触发。
+      </div>
+
+      <div class="stage-list">
+        <a class="stage-row" href="#" data-tag="main"><div class="stage-id">3-1</div><div><div class="stage-name">山顶的风暴</div><div class="stage-sub">推荐等级 16–18 · 北山顶峰 · 飞行敌人登场</div></div><div class="stage-badges"></div><div class="stage-diff"><div class="diff-dot diff-mid"></div>中等</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          首次出现飞行敌人「风鸦小兵」，普通攻击无法打到飞行状态，需等其俯冲落地后 3 秒攻击窗口。推荐解锁爆炎冲锋 Lv.2 后再推此关，范围技能可有效命中落地后的飞行敌人。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest"><div class="stage-id">3-2</div><div><div class="stage-name">鸦天狗的试炼</div><div class="stage-sub">推荐等级 18–20 · 天神社 · 限时挑战关卡</div></div><div class="stage-badges"><span class="chest-badge">3 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-mid"></div>中等</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          限时关卡，需在 5 分钟内击败所有敌人，超时则重置。三个宝箱藏在场地不同角落，建议先快速清怪再回头开箱。完成后与场地中央神像互动，触发 3-3 隐藏地图入口。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest hidden"><div class="stage-id">3-3</div><div><div class="stage-name">消逝的神殿（隐藏）</div><div class="stage-sub">推荐等级 19–21 · 隐秘神殿 · 触发：3-2 神像互动</div></div><div class="stage-badges"><span class="chest-badge">4 宝箱</span><span class="tag tag-new" style="font-size:11px;padding:2px 7px">隐藏地图</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf6f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          <strong style="color:var(--red)">⭐ 隐藏地图。</strong>完成 3-2 后与中央神像互动方可进入。内有 4 个宝箱，含稀有装备材料「疾风之羽 ×2」。此关还有一处隐藏剧情——寻找神殿深处的古老壁画，阅读后解锁「战鬼族起源」番外故事。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest"><div class="stage-id">3-4</div><div><div class="stage-name">风刃决战</div><div class="stage-sub">推荐等级 20–22 · 神殿广场 · 精英关卡</div></div><div class="stage-badges"><span class="chest-badge">3 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          连续三场精英怪战斗，每场之间有短暂补给时间（可使用道具但不能离开区域）。第三场出现双精英「风刃双鬼」，建议先集中一个再打另一个，避免两侧夹击。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest boss"><div class="stage-id">3-5</div><div><div class="stage-name">Boss：风神鸦天狗</div><div class="stage-sub">推荐等级 22+ · 山顶祭坛</div></div><div class="stage-badges"><span class="boss-badge">BOSS</span><span class="chest-badge">2 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf0f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          飞行期无法攻击，等俯冲落地后 3 秒窗口全力输出。阶段二出现「蓝色安全柱」，站在柱旁规避旋涡。雪姬冻结技能可强制令其落地 5 秒，是最大伤害窗口。详见 Boss 攻略区。
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ CHAPTER 4 ══════════ -->
+    <div id="ch4" class="chapter-block">
+      <div class="chapter-header">
+        <div class="chapter-num">4</div>第四章：暗影降临
+        <span class="chapter-meta">6 关卡 · 2 Boss · 14 宝箱</span>
+      </div>
+
+      <div style="padding:16px 20px;background:var(--paper);border:1px solid var(--border);border-top:none;border-bottom:none;font-size:13px;color:var(--text2);line-height:1.9">
+        <strong style="color:var(--text)">剧情概要：</strong>鬼怪主力来自废弃村落深处的黑暗神殿，神殿内封印着上古影鬼大将。阿琉一行进入神殿调查，遭遇中Boss暗影鬼将的阻拦，突破封印深处后与影鬼大将展开决战。<br>
+        <strong style="color:var(--text)">推荐等级：</strong>23–30 级 &nbsp;·&nbsp; <strong style="color:var(--text)">主要区域：</strong>废弃村深处、暗影森林、黑神殿 B1–B3 &nbsp;·&nbsp; <strong style="color:var(--text)">新增机制：</strong>隐身敌人、暗影波AOE、破盾优先机制。
+      </div>
+
+      <div class="stage-list">
+        <a class="stage-row" href="#" data-tag="main"><div class="stage-id">4-1</div><div><div class="stage-name">被诅咒的村落</div><div class="stage-sub">推荐等级 23–25 · 废弃村深处 · 隐身敌人登场</div></div><div class="stage-badges"></div><div class="stage-diff"><div class="diff-dot diff-mid"></div>中等</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          首次出现隐身敌人「暗影鬼」，隐身期间攻击无效。攻击前会短暂现身，观察<strong>脚下的阴影</strong>判断位置并提前预判。火巫·橙鸟「神火照耀」技能可强制破除隐身，若已解锁建议携带。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main side"><div class="stage-id">4-2</div><div><div class="stage-name">影者的踪迹</div><div class="stage-sub">推荐等级 24–26 · 暗影森林 · 支线分支点</div></div><div class="stage-badges"><span class="tag tag-new" style="font-size:11px;padding:2px 7px">支线分支</span></div><div class="stage-diff"><div class="diff-dot diff-mid"></div>中等</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          途中遇到神秘影者（隐藏角色「影鬼」），与其对话触发支线「影者的契约」。选择不同对话选项会影响后续支线走向及第五章分支结局，建议选择「我愿意信任你」获取最优剧情。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest"><div class="stage-id">4-3</div><div><div class="stage-name">黑暗神殿入口</div><div class="stage-sub">推荐等级 25–27 · 黑神殿 B1 · 解谜推进</div></div><div class="stage-badges"><span class="chest-badge">4 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          神殿 B1 层，有四个封印门需按顺序激活对应石板解锁。顺序提示刻在神殿入口壁画上：火→风→冰→暗。激活错误会触发陷阱，损失 20% HP，建议先观察壁画再操作。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest boss"><div class="stage-id">4-4</div><div><div class="stage-name">中Boss：暗影鬼将</div><div class="stage-sub">推荐等级 27+ · 神殿前厅 · 隐身机制Boss</div></div><div class="stage-badges"><span class="boss-badge">中BOSS</span><span class="chest-badge">3 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf0f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          中 Boss，比精英怪强但弱于章节 Boss。全程频繁隐身，核心是追踪脚下阴影判断位置。暗影爆发波释放前会停顿 1 秒大喊，此时冲向场地边缘石柱后方可减伤 60%，切勿留在中央。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main hidden chest"><div class="stage-id">4-5</div><div><div class="stage-name">隐秘的封印室（隐藏）</div><div class="stage-sub">推荐等级 28–30 · 神殿地下 · 触发：4-3 正确激活石板</div></div><div class="stage-badges"><span class="chest-badge">5 宝箱</span><span class="tag tag-new" style="font-size:11px;padding:2px 7px">隐藏房间</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf6f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          <strong style="color:var(--red)">⭐ 隐藏房间。</strong>4-3 按正确顺序激活全部石板后，神殿角落出现隐秘入口。内含 5 个宝箱，其中一个有「暗影护甲核心」（合成四章最强护甲的唯一材料）。切勿错过。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest boss"><div class="stage-id">4-6</div><div><div class="stage-name">Boss：影鬼大将</div><div class="stage-sub">推荐等级 30+ · 神殿核心 · 章节最终Boss</div></div><div class="stage-badges"><span class="boss-badge">BOSS</span><span class="chest-badge">2 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf0f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          开局召唤两只小兵，<strong>必须先清小兵</strong>再打 Boss，否则三面受敌极难存活。血量 40% 时触发自爆，此时立即跑向场地最外圈规避冲击波。最后阶段用战鬼之魂速推。
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ CHAPTER 5 ══════════ -->
+    <div id="ch5" class="chapter-block">
+      <div class="chapter-header">
+        <div class="chapter-num">5</div>第五章：羊蹄山的真相
+        <span class="chapter-meta">7 关卡 · 1 最终Boss · 18 宝箱</span>
+      </div>
+
+      <div style="padding:16px 20px;background:var(--paper);border:1px solid var(--border);border-top:none;border-bottom:none;font-size:13px;color:var(--text2);line-height:1.9">
+        <strong style="color:var(--text)">剧情概要：</strong>所有鬼怪的根源指向羊蹄山顶的上古封印，鬼神大将的真形即将觉醒。阿琉在同伴们的支援下登顶，揭开战鬼族的真相，并在山顶做出影响结局走向的最终抉择。<br>
+        <strong style="color:var(--text)">推荐等级：</strong>31–40 级 &nbsp;·&nbsp; <strong style="color:var(--text)">结局说明：</strong>共 3 种结局，由支线完成度与 5-5 的对话选择共同决定。建议先完成全部支线再推此章。
+      </div>
+
+      <div class="stage-list">
+        <a class="stage-row" href="#" data-tag="main"><div class="stage-id">5-1</div><div><div class="stage-name">山顶的秘密</div><div class="stage-sub">推荐等级 31–33 · 羊蹄山顶 · 剧情重关</div></div><div class="stage-badges"></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          大量剧情演出，揭露鬼神大将的封印来源。战斗段落为三连精英战，建议在此关前将装备全部强化至满级，为终章 Boss 做准备。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest"><div class="stage-id">5-2</div><div><div class="stage-name">古老的誓约</div><div class="stage-sub">推荐等级 33–35 · 山顶祭坛 · 关键对话选择</div></div><div class="stage-badges"><span class="chest-badge">4 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf6f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          <strong style="color:var(--red)">⭐ 关键选择：</strong>与雪姬的对话中选择「信任」，将解锁 5-3 隐藏剧情关卡。选择「独自承担」则直接推进主线，但会永久错过隐藏结局 CG，不可逆。强烈建议选「信任」。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main hidden chest"><div class="stage-id">5-3</div><div><div class="stage-name">战鬼族的记忆（隐藏）</div><div class="stage-sub">推荐等级 34–36 · 记忆碎片空间 · 触发：5-2 选「信任」</div></div><div class="stage-badges"><span class="chest-badge">5 宝箱</span><span class="tag tag-new" style="font-size:11px;padding:2px 7px">隐藏剧情</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf6f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          <strong style="color:var(--red)">⭐ 隐藏关卡。</strong>揭露战鬼族与鬼神大将的真正渊源，是整个游戏世界观最核心的剧情。内含 5 个宝箱，其中「战鬼族遗物」是解锁真结局的必要道具。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest"><div class="stage-id">5-4</div><div><div class="stage-name">最后的战场</div><div class="stage-sub">推荐等级 35–38 · 山顶裂缝 · 终章前奏</div></div><div class="stage-badges"><span class="chest-badge">4 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          终章前最后的常规战斗关卡，建议将本关 4 个宝箱全部开启（含复活丹 ×3），为最终 Boss 战做储备。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main side"><div class="stage-id">5-5</div><div><div class="stage-name">每个人的选择（结局分支）</div><div class="stage-sub">推荐等级 36+ · 关键对话 · 决定结局走向</div></div><div class="stage-badges"><span class="tag tag-hot" style="font-size:11px;padding:2px 7px">⚠️ 结局分支</span></div><div class="stage-diff"><div class="diff-dot diff-mid"></div>中等</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf6f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          <strong style="color:var(--red)">⭐ 最终选择，决定三种结局。</strong><br>
+          · 选择「牺牲」+ 已获得「战鬼族遗物」+ 全部支线完成 → <strong>真结局（最优）</strong><br>
+          · 选择「牺牲」但未完成支线 → <strong>普通结局 A</strong><br>
+          · 选择「逃离」→ <strong>普通结局 B</strong>（较短，缺少重要剧情）
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main"><div class="stage-id">5-6</div><div><div class="stage-name">战鬼觉醒</div><div class="stage-sub">推荐等级 38+ · 最终准备 · 强化场景</div></div><div class="stage-badges"></div><div class="stage-diff"><div class="diff-dot diff-hard"></div>困难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fafaf8;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          阿琉完全觉醒战鬼之力，战鬼之魂技能临时强化至 MAX 等级效果。此关可充分练习最终 Boss 的攻击模式（本关有无限复活机制），建议多打几次熟悉走位。
+        </div>
+
+        <a class="stage-row" href="#" data-tag="main chest boss"><div class="stage-id">5-7</div><div><div class="stage-name">最终Boss：鬼神大将・真形</div><div class="stage-sub">推荐等级 40+ · 羊蹄山顶核心 · 全游戏最强Boss</div></div><div class="stage-badges"><span class="boss-badge">最终BOSS</span><span class="chest-badge">5 宝箱</span></div><div class="stage-diff"><div class="diff-dot diff-hard" style="background:#4a0000"></div>极难</div></a>
+        <div style="padding:10px 18px 14px 60px;background:#fdf0f0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);line-height:1.8">
+          三阶段终极战斗：阶段一复刻鬼面将军（速度×1.5），阶段二冰火双属性交替，阶段三真形觉醒全属性+40%。核心策略：将战鬼之魂留到阶段三爆发，配合爆发流可 30 秒内结束。详见 Boss 攻略区。<br>
+          击败后必得：<strong>战鬼神器「赤炎太刀・真」★★★</strong>（全游戏最强武器）。
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Boss Guide -->
+    <div id="boss-guide" class="sec-title">Boss 攻略重点</div>
+    <div class="filter-row" style="margin-bottom:16px">
+      <button class="filter-btn active" onclick="filterBoss(this,'all')">全部 Boss</button>
+      <button class="filter-btn" onclick="filterBoss(this,'ch1')">第一章</button>
+      <button class="filter-btn" onclick="filterBoss(this,'ch2')">第二章</button>
+      <button class="filter-btn" onclick="filterBoss(this,'ch3')">第三章</button>
+      <button class="filter-btn" onclick="filterBoss(this,'ch4')">第四章</button>
+      <button class="filter-btn" onclick="filterBoss(this,'ch5')">第五章</button>
+    </div>
+
+    <div class="boss-card" data-boss-ch="ch1">
+      <div class="boss-card-header"><div class="boss-portrait"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4.5 2 7-6.5-4-6.5 4 2-7L2 9h7z"/></svg></div><div><div class="boss-name">鬼面将军</div><div class="boss-loc">第一章 1-4 · 神社正殿 · 推荐等级 8+</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:11px;color:var(--mist);margin-bottom:4px">弱点属性</div><div style="display:flex;gap:6px;justify-content:flex-end"><span class="tag tag-lim">火属性</span><span class="tag tag-new">风属性</span></div></div></div>
+      <div class="boss-body">
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段一</span>血量 100%–50%：主要使用近战横扫，向后翻滚可规避。蓄力攻击时武器发光，立即闪避。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段二</span>血量 50% 以下：召唤暗影分身，<strong>优先攻击发光的本体</strong>，分身命中后 2 秒消失。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="boss-tip-text">携带阿琉触发火属性弱点，伤害+35%。必得：<strong>鬼面护符 ★★★</strong>。</div></div>
+      </div>
+    </div>
+
+    <div class="boss-card" data-boss-ch="ch2">
+      <div class="boss-card-header" style="background:linear-gradient(to right,#080818,#0d0b08)"><div class="boss-portrait" style="background:rgba(48,96,160,0.15)"><svg viewBox="0 0 24 24" stroke-width="1.5" style="stroke:#60a0e0"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="boss-name">霜鬼女王</div><div class="boss-loc">第二章 2-5 · 冰宫深处 · 推荐等级 15+</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:11px;color:var(--mist);margin-bottom:4px">弱点属性</div><div style="display:flex;gap:6px;justify-content:flex-end"><span class="tag tag-lim">火属性</span><span class="tag tag-upd">暗属性</span></div></div></div>
+      <div class="boss-body">
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段一</span>场地四周投放冰锥，绕圆圈走位回避。近身时连击打断吟唱。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段二</span>全场冻结光环，站在场地中央<strong>橙色安全区</strong>可免疫，切勿乱跑。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段三</span>狂暴化攻速×2，立即开战鬼之魂爆发 20 秒内速推。携带阿琉+雪姬触发冰火共鸣+25%联动伤害。必得：<strong>霜刃·极冰剑 ★★★（35%）</strong>。</div></div>
+      </div>
+    </div>
+
+    <div class="boss-card" data-boss-ch="ch3">
+      <div class="boss-card-header" style="background:linear-gradient(to right,#081808,#0d0b08)"><div class="boss-portrait" style="background:rgba(32,112,64,0.15)"><svg viewBox="0 0 24 24" stroke-width="1.5" style="stroke:#40a060"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg></div><div><div class="boss-name">风神鸦天狗</div><div class="boss-loc">第三章 3-5 · 山顶祭坛 · 推荐等级 22+</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:11px;color:var(--mist);margin-bottom:4px">弱点属性</div><div style="display:flex;gap:6px;justify-content:flex-end"><span class="tag tag-s">冰属性</span><span class="tag tag-lim">暗属性</span></div></div></div>
+      <div class="boss-body">
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段一</span>飞行期无法攻击，俯冲落地后 3 秒攻击窗口，停顿 1 秒预备俯冲时立即准备闪避。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段二</span>风刃旋涡登场，场地出现<strong>蓝色安全柱</strong>，靠近柱子躲避旋涡伤害，勿在场地中央停留。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="boss-tip-text">雪姬冻结技能强制令其落地 5 秒，最大输出窗口。必得：<strong>疾风短刃 ★★★（35%）</strong>。</div></div>
+      </div>
+    </div>
+
+    <div class="boss-card" data-boss-ch="ch4">
+      <div class="boss-card-header" style="background:linear-gradient(to right,#100820,#0d0b08)"><div class="boss-portrait" style="background:rgba(96,48,160,0.15)"><svg viewBox="0 0 24 24" stroke-width="1.5" style="stroke:#a060e0"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div><div><div class="boss-name">暗影鬼将（中Boss）</div><div class="boss-loc">第四章 4-4 · 神殿前厅 · 推荐等级 27+</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:11px;color:var(--mist);margin-bottom:4px">弱点属性</div><div style="display:flex;gap:6px;justify-content:flex-end"><span class="tag tag-lim">火属性</span><span class="tag tag-new">风属性</span></div></div></div>
+      <div class="boss-body">
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="boss-tip-text"><span class="boss-phase">全程</span>频繁隐身，追踪<strong>脚下阴影</strong>判断位置，听破风声预判攻击方向立即闪避。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="boss-tip-text"><span class="boss-phase">暗影爆发波</span>大喊停顿 1 秒后 AOE，冲向场地边缘<strong>石柱后方</strong>可减伤 60%，切勿留在中央。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="boss-tip-text">火巫·橙鸟「神火照耀」可强制破隐身。掉落：<strong>暗影鬼将碎片 ×3</strong>（影甲合成材料）。</div></div>
+      </div>
+    </div>
+
+    <div class="boss-card" data-boss-ch="ch4">
+      <div class="boss-card-header" style="background:linear-gradient(to right,#100820,#0d0b08)"><div class="boss-portrait" style="background:rgba(96,48,160,0.2)"><svg viewBox="0 0 24 24" stroke-width="1.5" style="stroke:#c080ff"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div><div class="boss-name">影鬼大将</div><div class="boss-loc">第四章 4-6 · 神殿核心 · 推荐等级 30+</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:11px;color:var(--mist);margin-bottom:4px">弱点属性</div><div style="display:flex;gap:6px;justify-content:flex-end"><span class="tag tag-lim">火属性</span></div></div></div>
+      <div class="boss-body">
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段一</span>召唤两只小兵协同，<strong>必须先清除全部小兵</strong>再专注 Boss，否则三面受敌极难存活。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="boss-tip-text"><span class="boss-phase">40% 自爆</span>短暂无敌 + 全场 AOE，<strong>立即跑向场地最外圈</strong>规避冲击波，不可躲在障碍物后。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="boss-tip-text">备复活丹×3，战鬼之魂期间单轮可打 80 万伤害，速推阶段二是最优解。必得：<strong>暗影巨甲 ★★★</strong>。</div></div>
+      </div>
+    </div>
+
+    <div class="boss-card" data-boss-ch="ch5" style="border-color:var(--red);border-width:2px">
+      <div class="boss-card-header" style="background:linear-gradient(to right,#2a0808,#0d0b08)"><div class="boss-portrait" style="background:rgba(139,26,26,0.3)"><svg viewBox="0 0 24 24" stroke-width="1.5" style="stroke:#c46030;width:36px;height:36px"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div><div class="boss-name" style="font-size:18px">鬼神大将・真形（最终Boss）</div><div class="boss-loc">第五章 5-7 · 羊蹄山顶核心 · 推荐等级 40+</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:11px;color:var(--mist);margin-bottom:4px">弱点属性</div><div style="display:flex;gap:6px;justify-content:flex-end"><span class="tag tag-lim">火属性</span><span class="tag tag-s">冰属性</span><span class="tag tag-new">风属性</span></div></div></div>
+      <div class="boss-body">
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段一（100–70%）</span>鬼面将军形态复刻，招式相同但速度×1.5，用肌肉记忆应对，注意分身出现时机。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段二（70–40%）</span>冰火双属性交替，场地红区躲火柱，蓝区躲冰锥，判断清楚颜色再输出。</div></div>
+        <div class="boss-tip-row"><div class="boss-tip-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="boss-tip-text"><span class="boss-phase">阶段三（40–0%）</span>真形觉醒全属性+40%。<strong>此时开战鬼之魂爆发</strong>，配合爆发流 30 秒内结束战斗。备复活丹×5。必得：<strong>赤炎太刀・真 ★★★</strong>（全游戏最强武器）。</div></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Hidden stages -->
+    <div id="hidden-stages" class="sec-title">隐藏关卡</div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+      <table class="data-table">
+        <thead><tr><th>隐藏关卡</th><th>触发条件</th><th>所在章节</th><th>奖励</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:500">神社秘密路线（1-3）</td><td>攻击神社左侧石灯旁的墙壁三次，打开暗门</td><td>第一章</td><td>战鬼之戒原石 ⭐</td></tr>
+          <tr><td style="font-weight:500">消逝的神殿（3-3）</td><td>3-2 通关后与场地中央神像互动</td><td>第三章</td><td>疾风之羽 ×2，隐藏剧情</td></tr>
+          <tr><td style="font-weight:500">隐秘的封印室（4-5）</td><td>4-3 按正确顺序（火→风→冰→暗）激活全部石板</td><td>第四章</td><td>暗影护甲核心 ⭐</td></tr>
+          <tr><td style="font-weight:500">战鬼族的记忆（5-3）</td><td>5-2 对话选择「信任」雪姬</td><td>第五章</td><td>战鬼族遗物（解锁真结局必要道具）⭐</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Hidden endings -->
+    <div id="hidden-endings" class="sec-title">隐藏结局</div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+      <table class="data-table">
+        <thead><tr><th>结局名称</th><th>触发条件</th><th>结局内容</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:500;color:var(--gold)">⭐ 真结局「战鬼的誓约」</td>
+            <td>全部支线完成 + 持有「战鬼族遗物」+ 5-5 选择「牺牲」</td>
+            <td>阿琉以战鬼之力封印鬼神大将，与同伴共同重建村落，揭示战鬼族真正使命，含专属 CG 动画</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">普通结局 A「守护者」</td>
+            <td>5-5 选择「牺牲」（支线未全完成或无遗物）</td>
+            <td>击败鬼神大将，但封印不完整，留下续作伏笔</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">普通结局 B「离去」</td>
+            <td>5-5 选择「逃离」</td>
+            <td>阿琉独自离开羊蹄山，结局较短，缺失重要剧情</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- All chests -->
+    <div id="all-chests" class="sec-title">全宝箱位置速查</div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+      <table class="data-table">
+        <thead><tr><th>章节</th><th>关卡</th><th>位置描述</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>第一章</td><td>1-1</td><td>起始村庄东侧茅屋内</td><td>回血药 ×2，金币 ×100</td></tr>
+          <tr><td>第一章</td><td>1-1</td><td>山路第一个岔口右转尽头</td><td>强化石 ×1</td></tr>
+          <tr><td>第一章</td><td>1-2</td><td>守卫室内，击败守卫后</td><td>炎刃护甲碎片 ×1</td></tr>
+          <tr><td>第一章</td><td>1-3</td><td>神社左侧暗门后（隐藏）</td><td style="color:var(--red);font-weight:500">战鬼之戒原石 ⭐</td></tr>
+          <tr><td>第一章</td><td>1-3</td><td>神社大殿屋顶跳台</td><td>技能点书 ×1</td></tr>
+          <tr><td>第一章</td><td>1-3</td><td>右侧庭院石灯后</td><td>金币 ×200</td></tr>
+          <tr><td>第一章</td><td>1-4</td><td>Boss 战前准备室</td><td>复活丹 ×2</td></tr>
+          <tr><td>第一章</td><td>1-4</td><td>Boss 击败后正殿</td><td style="color:var(--red);font-weight:500">鬼面护符 ⭐</td></tr>
+          <tr><td>第二章</td><td>2-1</td><td>山道第一个雪堆后</td><td>冰属性强化石 ×1</td></tr>
+          <tr><td>第二章</td><td>2-2</td><td>高地东、西、南三角</td><td>金币 ×300，回血药 ×2，MP 药 ×1</td></tr>
+          <tr><td>第三章</td><td>3-3</td><td>隐秘神殿内（触发隐藏地图）</td><td style="color:var(--red);font-weight:500">疾风之羽 ×2 ⭐</td></tr>
+          <tr><td>第四章</td><td>4-5</td><td>隐秘封印室（正确激活石板）</td><td style="color:var(--red);font-weight:500">暗影护甲核心 ⭐</td></tr>
+          <tr><td>第五章</td><td>5-3</td><td>战鬼族记忆空间</td><td style="color:var(--red);font-weight:500">战鬼族遗物 ⭐（真结局必需）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Side quests -->
+    <div id="side-village" class="sec-title">支线任务</div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <table class="data-table">
+        <thead><tr><th>任务名</th><th>系列</th><th>触发条件</th><th>奖励</th><th>难度</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:500" data-series="village">孤儿的请求</td><td>村落系列</td><td>第一章通关后</td><td>金币 ×500, SP ×1</td><td><div class="diff-dot diff-easy" style="display:inline-block"></div> 简单</td></tr>
+          <tr><td style="font-weight:500" data-series="hunter">消失的猎人</td><td>猎人系列</td><td>2-3 完成后</td><td>疾风短刃碎片 ×2</td><td><div class="diff-dot diff-mid" style="display:inline-block"></div> 中等</td></tr>
+          <tr><td style="font-weight:500" data-series="shrine">神社的秘密祭典</td><td>神社系列</td><td>第一章 1-3 发现暗门</td><td>SP ×2, 神社护符</td><td><div class="diff-dot diff-mid" style="display:inline-block"></div> 中等</td></tr>
+          <tr><td style="font-weight:500" data-series="village">雪姬的过去</td><td>村落系列</td><td>第二章通关后</td><td>雪姬专属装备</td><td><div class="diff-dot diff-hard" style="display:inline-block"></div> 困难</td></tr>
+          <tr><td style="font-weight:500" data-series="hunter">猎人王的试炼</td><td>猎人系列</td><td>全部猎人任务完成</td><td>★★★ 猎人之弓</td><td><div class="diff-dot diff-hard" style="display:inline-block"></div> 困难</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+
+  <aside class="sidebar-right">
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>通关进度</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:6px">主线完成度</div>
+      <div class="progress-bar" style="height:8px;margin-bottom:12px"><div class="progress-fill" style="width:22%"></div></div>
+      <div style="font-size:12px;color:var(--text3)">4 / 18 章节已通关</div>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>全宝箱速查</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:10px">共 142 个宝箱</div>
+      <a class="quick-btn" href="#"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>宝箱位置地图 →</a>
+      <a class="quick-btn" href="#"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>隐藏结局条件 →</a>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Boss 推荐配置</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.8">
+        · 携带火属性角色<br>
+        · 装备「炎刃护甲」<br>
+        · 学习回避反击技能<br>
+        · 备好复活丹 ×3
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-logo">羊蹄山战鬼 · 攻略站</div>
+  <div class="footer-links"><a href="#">关于我们</a><a href="#">投稿</a><a href="#">免责声明</a></div>
+  <div class="footer-copy">© 2026 非官方粉丝站</div>
+</footer>
+
+
+<script>
+(function(){
+  var BAR = 68;
+  function scrollToId(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - BAR, behavior:'smooth'});
+  }
+  // Sidenav anchor clicks
+  document.querySelectorAll('a.sidenav-item[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if(this.getAttribute('onclick')) return;
+      e.preventDefault();
+      scrollToId(this.getAttribute('href').slice(1));
+      document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+      this.classList.add('active');
+    });
+  });
+  // Scroll spy
+  var pairs = [];
+  document.querySelectorAll('a.sidenav-item[href^="#"]').forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(el) pairs.push({el:el, a:a});
+  });
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY + 80, cur = null;
+    pairs.forEach(function(p){ if(p.el.offsetTop <= y) cur = p; });
+    if(cur){ pairs.forEach(function(p){ p.a.classList.remove('active'); }); cur.a.classList.add('active'); }
+  }, {passive:true});
+})();
+
+function filterStages(btn, type){
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.stage-row').forEach(function(row){
+    if(type === 'all'){ row.style.display = ''; return; }
+    row.style.display = (row.dataset.tag||'').indexOf(type) >= 0 ? '' : 'none';
+  });
+  // Also show/hide the detail desc rows below each stage-row
+  document.querySelectorAll('.stage-list > div[style]').forEach(function(div){ div.style.display = ''; });
+}
+
+function filterBoss(btn, ch){
+  document.querySelectorAll('.filter-row .filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.boss-card').forEach(function(card){
+    card.style.display = (ch === 'all' || card.dataset.bossCh === ch) ? '' : 'none';
+  });
+}
+
+function filterSideQuests(btn, series){
+  var el = document.getElementById('side-village');
+  if(el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 68, behavior:'smooth'});
+  document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+  btn.classList.add('active');
+  var tbody = document.querySelector('#side-village + div table tbody');
+  if(!tbody) return;
+  tbody.querySelectorAll('tr').forEach(function(row){
+    if(series === 'all'){ row.style.display = ''; return; }
+    var cell = row.querySelector('td[data-series]');
+    row.style.display = (cell && cell.dataset.series === series) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

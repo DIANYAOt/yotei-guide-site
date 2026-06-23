@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>装备/配装 — 羊蹄山战鬼攻略站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --ink: #0d0b08;
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --paper3: #e2dcd0;
+  --red: #8b1a1a;
+  --red-light: #c46030;
+  --red-dim: #4a1010;
+  --gold: #c8a050;
+  --gold-dim: #8a6830;
+  --mist: #a09880;
+  --mist-dark: #605848;
+  --text: #1e1a14;
+  --text2: #4a4438;
+  --text3: #7a7060;
+  --border: rgba(30,26,20,0.12);
+  --border2: rgba(30,26,20,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+.serif { font-family: 'Noto Serif SC', serif; }
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--ink);
+  border-bottom: 2px solid var(--red);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+}
+.logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+.logo-text { font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:#f0e8d8; letter-spacing:0.05em; }
+.logo-sub { font-size:11px; color:var(--mist); margin-left:6px; letter-spacing:0.08em; }
+.topnav { display:flex; gap:2px; }
+.topnav a {
+  font-size:13px; color:var(--mist); padding:6px 14px;
+  border-radius:4px; text-decoration:none; letter-spacing:0.04em;
+  transition:color 0.2s,background 0.2s; cursor:pointer;
+}
+.topnav a:hover { color:#f0e8d8; background:rgba(255,255,255,0.06); }
+.topnav a.active { color:var(--red-light); }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.search-wrap {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px; display:flex; align-items:center; gap:8px; padding:0 12px; height:34px;
+}
+.search-wrap svg { width:14px; height:14px; stroke:var(--mist); fill:none; flex-shrink:0; }
+.search-wrap input {
+  background:none; border:none; outline:none; font-size:13px;
+  color:#f0e8d8; width:160px; font-family:'Noto Sans SC',sans-serif;
+}
+.search-wrap input::placeholder { color:var(--mist-dark); }
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  padding:10px 40px; background:var(--paper2); border-bottom:1px solid var(--border);
+  font-size:12px; color:var(--text3); display:flex; gap:6px; align-items:center;
+}
+.breadcrumb a { color:var(--text3); text-decoration:none; }
+.breadcrumb a:hover { color:var(--red); }
+.breadcrumb span { color:var(--border2); }
+
+/* ── Layout ── */
+.page-body { display:flex; min-height:calc(100vh - 200px); }
+.sidebar-left {
+  width:200px; flex-shrink:0; border-right:1px solid var(--border);
+  background:var(--paper); padding:24px 0;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+.main-content { flex:1; padding:32px 36px; min-width:0; }
+.sidebar-right {
+  width:260px; flex-shrink:0; border-left:1px solid var(--border);
+  background:var(--paper); padding:24px 20px;
+  position:sticky; top:60px; height:calc(100vh - 60px); overflow-y:auto;
+}
+
+/* ── Sidenav ── */
+.sidenav-label { font-size:10px; color:var(--mist-dark); letter-spacing:0.12em; text-transform:uppercase; padding:8px 20px 4px; }
+.sidenav-item {
+  display:flex; align-items:center; gap:10px; padding:8px 20px;
+  font-size:13px; color:var(--text2); cursor:pointer;
+  transition:background 0.15s,color 0.15s;
+  border-left:2px solid transparent; text-decoration:none;
+}
+.sidenav-item:hover { background:var(--paper2); color:var(--text); }
+.sidenav-item.active { background:var(--paper2); color:var(--red); border-left-color:var(--red); font-weight:500; }
+.sidenav-item svg { width:15px; height:15px; stroke:currentColor; fill:none; flex-shrink:0; }
+.sidenav-badge { margin-left:auto; font-size:10px; background:var(--red); color:#fff; border-radius:10px; padding:1px 6px; }
+
+/* ── Page header ── */
+.page-header {
+  background:var(--ink); padding:36px 40px 32px;
+  position:relative; overflow:hidden;
+  border-bottom:2px solid var(--red);
+}
+.page-header-bg {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 50% 100% at 90% 50%, rgba(139,26,26,0.15) 0%, transparent 70%);
+}
+.page-header-inner { position:relative; }
+.page-eyebrow { font-size:11px; color:var(--red-light); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.page-eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--red-light); }
+.page-title { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:700; color:#f5ede0; margin-bottom:8px; }
+.page-desc { font-size:13px; color:#9a9080; line-height:1.8; }
+
+/* ── Section title ── */
+.sec-title {
+  font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700;
+  color:var(--text); margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.sec-title::before { content:''; display:block; width:4px; height:18px; background:var(--red); border-radius:2px; }
+.sec-title-more { margin-left:auto; font-family:'Noto Sans SC',sans-serif; font-size:12px; color:var(--text3); font-weight:400; }
+
+/* ── Cards ── */
+.card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:10px; padding:18px 16px;
+  transition:border-color 0.2s, transform 0.15s;
+  text-decoration: none; display: block; color: var(--text);
+}
+.card:hover { border-color:var(--border2); transform:translateY(-1px); }
+.card-red:hover { border-color:var(--red); }
+
+/* ── Tags ── */
+.tag { display:inline-block; font-size:11px; border-radius:3px; padding:2px 7px; }
+.tag-hot  { background:#fdf0f0; color:#a03030; border:1px solid #f0c0c0; }
+.tag-new  { background:#f0fdf0; color:#2a6a2a; border:1px solid #b0dbb0; }
+.tag-upd  { background:#fdfaf0; color:#7a6010; border:1px solid #e0d090; }
+.tag-lim  { background:#fdf0e8; color:var(--red-light); border:1px solid #f0c8a0; }
+.tag-s    { background:#f0f0fd; color:#4040a0; border:1px solid #c0c0f0; }
+
+/* ── Diff dots ── */
+.diff-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; display:inline-block; }
+.diff-easy { background:#3a7a3a; }
+.diff-mid  { background:#9a7010; }
+.diff-hard { background:var(--red); }
+
+/* ── Widget (right sidebar) ── */
+.widget { background:#fff; border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px; }
+.widget-title { font-size:13px; font-weight:500; color:var(--text); margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+.widget-title svg { width:14px; height:14px; stroke:var(--red); fill:none; }
+
+/* ── Table ── */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table th { font-size:11px; color:var(--text3); font-weight:500; letter-spacing:0.06em; text-align:left; padding:8px 12px; border-bottom:1px solid var(--border2); background:var(--paper2); }
+.data-table td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text2); vertical-align:middle; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:var(--paper); }
+
+/* ── Filters ── */
+.filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.filter-btn {
+  font-size:12px; padding:6px 14px; border-radius:20px;
+  border:1px solid var(--border2); background:#fff;
+  color:var(--text2); cursor:pointer; font-family:'Noto Sans SC',sans-serif;
+  transition:all 0.15s;
+}
+.filter-btn:hover, .filter-btn.active { background:var(--red); color:#fff; border-color:var(--red); }
+
+/* ── Star rating ── */
+.stars { color:var(--gold); font-size:12px; letter-spacing:1px; }
+
+/* ── Divider ── */
+.divider { border:none; border-top:1px solid var(--border); margin:28px 0; }
+
+/* ── Quick btn ── */
+.quick-btn {
+  display:flex; align-items:center; gap:8px; width:100%;
+  padding:9px 12px; background:var(--paper2); border:1px solid var(--border);
+  border-radius:7px; font-size:13px; color:var(--text2); cursor:pointer;
+  margin-bottom:7px; transition:background 0.15s,border-color 0.15s;
+  font-family:'Noto Sans SC',sans-serif; text-align:left; text-decoration:none;
+}
+.quick-btn:hover { background:#fdf0e8; border-color:var(--red-light); color:var(--red); }
+.quick-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; flex-shrink:0; }
+
+/* ── Progress bar ── */
+.progress-bar { height:6px; background:var(--paper3); border-radius:3px; overflow:hidden; margin-top:4px; }
+.progress-fill { height:100%; background:var(--red); border-radius:3px; }
+
+/* ── Footer ── */
+footer {
+  background:var(--ink); padding:28px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-logo { font-family:'Noto Serif SC',serif; font-size:14px; color:var(--mist); }
+.footer-links { display:flex; gap:20px; }
+.footer-links a { font-size:12px; color:var(--mist-dark); text-decoration:none; }
+.footer-links a:hover { color:var(--mist); }
+.footer-copy { font-size:12px; color:#3a3428; }
+
+/* ── Animations ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.4s ease both; }
+
+/* ── Responsive ── */
+@media (max-width:900px) {
+  .sidebar-left, .sidebar-right { display:none; }
+  .topnav { display:none; }
+  .page-header { padding:28px 20px; }
+  .main-content { padding:20px; }
+  .topbar { padding:0 20px; }
+  .breadcrumb { padding:10px 20px; }
+  footer { flex-direction:column; gap:12px; text-align:center; padding:20px; }
+}
+
+</style>
+<style>
+.build-tabs{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:24px;background:#fff}
+.build-tab{flex:1;padding:10px;font-size:13px;color:var(--text2);background:none;border:none;border-right:1px solid var(--border);cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:background 0.15s,color 0.15s}
+.build-tab:last-child{border-right:none}
+.build-tab.active{background:var(--red);color:#fff}
+.build-tab:hover:not(.active){background:var(--paper2)}
+
+.build-panel{display:none}.build-panel.active{display:block}
+
+.build-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.build-card-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.build-card-title{font-family:'Noto Serif SC',serif;font-size:16px;font-weight:700;color:var(--text)}
+.build-rating{display:flex;align-items:center;gap:8px}
+.rating-s{background:#fdf0f0;color:var(--red);border:1px solid rgba(139,26,26,0.2);border-radius:4px;font-size:13px;font-weight:700;padding:3px 10px}
+.rating-a{background:#fdfaf0;color:#7a6010;border:1px solid rgba(200,160,80,0.3);border-radius:4px;font-size:13px;font-weight:700;padding:3px 10px}
+
+.slots-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.slot-cell{background:#fff;padding:16px 14px;text-align:center}
+.slot-label{font-size:10px;color:var(--text3);letter-spacing:0.08em;margin-bottom:10px;text-transform:uppercase}
+.slot-icon{width:52px;height:52px;margin:0 auto 8px;background:var(--paper2);border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+.slot-icon svg{width:24px;height:24px;stroke:var(--red);fill:none}
+.slot-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.slot-stat{font-size:11px;color:var(--text3);line-height:1.6}
+.slot-stars{color:var(--gold);font-size:11px;margin-top:4px}
+
+.build-notes{padding:16px 20px;background:var(--paper);border-top:1px solid var(--border)}
+.build-notes-title{font-size:12px;font-weight:500;color:var(--text3);letter-spacing:0.06em;margin-bottom:8px}
+.build-notes-text{font-size:13px;color:var(--text2);line-height:1.9}
+.dps-bar{height:8px;background:var(--paper3);border-radius:4px;margin-top:8px;overflow:hidden}
+.dps-fill{height:100%;border-radius:4px}
+
+.equip-catalog{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.equip-row-full{display:grid;grid-template-columns:52px 1fr auto auto;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s}
+.equip-row-full:last-child{border-bottom:none}
+.equip-row-full:hover{background:var(--paper)}
+.equip-row-icon{width:52px;height:52px;background:var(--paper2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.equip-row-icon svg{width:24px;height:24px;stroke:var(--red);fill:none}
+.equip-row-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.equip-row-stats{font-size:12px;color:var(--text3)}
+.equip-row-tag{font-size:11px;padding:2px 8px;border-radius:3px;align-self:flex-start;margin-top:2px}
+.equip-row-obtain{font-size:11px;color:var(--text3);text-align:right;line-height:1.6}
+
+.compare-table{width:100%;border-collapse:collapse;font-size:13px}
+.compare-table th{background:var(--ink);color:#f0e8d8;font-weight:500;padding:10px 14px;text-align:left;font-size:12px;letter-spacing:0.04em}
+.compare-table td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:hover td{background:var(--paper)}
+.val-high{color:var(--red);font-weight:500}
+.val-mid{color:#8a6010;font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="index.html"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div><span class="logo-text">羊蹄山战鬼<span class="logo-sub">攻略站</span></span></a>
+    <nav class="topnav">
+    <a href="index.html">首页</a>
+    <a href="characters.html">角色图鉴</a>
+    <a href="stages.html">关卡攻略</a>
+    <a href="equipment.html" class="active">装备/配装</a>
+    <a href="skills.html">技能解析</a>
+    <a href="map.html">资源地图</a>
+    <a href="guide.html">新手教程</a>
+    <a href="events.html">活动日历</a>
+  </nav>
+  <div class="topbar-right"><div class="search-wrap"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="search" placeholder="搜索装备…"></div></div>
+</header>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-inner">
+    <div class="page-eyebrow">装备 / 配装</div>
+    <div class="page-title serif">全装备图鉴与最优配装</div>
+    <div class="page-desc">收录游戏内 120+ 件装备，提供主流流派配装方案、装备属性对比及获取途径。</div>
+  </div>
+</div>
+
+<div class="breadcrumb"><a href="index.html">首页</a><span>›</span><span>装备/配装</span></div>
+
+<div class="page-body">
+  <aside class="sidebar-left">
+    <div class="sidenav-label">配装流派</div>
+    <a class="sidenav-item active" href="#builds"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>最强配装</a>
+    <div class="sidenav-label" style="margin-top:8px">装备图鉴</div>
+    <a class="sidenav-item" href="#catalog"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>全装备图鉴</a>
+    <a class="sidenav-item" href="#weapon-list">武器</a>
+    <a class="sidenav-item" href="#armor-list">护甲</a>
+    <a class="sidenav-item" href="#accessory-list">饰品</a>
+    <a class="sidenav-item" href="#special-list">特殊装备</a>
+    <div class="sidenav-label" style="margin-top:8px">系统</div>
+    <a class="sidenav-item" href="#compare"><svg viewBox="0 0 24 24" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>装备对比</a>
+    <a class="sidenav-item" href="#forge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>锻造系统</a>
+    <a class="sidenav-item" href="#material"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>材料速查</a>
+    <div class="sidenav-label" style="margin-top:8px">按角色</div>
+    <a class="sidenav-item" href="#char-build" onclick="filterCharBuild(this,'atsu');return true;">阿琉专属</a>
+    <a class="sidenav-item" href="#char-build" onclick="filterCharBuild(this,'yukihime');return true;">雪姬专属</a>
+    <a class="sidenav-item" href="#char-build" onclick="filterCharBuild(this,'kazekiri');return true;">风刃·影专属</a>
+    <a class="sidenav-item" href="#char-build" onclick="filterCharBuild(this,'kagekiri');return true;">影切·凛专属</a>
+    <a class="sidenav-item" href="#char-build" onclick="filterCharBuild(this,'kichou');return true;">火巫·橙鸟专属</a>
+    <a class="sidenav-item" href="#char-build" onclick="filterCharBuild(this,'karasu');return true;">鸦天狗·天羽专属</a>
+    <a class="sidenav-item" href="#char-build" onclick="filterCharBuild(this,'ryoujin');return true;">龙刃·炎王专属</a>
+    <a class="sidenav-item" href="#char-build" onclick="filterCharBuild(this,'onimask');return true;">鬼面将军专属</a>
+    <a class="sidenav-item" href="#char-build" onclick="filterCharBuild(this,'all');return true;">全部角色</a>
+  </aside>
+
+  <main class="main-content">
+
+  <!-- ══ 最强配装 ══ -->
+  <div id="builds">
+    <div class="sec-title">主流配装方案</div>
+    <div class="build-tabs">
+      <button class="build-tab active" onclick="switchBuild(0,this)">🔥 爆发流（阿琉）</button>
+      <button class="build-tab" onclick="switchBuild(1,this)">❄️ 霜刃流（雪姬）</button>
+      <button class="build-tab" onclick="switchBuild(2,this)">💨 风影流（风刃·影）</button>
+      <button class="build-tab" onclick="switchBuild(3,this)">🌑 暗影流（影切·凛）</button>
+    </div>
+
+    <!-- Build 0: 爆发流 -->
+    <div class="build-panel active" id="b0">
+      <div class="build-card">
+        <div class="build-card-head">
+          <div><div class="build-card-title">爆发流配装 · 阿琉</div><div style="font-size:12px;color:var(--text3);margin-top:3px">最高单次爆发 · 适合高难度Boss战 · 推荐主力队伍核心</div></div>
+          <div class="build-rating"><span class="rating-s">S 级</span><span style="font-size:12px;color:var(--text3)">DPS 排名 #1</span></div>
+        </div>
+        <div class="slots-grid">
+          <div class="slot-cell"><div class="slot-label">主武器</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div class="slot-name">炎神太刀「赤焰」</div><div class="slot-stat">ATK +320 · 火伤 +22%</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">护甲</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div class="slot-name">炎刃护甲「烈焰」</div><div class="slot-stat">HP +1200 · 反伤 +50</div><div class="slot-stars">★★</div></div>
+          <div class="slot-cell"><div class="slot-label">饰品一</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div class="slot-name">鬼面护符</div><div class="slot-stat">DEF +180 · CRIT +8%</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">饰品二</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg></div><div class="slot-name">战鬼之戒</div><div class="slot-stat">ATK +120 · 终极CD -15%</div><div class="slot-stars">★★★</div></div>
+        </div>
+        <div class="build-notes">
+          <div class="build-notes-title">配装思路与技能循环</div>
+          <div class="build-notes-text">炎刃斩触发燃烧 → 爆炎冲锋打出 +50% 加成 → 积 MP 至 100 → 战鬼之魂爆发 → 20 秒窗口内打满全部技能。满配伤害峰值可突破 <strong>1,200,000</strong>，是目前全游戏最高单次爆发。</div>
+          <div style="margin-top:10px;font-size:12px;color:var(--text3);margin-bottom:4px">相对其他流派伤害输出</div>
+          <div class="dps-bar"><div class="dps-fill" style="width:98%;background:var(--red)"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Build 1: 霜刃流 -->
+    <div class="build-panel" id="b1">
+      <div class="build-card">
+        <div class="build-card-head">
+          <div><div class="build-card-title">霜刃流配装 · 雪姬</div><div style="font-size:12px;color:var(--text3);margin-top:3px">持续输出 + 团队减伤 · 适合长期消耗战 · 副本推图首选</div></div>
+          <div class="build-rating"><span class="rating-a">A+ 级</span><span style="font-size:12px;color:var(--text3)">DPS 排名 #3</span></div>
+        </div>
+        <div class="slots-grid">
+          <div class="slot-cell"><div class="slot-label">主武器</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div class="slot-name">霜刃·极冰剑</div><div class="slot-stat">ATK +280 · 冰伤 +25%</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">护甲</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="slot-name">冰晶护甲</div><div class="slot-stat">DEF +320 · HP +800</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">饰品一</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="slot-name">雪姬发簪</div><div class="slot-stat">冰伤 +15% · 减速 +2s</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">饰品二</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg></div><div class="slot-name">冻结之源</div><div class="slot-stat">冰暴 +12% · 减伤 +8%</div><div class="slot-stars">★★</div></div>
+        </div>
+        <div class="build-notes">
+          <div class="build-notes-title">配装思路与技能循环</div>
+          <div class="build-notes-text">以冰属性冻结控制为核心，配合「冻结之源」为队伍提供持续减伤。冻结状态下敌人受到的伤害提升 40%，配合阿琉爆发可产生极高协同伤害。适合双人配合的主流方案。</div>
+          <div style="margin-top:10px;font-size:12px;color:var(--text3);margin-bottom:4px">相对其他流派伤害输出</div>
+          <div class="dps-bar"><div class="dps-fill" style="width:72%;background:#3060a0"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Build 2: 风影流 -->
+    <div class="build-panel" id="b2">
+      <div class="build-card">
+        <div class="build-card-head">
+          <div><div class="build-card-title">风影流配装 · 风刃·影</div><div style="font-size:12px;color:var(--text3);margin-top:3px">高速连击 + 位移爆发 · 适合灵活操作风格 · 单刷副本首选</div></div>
+          <div class="build-rating"><span class="rating-a">A+ 级</span><span style="font-size:12px;color:var(--text3)">DPS 排名 #2</span></div>
+        </div>
+        <div class="slots-grid">
+          <div class="slot-cell"><div class="slot-label">主武器</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div class="slot-name">疾风短刃</div><div class="slot-stat">ATK +240 · 速度 +18%</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">护甲</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div class="slot-name">影者轻甲</div><div class="slot-stat">DEF +150 · 闪避 +10%</div><div class="slot-stars">★★</div></div>
+          <div class="slot-cell"><div class="slot-label">饰品一</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div><div class="slot-name">风息之环</div><div class="slot-stat">风伤 +20% · 连击 +1</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">饰品二</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg></div><div class="slot-name">疾风护符</div><div class="slot-stat">CRIT +10% · 暴伤 +30%</div><div class="slot-stars">★★</div></div>
+        </div>
+        <div class="build-notes">
+          <div class="build-notes-title">配装思路与技能循环</div>
+          <div class="build-notes-text">以极高攻速触发「风息之环」连击加成，配合风刃·影的位移技能不断切入切出。暴击触发率极高，适合喜欢灵活操作风格的玩家。单刷副本效率最高。</div>
+          <div style="margin-top:10px;font-size:12px;color:var(--text3);margin-bottom:4px">相对其他流派伤害输出</div>
+          <div class="dps-bar"><div class="dps-fill" style="width:82%;background:#207040"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Build 3: 暗影流 -->
+    <div class="build-panel" id="b3">
+      <div class="build-card">
+        <div class="build-card-head">
+          <div><div class="build-card-title">暗影流配装 · 影切·凛</div><div style="font-size:12px;color:var(--text3);margin-top:3px">隐身爆发 + 必定暴击 · 适合单体高输出 · 高难度关卡Boss战</div></div>
+          <div class="build-rating"><span class="rating-a">A+ 级</span><span style="font-size:12px;color:var(--text3)">DPS 排名 #2（单体）</span></div>
+        </div>
+        <div class="slots-grid">
+          <div class="slot-cell"><div class="slot-label">主武器</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div class="slot-name">暗影匕首「虚无」</div><div class="slot-stat">ATK +260 · 暴击率 +15%</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">护甲</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="slot-name">暗影薄甲「幻影」</div><div class="slot-stat">DEF +120 · 隐身时间 +3s</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">饰品一</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div><div class="slot-name">影者之印</div><div class="slot-stat">暴伤 +50% · 背刺 +30%</div><div class="slot-stars">★★★</div></div>
+          <div class="slot-cell"><div class="slot-label">饰品二</div><div class="slot-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/></svg></div><div class="slot-name">暗魂护符</div><div class="slot-stat">暗伤 +18% · 隐身CD -20%</div><div class="slot-stars">★★</div></div>
+        </div>
+        <div class="build-notes">
+          <div class="build-notes-title">配装思路与技能循环</div>
+          <div class="build-notes-text">暗影潜行进入隐身 → 背刺强化触发（暴击率+50%，暴伤+80%）→ 影神之刃必定暴击 → 单次伤害可达 <strong>900,000+</strong>。适合喜欢精准操作、等待时机一击必杀的玩家。</div>
+          <div style="margin-top:10px;font-size:12px;color:var(--text3);margin-bottom:4px">相对其他流派伤害输出</div>
+          <div class="dps-bar"><div class="dps-fill" style="width:88%;background:#6030a0"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-character builds -->
+    <div id="char-build" class="sec-title" style="margin-top:8px">角色专属最优配装</div>
+    <div id="char-build-table" style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+      <table class="data-table">
+        <thead><tr><th>角色</th><th>推荐流派</th><th>主武器</th><th>护甲</th><th>饰品一</th><th>饰品二</th><th>强度</th></tr></thead>
+        <tbody>
+          <tr data-char="atsu"><td style="font-weight:500;color:var(--red)">阿琉</td><td>爆发流</td><td>炎神太刀「赤焰」</td><td>炎刃护甲「烈焰」</td><td>鬼面护符</td><td>战鬼之戒</td><td class="val-high">S</td></tr>
+          <tr data-char="yukihime"><td style="font-weight:500">雪姬</td><td>霜刃流</td><td>霜刃·极冰剑</td><td>冰晶护甲</td><td>雪姬发簪</td><td>冻结之源</td><td class="val-mid">A+</td></tr>
+          <tr data-char="kazekiri"><td style="font-weight:500">风刃·影</td><td>风影流</td><td>疾风短刃</td><td>影者轻甲</td><td>风息之环</td><td>疾风护符</td><td class="val-mid">A+</td></tr>
+          <tr data-char="kagekiri"><td style="font-weight:500">影切·凛</td><td>暗影流</td><td>暗影匕首「虚无」</td><td>暗影薄甲「幻影」</td><td>影者之印</td><td>暗魂护符</td><td class="val-mid">A+</td></tr>
+          <tr data-char="kichou"><td style="font-weight:500">火巫·橙鸟</td><td>辅助流</td><td>神火法杖</td><td>神官圣袍</td><td>神火护符</td><td>治愈之源</td><td class="val-mid">A</td></tr>
+          <tr data-char="karasu"><td style="font-weight:500">鸦天狗·天羽</td><td>控制流</td><td>天羽长弓</td><td>神使轻甲</td><td>风控之环</td><td>眩晕护符</td><td class="val-mid">A</td></tr>
+          <tr data-char="ryoujin"><td style="font-weight:500">龙刃·炎王</td><td>爆发流</td><td>炎龙大剑</td><td>龙鳞重甲</td><td>龙魂护符</td><td>战鬼之戒</td><td class="val-mid">A</td></tr>
+          <tr data-char="onimask"><td style="font-weight:500">鬼面将军</td><td>暗影爆发</td><td>鬼神大刀</td><td>鬼甲「暗王」</td><td>暗王护符</td><td>分身之戒</td><td class="val-high">S</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ 全装备图鉴 ══ -->
+  <div id="catalog" class="sec-title">全装备图鉴 <span class="sec-title-more">共 29 件（核心装备）</span></div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterEquip(this,'all')">全部</button>
+    <button class="filter-btn" onclick="filterEquip(this,'weapon')">⚔️ 武器</button>
+    <button class="filter-btn" onclick="filterEquip(this,'armor')">🛡️ 护甲</button>
+    <button class="filter-btn" onclick="filterEquip(this,'accessory')">💍 饰品</button>
+    <button class="filter-btn" onclick="filterEquip(this,'special')">✨ 特殊</button>
+    <button class="filter-btn" onclick="filterEquip(this,'3star')">★★★</button>
+    <button class="filter-btn" onclick="filterEquip(this,'2star')">★★</button>
+  </div>
+
+  <!-- Weapon List -->
+  <div id="weapon-list" class="sec-title" style="font-size:14px;margin-bottom:10px">武器</div>
+  <div class="equip-catalog" style="margin-bottom:16px">
+    <div class="equip-row-full" data-type="weapon" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div><div class="equip-row-name">炎神太刀「赤焰」</div><div class="equip-row-stats">ATK +320 · 火伤强化 +22% · 燃烧时间 +1s</div><span class="equip-row-tag tag tag-hot">武器 ★★★</span></div><div class="equip-row-obtain">主线第三章通关<br>或：赤焰之芯 ×3 合成</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="weapon" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div><div class="equip-row-name">霜刃·极冰剑</div><div class="equip-row-stats">ATK +280 · 冰伤 +25% · 冻结概率 +15%</div><span class="equip-row-tag tag tag-new">武器 ★★★</span></div><div class="equip-row-obtain">第二章 2-5 Boss<br>掉落概率 35%</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="weapon" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div><div class="equip-row-name">疾风短刃</div><div class="equip-row-stats">ATK +240 · 速度 +18% · 连击数 +1</div><span class="equip-row-tag tag tag-upd">武器 ★★★</span></div><div class="equip-row-obtain">第三章宝箱掉落<br>或：风之刃 ×2 + 疾风石</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="weapon" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div><div class="equip-row-name">暗影匕首「虚无」</div><div class="equip-row-stats">ATK +260 · 暴击率 +15% · 隐身攻击 +40%</div><span class="equip-row-tag tag tag-hot">武器 ★★★</span></div><div class="equip-row-obtain">第四章 4-6 Boss<br>掉落概率 35%</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="weapon" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div><div class="equip-row-name">炎龙大剑</div><div class="equip-row-stats">ATK +360 · 暗伤 +15% · 破防 +20%</div><span class="equip-row-tag tag tag-upd">武器 ★★★</span></div><div class="equip-row-obtain">第五章 5-7 Boss<br>掉落概率 30%</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="weapon" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div><div class="equip-row-name">赤炎太刀·真（最终）</div><div class="equip-row-stats">ATK +420 · 火伤 +35% · 终极CD -20%</div><span class="equip-row-tag tag tag-hot">武器 ★★★ 限定</span></div><div class="equip-row-obtain">击败最终Boss必得<br>全游戏最强武器</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="weapon" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9m-12 9H5a2 2 0 01-2-2V9m0 0h18"/></svg></div><div><div class="equip-row-name">神火法杖</div><div class="equip-row-stats">ATK +180 · 治愈量 +35% · 火系技能CD -10%</div><span class="equip-row-tag tag tag-new">武器 ★★★ 辅助</span></div><div class="equip-row-obtain">第三章神社宝箱<br>或：圣木 ×3 + 神火晶 ×2</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="weapon" data-star="2star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div><div class="equip-row-name">山伏杖</div><div class="equip-row-stats">ATK +180 · 辅助强化 +30% · MP回复 +5/s</div><span class="equip-row-tag tag tag-upd">武器 ★★</span></div><div class="equip-row-obtain">第二章商店购买<br>金币 ×2000</div><div style="color:var(--mist)">★★</div></div>
+    <div class="equip-row-full" data-type="weapon" data-star="2star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div><div class="equip-row-name">天羽长弓</div><div class="equip-row-stats">ATK +220 · 风伤 +18% · 远程命中率 +15%</div><span class="equip-row-tag tag tag-upd">武器 ★★</span></div><div class="equip-row-obtain">第三章 3-2 宝箱</div><div style="color:var(--mist)">★★</div></div>
+    <div class="equip-row-full" data-type="weapon" data-star="2star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg></div><div><div class="equip-row-name">鬼神大刀</div><div class="equip-row-stats">ATK +380 · 暗伤 +20% · 击退距离 +50%</div><span class="equip-row-tag tag tag-hot">武器 ★★★</span></div><div class="equip-row-obtain">第四章 4-4 Boss<br>掉落概率 40%</div><div style="color:var(--gold)">★★★</div></div>
+  </div>
+
+  <!-- Armor List -->
+  <div id="armor-list" class="sec-title" style="font-size:14px;margin-bottom:10px">护甲</div>
+  <div class="equip-catalog" style="margin-bottom:16px">
+    <div class="equip-row-full" data-type="armor" data-star="2star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div><div class="equip-row-name">炎刃护甲「烈焰」</div><div class="equip-row-stats">HP +1200 · 火焰反伤 +50 · 燃烧免疫</div><span class="equip-row-tag tag tag-upd">护甲 ★★</span></div><div class="equip-row-obtain">锻造：烈焰矿石 ×5<br>+ 鬼铁 ×2</div><div style="color:var(--mist)">★★</div></div>
+    <div class="equip-row-full" data-type="armor" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="equip-row-name">冰晶护甲</div><div class="equip-row-stats">DEF +320 · HP +800 · 冻结抵抗 +30%</div><span class="equip-row-tag tag tag-new">护甲 ★★★</span></div><div class="equip-row-obtain">第二章通关奖励<br>或：冰晶矿 ×4 合成</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="armor" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="equip-row-name">暗影薄甲「幻影」</div><div class="equip-row-stats">DEF +120 · 隐身时间 +3s · 闪避距离 +20%</div><span class="equip-row-tag tag tag-hot">护甲 ★★★</span></div><div class="equip-row-obtain">第四章 4-5 隐藏宝箱<br>暗影护甲核心合成</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="armor" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="equip-row-name">龙鳞重甲</div><div class="equip-row-stats">DEF +400 · HP +1600 · 龙族伤害 -30%</div><span class="equip-row-tag tag tag-upd">护甲 ★★★</span></div><div class="equip-row-obtain">第五章材料合成<br>龙鳞 ×5 + 鬼铁 ×3</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="armor" data-star="2star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div><div class="equip-row-name">影者轻甲</div><div class="equip-row-stats">DEF +150 · 闪避 +10% · 移速 +8%</div><span class="equip-row-tag tag tag-upd">护甲 ★★</span></div><div class="equip-row-obtain">第二章商店<br>金币 ×1500</div><div style="color:var(--mist)">★★</div></div>
+    <div class="equip-row-full" data-type="armor" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="equip-row-name">神官圣袍</div><div class="equip-row-stats">DEF +200 · 治愈量 +40% · 技能CD -8%</div><span class="equip-row-tag tag tag-new">护甲 ★★★ 辅助</span></div><div class="equip-row-obtain">神社支线任务完成<br>神官圣布 ×3 合成</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="armor" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="equip-row-name">鬼甲「暗王」</div><div class="equip-row-stats">DEF +360 · HP +1000 · 暗属性抗性 +40%</div><span class="equip-row-tag tag tag-hot">护甲 ★★★</span></div><div class="equip-row-obtain">第四章通关奖励<br>鬼甲碎片 ×4 合成</div><div style="color:var(--gold)">★★★</div></div>
+  </div>
+
+  <!-- Accessory List -->
+  <div id="accessory-list" class="sec-title" style="font-size:14px;margin-bottom:10px">饰品</div>
+  <div class="equip-catalog" style="margin-bottom:16px">
+    <div class="equip-row-full" data-type="accessory" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><div class="equip-row-name">鬼面护符</div><div class="equip-row-stats">DEF +180 · CRIT +8% · 受伤时反弹 50 固定伤</div><span class="equip-row-tag tag tag-new">饰品 ★★★</span></div><div class="equip-row-obtain">第一章 1-4 宝箱<br>（Boss战后必得）</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="accessory" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div><div><div class="equip-row-name">战鬼之戒</div><div class="equip-row-stats">ATK +120 · 终极技能CD -15% · MP上限 +20</div><span class="equip-row-tag tag tag-new">饰品 ★★★</span></div><div class="equip-row-obtain">支线「战鬼传说」完成<br>或商店 3000G</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="accessory" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><div class="equip-row-name">雪姬发簪</div><div class="equip-row-stats">冰伤 +15% · 减速时间 +2s · 冻结范围 +20%</div><span class="equip-row-tag tag tag-upd">饰品 ★★★</span></div><div class="equip-row-obtain">雪姬支线完成奖励</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="accessory" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div><div><div class="equip-row-name">影者之印</div><div class="equip-row-stats">暴伤 +50% · 背刺 +30% · 隐身攻击必暴</div><span class="equip-row-tag tag tag-hot">饰品 ★★★</span></div><div class="equip-row-obtain">第四章 4-5 隐藏宝箱</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="accessory" data-star="2star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg></div><div><div class="equip-row-name">冻结之源</div><div class="equip-row-stats">冰暴 +12% · 团队减伤 +8% · 冻结时间 +1s</div><span class="equip-row-tag tag tag-upd">饰品 ★★</span></div><div class="equip-row-obtain">活动商店兑换<br>霜月结晶 ×15</div><div style="color:var(--mist)">★★</div></div>
+    <div class="equip-row-full" data-type="accessory" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div><div><div class="equip-row-name">风息之环</div><div class="equip-row-stats">风伤 +20% · 连击数 +1 · 位移距离 +15%</div><span class="equip-row-tag tag tag-upd">饰品 ★★★</span></div><div class="equip-row-obtain">第三章 3-3 隐藏宝箱</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="accessory" data-star="2star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg></div><div><div class="equip-row-name">疾风护符</div><div class="equip-row-stats">CRIT +10% · 暴伤 +30% · 攻速 +8%</div><span class="equip-row-tag tag tag-upd">饰品 ★★</span></div><div class="equip-row-obtain">第三章商店<br>金币 ×2500</div><div style="color:var(--mist)">★★</div></div>
+    <div class="equip-row-full" data-type="accessory" data-star="2star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg></div><div><div class="equip-row-name">暗魂护符</div><div class="equip-row-stats">暗伤 +18% · 隐身CD -20% · 暗影残影持续 +2s</div><span class="equip-row-tag tag tag-upd">饰品 ★★</span></div><div class="equip-row-obtain">第四章商店<br>金币 ×2800</div><div style="color:var(--mist)">★★</div></div>
+    <div class="equip-row-full" data-type="accessory" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><div class="equip-row-name">神火护符</div><div class="equip-row-stats">火伤 +15% · 治愈量 +25% · 神火技能CD -12%</div><span class="equip-row-tag tag tag-new">饰品 ★★★ 辅助</span></div><div class="equip-row-obtain">神社祭典支线完成</div><div style="color:var(--gold)">★★★</div></div>
+  </div>
+
+  <!-- Special List -->
+  <div id="special-list" class="sec-title" style="font-size:14px;margin-bottom:10px">特殊装备</div>
+  <div class="equip-catalog" style="margin-bottom:16px">
+    <div class="equip-row-full" data-type="special" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="equip-row-name">战鬼族遗物「始祖之力」</div><div class="equip-row-stats">全属性 +10% · 终极技能伤害 +30% · 触发真结局必要道具</div><span class="equip-row-tag tag tag-hot">特殊 ★★★ 剧情</span></div><div class="equip-row-obtain">第五章 5-3 隐藏关卡<br>（触发条件：5-2 选「信任」）</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="special" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><div><div class="equip-row-name">神社古印「天命」</div><div class="equip-row-stats">属性克制伤害 +25% · 弱点伤害额外 +10%</div><span class="equip-row-tag tag tag-new">特殊 ★★★</span></div><div class="equip-row-obtain">神社支线全完成后<br>神官赠予</div><div style="color:var(--gold)">★★★</div></div>
+    <div class="equip-row-full" data-type="special" data-star="3star"><div class="equip-row-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><div class="equip-row-name">霜月结晶「永冬」</div><div class="equip-row-stats">冰伤 +20% · 冻结时队友伤害 +15% · 限定外观加成</div><span class="equip-row-tag tag tag-lim">特殊 ★★★ 限时</span></div><div class="equip-row-obtain">霜月祭活动兑换<br>霜月结晶 ×30</div><div style="color:var(--gold)">★★★</div></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ 装备对比 ══ -->
+  <div id="compare" class="sec-title">武器对比表</div>
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+    <table class="compare-table">
+      <thead><tr><th>武器名称</th><th>攻击力</th><th>特殊属性</th><th>额外效果</th><th>获取方式</th><th>稀有度</th><th>推荐指数</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:500">赤炎太刀·真</td><td class="val-high">+420</td><td>火伤 +35%</td><td>终极CD -20%</td><td>最终Boss必得</td><td style="color:var(--gold)">★★★</td><td class="val-high">S+</td></tr>
+        <tr><td style="font-weight:500">炎神太刀「赤焰」</td><td class="val-high">+320</td><td>火伤 +22%</td><td>燃烧时间 +1s</td><td>第三章通关</td><td style="color:var(--gold)">★★★</td><td class="val-high">S</td></tr>
+        <tr><td style="font-weight:500">鬼神大刀</td><td class="val-high">+380</td><td>暗伤 +20%</td><td>破防 +20%</td><td>4-4 Boss掉落</td><td style="color:var(--gold)">★★★</td><td class="val-mid">A+</td></tr>
+        <tr><td style="font-weight:500">霜刃·极冰剑</td><td class="val-mid">+280</td><td>冰伤 +25%</td><td>冻结概率 +15%</td><td>2-5 Boss掉落</td><td style="color:var(--gold)">★★★</td><td class="val-mid">A+</td></tr>
+        <tr><td style="font-weight:500">暗影匕首「虚无」</td><td class="val-mid">+260</td><td>暴击率 +15%</td><td>隐身攻击 +40%</td><td>4-6 Boss掉落</td><td style="color:var(--gold)">★★★</td><td class="val-mid">A+</td></tr>
+        <tr><td style="font-weight:500">疾风短刃</td><td>+240</td><td>速度 +18%</td><td>连击数 +1</td><td>第三章宝箱/合成</td><td style="color:var(--gold)">★★★</td><td class="val-mid">A+</td></tr>
+        <tr><td style="font-weight:500">天羽长弓</td><td>+220</td><td>风伤 +18%</td><td>远程命中 +15%</td><td>3-2 宝箱</td><td style="color:var(--mist)">★★</td><td>A</td></tr>
+        <tr><td style="font-weight:500">山伏杖</td><td>+180</td><td>辅助 +30%</td><td>MP回复 +5/s</td><td>第二章商店</td><td style="color:var(--mist)">★★</td><td>B+</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ 锻造系统 ══ -->
+  <div id="forge" class="sec-title">锻造系统</div>
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;font-size:13px;color:var(--text2);line-height:1.9">
+    <strong style="color:var(--text)">锻造解锁：</strong>第一章通关后，在山麓村落找到铁匠「剣吉」即可使用锻造系统。<br><br>
+    <strong style="color:var(--text)">锻造规则：</strong>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px">
+      <div style="background:var(--paper2);border-radius:8px;padding:12px">
+        <div style="font-weight:500;color:var(--text);margin-bottom:6px">⚒️ 武器锻造</div>
+        需要：武器碎片 ×2~4 + 强化石 ×1~3<br>成功率：★ 100%・★★ 85%・★★★ 60%<br>失败时材料不损失，仅消耗金币
+      </div>
+      <div style="background:var(--paper2);border-radius:8px;padding:12px">
+        <div style="font-weight:500;color:var(--text);margin-bottom:6px">🔮 装备强化</div>
+        最高强化至 +10 级，每级 ATK/DEF +5%<br>+7 以上有破坏风险（建议先备份存档）<br>强化石可从每日任务或Boss掉落获取
+      </div>
+      <div style="background:var(--paper2);border-radius:8px;padding:12px">
+        <div style="font-weight:500;color:var(--text);margin-bottom:6px">💎 稀有合成</div>
+        ★★★ 装备需要专属材料，仅从Boss掉落或隐藏宝箱获取。合成成功率固定 100%，无需担心失败
+      </div>
+      <div style="background:var(--paper2);border-radius:8px;padding:12px">
+        <div style="font-weight:500;color:var(--text);margin-bottom:6px">⚡ 属性附魔</div>
+        第三章解锁，可为武器附加额外属性（火/冰/风/暗），附魔后可再次替换，无次数限制
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 材料速查 ══ -->
+  <div id="material" class="sec-title">材料速查表</div>
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+    <table class="data-table">
+      <thead><tr><th>材料名称</th><th>用途</th><th>获取方式</th><th>刷新时间</th><th>每次数量</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:500;color:var(--red)">赤焰之芯</td><td>炎神太刀合成（×3）</td><td>神社区域东北角采集点</td><td>24h</td><td>×1~2</td></tr>
+        <tr><td style="font-weight:500;color:var(--red)">烈焰矿石</td><td>炎刃护甲合成（×5）</td><td>霜原高地南坡两处矿点</td><td>12h</td><td>×2~4</td></tr>
+        <tr><td style="font-weight:500;color:#3060a0">极冰水晶</td><td>霜刃极冰剑强化（×2）</td><td>北山冰窟 B2 层，仅1处</td><td>24h</td><td>×1</td></tr>
+        <tr><td style="font-weight:500;color:#3060a0">冰晶矿</td><td>冰晶护甲合成（×4）</td><td>北山冰窟 B1 采集</td><td>8h</td><td>×2~5</td></tr>
+        <tr><td style="font-weight:500;color:#207040">风之刃</td><td>疾风短刃合成（×2）</td><td>第二章 2-2 宝箱</td><td>一次性</td><td>×2</td></tr>
+        <tr><td style="font-weight:500;color:#207040">疾风石</td><td>疾风短刃合成（×1）</td><td>3-2 击败风鸦精英怪</td><td>每次战斗</td><td>×1（30%）</td></tr>
+        <tr><td style="font-weight:500;color:#6030a0">暗影护甲核心</td><td>暗影薄甲合成（×1）</td><td>第四章 4-5 隐藏宝箱</td><td>一次性</td><td>×1</td></tr>
+        <tr><td style="font-weight:500;color:#6030a0">暗影结晶</td><td>暗魂护符合成（×3）</td><td>暗影鬼精英掉落</td><td>每次战斗</td><td>×1（25%）</td></tr>
+        <tr><td style="font-weight:500">鬼铁</td><td>多件装备合成</td><td>鬼怪强化种掉落</td><td>每次战斗</td><td>×1~2（40%）</td></tr>
+        <tr><td style="font-weight:500">强化石</td><td>装备强化（各级）</td><td>每日任务、Boss掉落、商店</td><td>每日任务重置</td><td>×1~3</td></tr>
+        <tr><td style="font-weight:500">圣木</td><td>神火法杖合成（×3）</td><td>神社区域树林，4处采集</td><td>6h</td><td>×1~2</td></tr>
+        <tr><td style="font-weight:500">龙鳞</td><td>龙鳞重甲合成（×5）</td><td>第五章龙族敌人掉落</td><td>每次战斗</td><td>×1（35%）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+  <aside class="sidebar-right">
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>流派强度</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>爆发流（阿琉）</span><span style="color:var(--red);font-weight:500">S</span></div>
+          <div class="dps-bar"><div class="dps-fill" style="width:98%;background:var(--red)"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>风影流（风刃）</span><span style="color:#8a6010;font-weight:500">A+</span></div>
+          <div class="dps-bar"><div class="dps-fill" style="width:82%;background:#207040"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>霜刃流（雪姬）</span><span style="color:#8a6010;font-weight:500">A+</span></div>
+          <div class="dps-bar"><div class="dps-fill" style="width:72%;background:#3060a0"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>暗影流（影鬼）</span><span style="color:var(--text3)">A</span></div>
+          <div class="dps-bar"><div class="dps-fill" style="width:65%;background:#6030a0"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>材料获取速查</div>
+      <div style="font-size:13px;color:var(--text2);line-height:2">
+        <div>· 赤焰之芯 — 第三章 Boss</div>
+        <div>· 烈焰矿石 — 霜原高地采集</div>
+        <div>· 鬼铁 — 鬼怪强化种掉落</div>
+        <div>· 风之刃 — 第二章宝箱</div>
+        <div>· 冻结之源 — 活动商店</div>
+      </div>
+    </div>
+    <div class="widget">
+      <div class="widget-title"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>配装建议</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.9">新手优先获取★★装备打通主线，到第三章后开始合成★★★核心武器，不建议过早消耗材料。</div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-logo">羊蹄山战鬼 · 攻略站</div>
+  <div class="footer-links"><a href="#">关于我们</a><a href="#">投稿</a><a href="#">免责声明</a></div>
+  <div class="footer-copy">© 2026 非官方粉丝站</div>
+</footer>
+
+
+<script>
+// ── Build switcher ──────────────────────────────────────────────────
+function switchBuild(idx, btn){
+  document.querySelectorAll('.build-panel').forEach(function(p,i){ p.classList.toggle('active', i===idx); });
+  document.querySelectorAll('.build-tab').forEach(function(b,i){ b.classList.toggle('active', i===idx); });
+}
+
+// ── Character build table filter ──────────────────────────────────────
+function filterCharBuild(navEl, charId){
+  document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+  navEl.classList.add('active');
+  var rows = document.querySelectorAll('#char-build-table tbody tr');
+  rows.forEach(function(row){
+    if(charId === 'all'){
+      row.style.display = '';
+      row.style.background = '';
+    } else if(row.getAttribute('data-char') === charId){
+      row.style.display = '';
+      row.style.background = '#fdf6f0';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+}
+
+// ── Equipment filter ────────────────────────────────────────────────
+function filterEquip(btn, type){
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var rows = document.querySelectorAll('.equip-row-full');
+  rows.forEach(function(row){
+    if(type === 'all'){ row.style.display = ''; return; }
+    var isTypeFilter = ['weapon','armor','accessory','special'].indexOf(type) >= 0;
+    if(isTypeFilter){
+      row.style.display = (row.getAttribute('data-type') === type) ? '' : 'none';
+    } else {
+      row.style.display = (row.getAttribute('data-star') === type) ? '' : 'none';
+    }
+  });
+  // Also show/hide section headers based on active filter
+  var sections = {weapon:'weapon-list', armor:'armor-list', accessory:'accessory-list', special:'special-list'};
+  var isTypeFilter = ['weapon','armor','accessory','special'].indexOf(type) >= 0;
+  Object.keys(sections).forEach(function(t){
+    var hdr = document.getElementById(sections[t]);
+    if(!hdr) return;
+    if(type === 'all') hdr.style.display = '';
+    else if(isTypeFilter) hdr.style.display = (t === type) ? '' : 'none';
+    else hdr.style.display = '';
+  });
+}
+
+// ── Sidebar smooth scroll ───────────────────────────────────────────
+document.querySelectorAll('a.sidenav-item[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var id = this.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 68, behavior:'smooth'});
+    document.querySelectorAll('.sidenav-item').forEach(function(x){ x.classList.remove('active'); });
+    this.classList.add('active');
+  });
+});
+
+// Scroll spy
+var spyPairs = [];
+document.querySelectorAll('a.sidenav-item[href^="#"]').forEach(function(a){
+  var el = document.getElementById(a.getAttribute('href').slice(1));
+  if(el) spyPairs.push({el:el, a:a});
+});
+window.addEventListener('scroll', function(){
+  var y = window.scrollY + 80, cur = null;
+  spyPairs.forEach(function(p){ if(p.el.offsetTop <= y) cur = p; });
+  if(cur){ spyPairs.forEach(function(p){ p.a.classList.remove('active'); }); cur.a.classList.add('active'); }
+}, {passive:true});
+</script>
+</body>
+</html>
